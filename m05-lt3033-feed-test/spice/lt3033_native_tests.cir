@@ -2,8 +2,9 @@
 * Set __LT3033_SUB__ to the local ADI LT3033.sub before running.
 * TEST=0: CV about 250 mA; TEST=1: 5.73 ohm CC test; TEST=2: reverse bus.
 .param TEST=0
-.include __LT3033_SUB__
-VUSB IN 0 {IF(TEST=2,0,5)}
+.step param TEST list 0 1 2
+.include "C:\Users\chris\AppData\Local\LTspice\lib\sub\LT3033.sub"
+VUSB IN 0 {IF(TEST==2,0,5)}
 RIN IN IN_IC 0.1
 RFB OUT ADJ 205k
 RADJ ADJ 0 10k
@@ -12,17 +13,17 @@ CIN IN_IC 0 10u
 CREF REF 0 10n
 COUT OUT 0 10u
 CBUS OUT 0 470u
-RLOAD OUT 0 {IF(TEST=0,17.2,IF(TEST=1,5.73,1G))}
+RLOAD OUT 0 {IF(TEST==0,17.2,IF(TEST==1,5.73,1G))}
 RPG OUT PWRGD 100k
-VSHDN SHDN 0 {IF(TEST=2,0,5)}
-VEXT EXT 0 {IF(TEST=2,4.8,0)}
-REXT EXT OUT {IF(TEST=2,0.1,1G)}
+VSHDN SHDN 0 {IF(TEST==2,0,5)}
+VEXT EXT 0 {IF(TEST==2,4.8,0)}
+REXT EXT OUT {IF(TEST==2,0.1,1G)}
 XU1 IN_IC 0 OUT 0 0 0 ILIM IMON REF ADJ PWRGD SHDN LT3033
 .options plotwinsize=0
 .tran 10u 100m 0 10u
-.save V(IN) V(IN_IC) V(OUT) V(ADJ) V(PWRGD) V(SHDN) I(VUSB) I(VEXT)
+.save V(IN) V(IN_IC) V(OUT) V(ADJ) V(PWRGD) V(SHDN) I(VUSB) I(VEXT) I(RLOAD)
 .meas tran VOUT_FINAL FIND V(OUT) AT=100m
 .meas tran IUSB_FINAL FIND I(VUSB) AT=100m
 .meas tran IEXT_FINAL FIND I(VEXT) AT=100m
-.meas tran ILOAD_FINAL PARAM='V(OUT)/RLOAD'
+.meas tran ILOAD_FINAL FIND I(RLOAD) AT=100m
 .end

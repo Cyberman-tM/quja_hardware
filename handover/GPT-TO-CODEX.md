@@ -56,3 +56,13 @@ Der Nutzer bestätigt, dass LTspice inzwischen installiert ist. Den bestehenden 
 - Hersteller-Makromodellgrenzen (insbesondere ILIM, Reverse Current, SHDN, Thermik) dokumentieren. Keine eigenen Ersatzmodelle. Bei fehlendem Modell oder nicht abgebildeter Funktion gezielt abbrechen bzw. Prüfstandsbedarf ausweisen.
 - Ergebnisse, tatsächlich ausgeführte Schaltungen, Logs und vollständige numerische Zeitreihen im bestehenden Testprojekt ablegen. Proprietäre Modelle nur bei bestätigter Weitergabeerlaubnis committen. OPEN_ISSUES und M05-Dokumentation gezielt ergänzen. Keine Änderung der Anforderungen, A1, Firmware, Toolchain oder Layouts.
 - Auf main committen/pushen und handover/CODEX-TO-GPT.md aktualisieren. Kein GPT-Export erforderlich.
+
+
+## Fortsetzung – manueller LTspice-Test erfolgreich (11.12.2026)
+
+Der Nutzer hat das originale Herstellerbeispiel interaktiv erfolgreich simuliert. LTspice 26.2.1, Circuit C:\Users\chris\AppData\Local\LTspice\examples\Applications\LT3033.net, Modell C:\Users\chris\AppData\Local\LTspice\lib\sub\LT3033.sub, Direct Newton iteration succeeded in finding operating point, Total elapsed time 0.028 seconds. Installation und Modell funktionieren grundsätzlich; dies ist noch kein Nachweis unserer CV/CC-Anforderungen.
+
+1. Zunächst genau das unveränderte Herstellerbeispiel per Batch ausführen und frische Log-/RAW-Dateien verifizieren. Den bisherigen Start-Process-Aufruf prüfen: -ArgumentList @('-b', $deck) quotiert den Pfad mit Leerzeichen nicht zuverlässig. Explizit korrekt quotieren, alternativ eine temporäre Arbeitskopie in einem Pfad ohne Leerzeichen/Apostroph verwenden. Tatsächliche Kommandozeile, Exitcode und erzeugte Dateien prüfen. Keine proprietären Herstellerdateien committen.
+2. Falls das funktioniert, die eigene Test-Netlist korrigieren: PWRGD nicht direkt an ideale 5-V-Quelle anschließen, sondern gemäß Datenblatt beschalten; Pinbelegung, Eingangsabblockung und restliche Beschaltung mit Herstellerbeispiel vergleichen. Danach bisher beauftragte CV/CC/Rückstromtests durchführen. I(VUSB) mit korrektem Vorzeichen auswerten. Dropout- und Thermikannahmen ausdrücklich als solche kennzeichnen; keine pauschale Dropout-Garantie aus einem typischen Wert ableiten.
+3. Bei weiterhin fehlender Batchfunktion nach einer gezielten Korrekturrunde keine Endlosschleife: ausführbare interaktive Testschaltungen und kurze manuelle Anleitung liefern. Keine erfundenen Ergebnisse.
+4. Vollständige numerische Zeitreihen, Logs, tatsächlich verwendete eigene Testschaltungen und Auswertung ins bestehende Projekt übernehmen, handover/CODEX-TO-GPT.md aktualisieren und auf main committen/pushen. Sonstige bisherige Abgrenzungen bleiben bestehen.

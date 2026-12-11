@@ -72,3 +72,18 @@ eingeschlossen.
 
 Bis dahin darf kein Gesamtpreis als erreicht oder als belastbare Überschreitung
 behauptet werden. Die 75-EUR-Anforderung bleibt unverändert bestehen.
+
+## Laufende Kostenplanungsregeln
+
+Während der Konzeptentwicklung werden Bandbreiten, Schätzungen, bestätigte
+Preise und verbindliche Angebote getrennt geführt. Fehlende Positionen bleiben
+als fehlend gekennzeichnet und werden nicht mit null angesetzt. Versand, Steuern,
+Bestückung und einmalige Kosten werden ihrer tatsächlichen Zuordnung zugeordnet;
+Doppelzählungen sind auszuschließen.
+
+Soweit sinnvoll abgrenzbar, werden neben der Gesamtsumme die Zusatzkosten für
+Grundfunktion, WLAN, allgemeines NFC, flexible Energieversorgung, priorisierte
+Leistungsaddition, Datenspeicher-Dock und Audio/Sprachausgabe ausgewiesen.
+Gemeinsam genutzte Komponenten dürfen dabei nicht mehrfach vollständig
+angesetzt werden. Diese Regeln sind methodische Ergänzungen und keine neue
+Gesamtkalkulation.

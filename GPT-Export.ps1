@@ -92,30 +92,30 @@ try {
     New-ProjectArchive '02-Aktive-Software-und-Simulationen.zip' @(
         'm05-power-sharing-test',
         'm05-linear-feed-test',
+        'm05-lt3033-feed-test',
         'nfc-test-rp2040',
-        'tooling-test'
-    ) 'Aktive Simulations-, NFC-Test- und technische Testprojekte. Cache-, Build- und temporaere Dateien sind ausgeschlossen.'
+        'tooling-test',
+        'cost-model-r6.py'
+    ) 'Aktive Simulations-, NFC-Test-, Rechen- und technische Testprojekte. Cache-, Build- und temporaere Dateien sind ausgeschlossen.'
 
     New-ProjectArchive '03-PCB-Toolchain.zip' @(
         'pcb-toolchain'
     ) 'Aktuelle PCB-/KiCad-Toolchain ohne Python-Caches und generierte Builddaten.'
 
-    New-ProjectArchive '04-R6-Rechenmodelle.zip' @(
-        'cost-model-r6.py'
-    ) 'Aktuelles R6-Kostenmodell und zugehoerige direkt im Repository vorhandene Rechenquellen.'
-
-    New-ProjectArchive '05-Historische-Referenzen.zip' @(
+    New-ProjectArchive '05-Referenzen-und-Aktuelle-Reviews.zip' @(
         'hardware/quja-controller-r4',
-        'reviews/archive'
-    ) 'Ausschliesslich historische R4-/R5-Referenzen. Diese Dateien sind technische Vergleichsunterlagen und keine aktuellen Anforderungen.'
+        'reviews/archive',
+        'reviews/README.md',
+        'reviews/CLAUDE-REVIEW-R6-STATUS.md',
+        'handover'
+    ) 'Getrennte Bereiche für historische R4-/R5-Referenzen sowie aktuelle R6-Reviewstruktur, Bearbeitungsstatus und Übergaben; historische Unterlagen sind keine aktuellen Anforderungen.'
 
     # Neue, nicht bereits klassifizierte Top-Level-Projekte werden gesammelt, statt eine
     # starre Dateiliste zu pflegen. Bekannte Sonderbereiche werden separat behandelt.
     $knownDirectories = @('GPT-Export', '.git', 'hardware', 'reviews', 'm05-power-sharing-test', 'm05-linear-feed-test', 'nfc-test-rp2040', 'tooling-test', 'pcb-toolchain')
-    $additional = Get-ChildItem -LiteralPath $RepositoryRoot -Directory | Where-Object { $knownDirectories -notcontains $_.Name }
-    if ($additional) {
-        New-ProjectArchive '06-Weitere-relevante-Projekte.zip' @($additional.Name) 'Zusaetzliche Top-Level-Projekte, die nicht zu den bekannten R6-/A1-/Toolchain-Bereichen gehoeren; dynamisch erkannt.'
-    }
+    # Das Exportlimit wird durch die thematische Klassifizierung oben eingehalten;
+    # nicht klassifizierte Top-Level-Verzeichnisse werden nicht stillschweigend
+    # als weiteres Archiv aufgenommen.
 
     $previousErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
@@ -125,6 +125,38 @@ try {
     if ($gitExitCode -ne 0) { $gitCommit = $null }
     if (-not $gitCommit) { $gitCommit = 'kein Git-Commit vorhanden' }
     $gitShort = if ($gitCommit -match '^[0-9a-f]{40}$') { (& git -C $RepositoryRoot rev-parse --short HEAD).Trim() } else { 'n/a' }
+    $gitBranch = ((& git -C $RepositoryRoot branch --show-current 2>$null) | Out-String).Trim()
+    if (-not $gitBranch) { $gitBranch = 'nicht bestimmbar oder detached HEAD' }
+    $originRef = ((& git -C $RepositoryRoot rev-parse --verify origin/main 2>$null) | Out-String).Trim()
+    if ($originRef -match '^[0-9a-f]{40}$' -and $gitCommit -match '^[0-9a-f]{40}$') {
+        $behind = ((& git -C $RepositoryRoot rev-list --count HEAD..origin/main 2>$null) | Out-String).Trim()
+        $ahead = ((& git -C $RepositoryRoot rev-list --count origin/main..HEAD 2>$null) | Out-String).Trim()
+        $localRemoteComparison = "lokal voraus: $ahead, lokal zurück: $behind (Abgleich gegen vorhandene lokale Remote-Referenz)."
+    } else {
+        $localRemoteComparison = 'origin/main oder lokaler Commit nicht bestimmbar; lokaler Remote-Abgleich nicht möglich.'
+    }
+    $remoteQueryPreviousErrorActionPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $remoteQueryLine = ((& git -C $RepositoryRoot ls-remote origin refs/heads/main 2>$null) | Select-Object -First 1 | Out-String).Trim()
+    $remoteQueryExitCode = $LASTEXITCODE
+    $ErrorActionPreference = $remoteQueryPreviousErrorActionPreference
+    if ($remoteQueryExitCode -eq 0 -and $remoteQueryLine -match '^([0-9a-f]{40})\s+refs/heads/main$') {
+        $remoteMain = $matches[1]
+        $remoteQueryStatus = "erfolgreich; tatsächlich abgefragte origin/main-SHA: $remoteMain"
+        if ($originRef -match '^[0-9a-f]{40}$') {
+            if ($originRef -eq $remoteMain) {
+                $remoteComparison = "$localRemoteComparison; lokale origin/main entspricht dem tatsächlich abgefragten Remote-Stand."
+            } else {
+                $remoteComparison = "$localRemoteComparison; lokale origin/main weicht vom tatsächlich abgefragten Remote-Stand ab."
+            }
+        } else {
+            $remoteComparison = "$localRemoteComparison; lokale origin/main nicht vorhanden, tatsächlich abgefragte Remote-SHA: $remoteMain."
+        }
+    } else {
+        $remoteMain = 'nicht abgefragt'
+        $remoteQueryStatus = 'nicht erfolgreich; aktuelle Remote-SHA konnte in diesem Lauf nicht ermittelt werden.'
+        $remoteComparison = "$localRemoteComparison; tatsächlich abgefragter Remote-Stand nicht verfügbar."
+    }
     $gitStatus = @(& git -C $RepositoryRoot status --short 2>$null)
     $workingTree = if ($gitStatus.Count -gt 0) { 'Ja - uncommittete oder ungetrackte Aenderungen vorhanden.' } else { 'Nein.' }
     $revision = if ((Get-Content -Raw (Join-Path $RepositoryRoot 'REQUIREMENTS.md')) -match '\bR6\b') { 'R6' } else { 'nicht automatisch bestimmt' }
@@ -133,7 +165,8 @@ try {
     $fileLines = ((@('- `00-PROJEKTSTAND.md` (automatisch erzeugt)') + ($exportFiles | ForEach-Object { '- `' + $_.Name + '` (' + $_.Length + ' Bytes)' })) -join [Environment]::NewLine)
     $zipLines = ($archiveDescriptions.GetEnumerator() | ForEach-Object { '- `' + $_.Key + '` - ' + $_.Value }) -join [Environment]::NewLine
     $missing = (@(
-        '- Kein Git-Commit vorhanden; der Export ist deshalb nicht auf einen Commit referenzierbar.',
+        '- Ein Export mit lokalen Änderungen ist trotz Commit-SHA nicht vollständig durch den Commit identifiziert; der Arbeitsbaumstatus ist deshalb mitzulesen.',
+        '- Falls `origin/main` nur als veraltete lokale Remote-Referenz vorliegt, muss vor einer Übergabe ein erneuter Remote-Abgleich erfolgen.',
         '- R6 enthaelt weiterhin offene technische Qualifikationen, insbesondere Carrier/GPIO, Scan-MCU-Details, NFC-Type-4-/APDU-Nachweis, PowerPath, Audio und Dock.',
         '- `REQUIREMENTS.md` und `OPEN_ISSUES.md` sind gemeinsam zu lesen: Anforderungen und Prioritaeten stehen in `REQUIREMENTS.md`; offene Bearbeitungspunkte und Detailstatus in `OPEN_ISSUES.md`.',
         '- Historische R4/R5-Unterlagen duerfen keine R6-Entscheidung ueberschreiben.'
@@ -148,6 +181,9 @@ try {
         '',
         ('- Exportzeitpunkt: ' + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss zzz')),
         ('- Git-Commit: `' + $gitCommit + '` (Kurzform: `' + $gitShort + '`)'),
+        ('- Git-Branch: `' + $gitBranch + '`'),
+        ('- Remote-Abgleich: ' + $remoteComparison),
+        ('- Nicht verändernder Remote-Statuscheck via `git ls-remote origin refs/heads/main`: ' + $remoteQueryStatus),
         ('- Uncommittete/ungetrackte Aenderungen: ' + $workingTree),
         ('- Aktuelle Projektrevision: **' + $revision + '**'),
         '- Datenquelle: Repository-Stand zum Exportzeitpunkt; `GPT-Export` ist nur Uebergabeprodukt.',
@@ -166,7 +202,7 @@ try {
         '- `OPEN_ISSUES.md`: verbindlicher offener Arbeitsstand und Bearbeitungsprioritaeten, untergeordnet zu bestaetigten Anforderungen.',
         '- `ARCHITEKTUR-R6.md`, `GPIO-MATRIX-R6.md`, `POWER-BUDGET-R6.md`, `NFC-SELECTION-R6.md`, `BOM-KOSTEN-R6.md`, `SAFETY-TESTPLAN-R6.md`: aktuelle R6-Arbeitsdokumente.',
         '- `AGENTS.md`: Arbeitsregeln und Exportregeln.',
-        '- R4/R5 in `05-Historische-Referenzen.zip`: technische Referenzen, nicht freigegebene aktuelle Anforderungen.',
+        '- `05-Referenzen-und-Aktuelle-Reviews.zip`: R4/R5 unter `reviews/archive` und aktuelle R6-Reviews in getrennten Pfaden; historische Dokumente sind keine freigegebenen aktuellen Anforderungen.',
         '',
         '## Fehlende oder widerspruechliche Informationen',
         '',

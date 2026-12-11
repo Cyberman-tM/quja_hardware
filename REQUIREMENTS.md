@@ -72,3 +72,21 @@ Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwares
 - Keine manuelle Auswahl der Batteriechemie. Einzelzellüberwachung aller vier AA-Zellen ist bevorzugt. Zwei bedrahtete 10-kΩ-NTCs, optional vier, mit hardwareseitiger Temperaturabschaltung und Sensordefekterkennung.
 - Adaptive Reduzierung der Batteriebelastung, Spannungs-/Strommessung aller drei Quellen und hardwareseitig verriegelte Sicherheitsabschaltung mit bewusstem Aus-/Wiedereinschalten sind erforderlich beziehungsweise zu qualifizieren.
 - Batteriehalter zählt zum 75-EUR-Kostenrahmen, Batterien und Powerbank nicht. Bluetooth bleibt im Batteriebetrieb verfügbar; Recovery erfolgt ausschließlich über USB.
+
+## Anforderungsmotivationen und Einordnung
+
+Die folgenden Motive sind aus bestätigten Anforderungen und Nutzerentscheidungen
+abgeleitet. Sie ergänzen die Anforderungen, ersetzen sie aber nicht. Nicht
+aufgeführte Motive bleiben offen und werden nicht aus technischen Präferenzen
+erschlossen.
+
+| Einordnung | Bestätigte Anforderung oder Produkteigenschaft | Motivation und Abgrenzung |
+|---|---|---|
+| Gewünschte Produkteigenschaft / bevorzugte Implementierungsvariante | Flexible Nutzung mehrerer Energiequellen einschließlich angestrebter priorisierter Leistungsaddition | Die Flexibilität und Leistungsaddition sind eigenständige Produkteigenschaften, nicht nur Mittel zur Deckung des elektrischen Bedarfs. Die konkrete Topologie bleibt offen; eine ausreichende Einzelquelle allein verwirft das Ziel nicht. |
+| Funktionale Anforderung | NFC Type 2 und Type 4, NDEF sowie Lesen/Schreiben im bestehenden Umfang | NFC dient neben Identifikation und Konfiguration der Datenpyramide als allgemeines NFC-Lese- und Schreibgerät. Eine Reduktion auf Type 2 allein wegen der Pyramide wäre eine Funktionsreduktion. |
+| Kostenziel | 75 EUR Beschaffungskosten je Tastatur bei zehn Stück | Überschreitungen werden transparent ausgewiesen. Funktionen und Sicherheitsanforderungen werden nicht eigenmächtig gestrichen, um das Ziel rechnerisch einzuhalten. |
+
+Die endgültige gemeinsame Durchsicht von Anforderungen und Motivationen ist ein
+späteres Arbeitspaket mit dem Nutzer. Eine bevorzugte Implementierungsvariante
+ist bis zu ihrer technischen Bestätigung weder eine Freigabe noch eine neue
+verbindliche Architekturentscheidung.

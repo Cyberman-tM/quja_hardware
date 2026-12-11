@@ -89,3 +89,56 @@ Projektdateien geändert.
 - Eigene Simulationsergebnisse und Zeitreihen fehlen weiterhin bewusst.
   Offene Fragen: drei manuellen Testfälle ausführen, CSV/Raw/Log sichern,
   Strombilanz und stationäres Verhalten bewerten.
+
+## Aktualisierung Dokumentations- und Entwicklungsprozess – 12.12.2026
+
+- Rollen und bevorzugte Einsatzgebiete mehrerer KI-Systeme, Unabhängigkeit von
+  Mehrheitsmeinungen, Nachweisprioritäten, Reviewablauf und Eskalation nach zwei
+  erfolglosen Lösungsversuchen wurden in `AGENTS.md` ergänzt.
+- `REQUIREMENTS.md` dokumentiert jetzt bestätigte Motivationen für flexible
+  Energieversorgung/Leistungsaddition, allgemeine NFC-Funktion und das
+  unveränderte 75-EUR-Kostenziel.
+- `DECISIONS.md` erfasst wesentliche eindeutige R6-Entscheidungen; Reviewbefunde
+  werden nicht automatisch als bestätigt übernommen.
+- `reviews/README.md` und `reviews/CLAUDE-REVIEW-R6-STATUS.md` definieren die
+  aktuelle Reviewstruktur. Aktive Claude-Originalberichte oder Erwiderungen
+  wurden im Repository nicht gefunden; der Befundstatus bleibt „Noch nicht
+  bewertet“.
+- `BOM-KOSTEN-R6.md` enthält laufende Regeln für Bandbreiten, fehlende
+  Positionen, Preisarten, Nebenkosten und Eigenschafts-Zusatzkosten; eine neue
+  Gesamtkalkulation wurde nicht erstellt.
+- `GPT-Export.ps1` erfasst Branch, vollständige Commit-SHA, lokale Änderungen,
+  vorhandene `origin/main`-Abweichung und die getrennte aktuelle/historische
+  Reviewablage. Der Export enthält 25 Dateien und bleibt damit im Limit.
+
+Betroffene Dateien: `AGENTS.md`, `REQUIREMENTS.md`, `DECISIONS.md`, `README.md`,
+`BOM-KOSTEN-R6.md`, `GPT-Export.ps1`, `reviews/README.md`,
+`reviews/CLAUDE-REVIEW-R6-STATUS.md`, `handover/CODEX-TO-GPT.md`.
+
+Keine Hardware-, Firmware-, KiCad-, GPIO-, Sicherheits- oder sonstigen
+technischen Projektentscheidungen wurden in diesem Arbeitspaket geändert.
+Offen bleiben der tatsächliche Claude-Reviewbericht und die gemeinsame Bewertung
+seiner Befunde. `git fetch origin` scheitert lokal an fehlender
+Schreibberechtigung der Sandbox-Gruppe für `.git/FETCH_HEAD`; der nicht
+verändernde Ersatzcheck `git ls-remote origin refs/heads/main` war erfolgreich
+und meldete `fd9776751ccdad7b4debe82842d48c16a2978433`. `GPT-Export.ps1` weist
+lokale `origin/main`-Referenz und tatsächlich abgefragten Remote-Stand getrennt
+aus.
+
+## Korrektur Übergabeprozess und Übernahme Claude-Review – 12.12.2026
+
+- `origin/main` bleibt die führende gemeinsame Projektquelle und normale
+  Transferstelle zwischen ChatGPT und Codex.
+- `GPT-Export.ps1` ist ausschließlich Rückfalllösung; regelmäßige Exporte sind
+  im normalen Arbeitsprozess nicht erforderlich. Das Limit von 25 Dateien gilt
+  nur für das erzeugte Übergabeprodukt, nicht für die Repository-Struktur.
+- Die beiden aktuellen R6-Dokumente wurden unverändert unter `reviews/` abgelegt:
+  `reviews/CLAUDE-REVIEW-R6.md` und
+  `reviews/CLAUDE-REVIEW-R6-RESPONSE.md`. SHA-256-Prüfung gegen Desktop bzw.
+  Downloads war für beide Dateien identisch.
+- `reviews/README.md` verlinkt beide Originale; `reviews/CLAUDE-REVIEW-R6-STATUS.md`
+  führt sie als aktuelle Quellen und lässt sämtliche Befunde „Noch nicht
+  bewertet“.
+- Es erfolgte keine technische Abarbeitung, Zusammenfassung als Ersatz für die
+  Originale oder eigenmächtige Bewertung der Claude-Befunde. Der GPT-Export wurde
+  auftragsgemäß nicht erneut erstellt.

@@ -1,0 +1,15 @@
+# Reviews und Stellungnahmen
+
+`reviews/` trennt aktuelle R6-Arbeiten von historischen R4-/R5-Referenzen.
+
+- Aktuelle unabhängige Reviews: Originalberichte, unverändert.
+- Stellungnahmen und Erwiderungen: getrennte Dokumente, unverändert neben dem Original.
+- Bearbeitungsstatus: `CLAUDE-REVIEW-R6-STATUS.md` und spätere Statuslisten.
+- Historische Referenzen: ausschließlich unter `reviews/archive/`.
+
+Aktuelle R6-Dokumente:
+
+- [CLAUDE-REVIEW-R6.md](CLAUDE-REVIEW-R6.md) – ursprünglicher unabhängiger Reviewbericht, unverändert übernommen.
+- [CLAUDE-REVIEW-R6-RESPONSE.md](CLAUDE-REVIEW-R6-RESPONSE.md) – Erwiderung auf ChatGPTs Stellungnahme, unverändert übernommen.
+- [CLAUDE-REVIEW-R6-STATUS.md](CLAUDE-REVIEW-R6-STATUS.md) – Bearbeitungsstatus; keine Befunde werden dadurch technisch bewertet oder bestätigt.
+

@@ -1,0 +1,22 @@
+# Claude-Review R6 – Bearbeitungsstatus
+
+## Quellenlage
+
+Stand: 2026-12-12. Die aktuellen Quellen sind [CLAUDE-REVIEW-R6.md](CLAUDE-REVIEW-R6.md)
+und [CLAUDE-REVIEW-R6-RESPONSE.md](CLAUDE-REVIEW-R6-RESPONSE.md). Beide wurden
+vollständig und unverändert aus den bereitgestellten Dateien übernommen. Die
+historische Ablage unter `reviews/archive/` enthält R4-/R5-Referenzen und wird
+nicht als R6-Reviewquelle behandelt.
+
+## Befundliste
+
+| Kategorie | Befund | Status | Begründung/Nächster Schritt |
+|---|---|---|---|
+| Noch nicht bewertet | Claude-Gesamtreview und einzelne technische Befunde | Noch nicht bewertet | Die Originalquellen liegen jetzt vor. Die gemeinsame Bewertung mit dem Nutzer steht noch aus. |
+| Noch nicht bewertet | Erwiderung auf ChatGPTs Stellungnahme | Noch nicht bewertet | Als Stellungnahme vollständig abgelegt; keine daraus abgeleitete technische Entscheidung. |
+
+Die Kategorien für spätere Einträge sind: **Übernehmen**, **Untersuchen**,
+**Diskutieren**, **Zurückweisen**, **Bereits bekannt** und **Noch nicht
+bewertet**. Ein Statuswechsel erfolgt nur mit nachvollziehbarem Nachweis oder
+ausdrücklicher Nutzerentscheidung. Kein Reviewbefund ist durch diese Datei als
+technische Entscheidung bestätigt.

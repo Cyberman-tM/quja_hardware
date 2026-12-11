@@ -1,0 +1,99 @@
+# Zentrale Entscheidungen – R6
+
+Dieses Dokument protokolliert wesentliche technische und konzeptionelle
+Entscheidungen. `REQUIREMENTS.md` bleibt die verbindliche Anforderungsquelle.
+Statuswerte: Offen, Vorgeschlagen, Bestätigt, Verworfen, Überholt.
+
+## D-R6-001 – R6-Anforderungen als verbindliche Quelle
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: gesamtes Projekt
+- Zielsetzung und Motivation: Einen eindeutigen Vorrang aktueller Anforderungen vor R4/R5-Referenzen schaffen.
+- Alternativen: historische Dokumente gleichrangig behandeln; Status je Modul separat ableiten.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `README.md`
+- Einwände/Abweichungen: Offene technische Qualifikationen bleiben bestehen.
+- Entscheidung und Begründung: **Bestätigt** – `REQUIREMENTS.md` hat bei Widersprüchen Vorrang; R4/R5 sind Referenzen.
+- Erneute Betrachtung: nur bei bestätigter Nutzerentscheidung zur Revision.
+
+## D-R6-002 – A1-Hardware unverändert
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: A1, M01–M14
+- Zielsetzung und Motivation: Die vorhandenen passiven A1-Platinen und ihre Toolchain schützen.
+- Alternativen: A1 für R6 ändern; Matrix neu auslegen.
+- Nachweise: `REQUIREMENTS.md`, `README.md`
+- Einwände/Abweichungen: Keine technische Änderung in diesem Arbeitspaket.
+- Entscheidung und Begründung: **Bestätigt** – A1, Footprints und PCB-Toolchain bleiben unverändert.
+- Erneute Betrachtung: nur durch ausdrücklichen neuen Auftrag.
+
+## D-R6-003 – M01 ESP32-S3-WROOM-1-N16R8
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: M01, M14
+- Zielsetzung und Motivation: Rechen-, Funk- und Speicherbasis der physischen Tastatur bereitstellen.
+- Alternativen: WROOM-1U; kompatibles Entwicklungsboard nur fürs Prototyping.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`
+- Einwände/Abweichungen: Carrier, GPIOs, Antenne und Grundbeschaltung sind offen.
+- Entscheidung und Begründung: **Bestätigt** – WROOM-1-N16R8 ist festgelegt; WROOM-1U bleibt Rückfalloption.
+- Erneute Betrachtung: bei mechanischen oder funktechnischen Problemen.
+
+## D-R6-004 – M04 sieben logische LED-Kanäle
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: M04
+- Zielsetzung und Motivation: Statusanzeigen für USB, Bluetooth, WLAN, choH, Num und Pyramide abbilden.
+- Alternativen: RGB-/10-Kanal-Ansatz; TLC59282DBQ.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `M04-LED-RECHERCHE-R6.md`
+- Einwände/Abweichungen: Treiber, Strombegrenzung und Helligkeitsregelung sind noch zu qualifizieren.
+- Entscheidung und Begründung: **Bestätigt** – sieben Kanäle, SN74LVC595A bevorzugt, ein Ausgang frei.
+- Erneute Betrachtung: nur bei nachgewiesenem technischem Problem.
+
+## D-R6-005 – Priorisierte Leistungsaddition als Produkteigenschaft
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: M05, M07, M12
+- Zielsetzung und Motivation: Flexible Energieversorgung und Leistungsaddition unabhängig vom Mindestbedarf der Tastatur ermöglichen.
+- Alternativen: reine Quellenumschaltung; einzelne Quelle als ausreichende Begründung.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `M05-LEISTUNGSADDITION-SIMULATION-R6.md`
+- Einwände/Abweichungen: Topologie, Stromteilung, Thermik und Hardware-Latch sind offen; Simulation ist kein Realnachweis.
+- Entscheidung und Begründung: **Bestätigt** – Addition aller drei Quellen und Priorität USB-Daten > USB-Strom > Batterie bleiben funktional gefordert.
+- Erneute Betrachtung: nur durch Nutzerentscheidung zur Produkteigenschaft.
+
+## D-R6-006 – Allgemeine NFC-Funktion Type 2 und Type 4
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: M08–M11
+- Zielsetzung und Motivation: NFC soll neben der Pyramidenkonfiguration als allgemeines Lese-/Schreibgerät nutzbar sein.
+- Alternativen: nur NFC Forum Type 2; ISO 14443-A als ausreichender Nachweis.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `NFC-SELECTION-R6.md`
+- Einwände/Abweichungen: Reader, Type-4/APDU, Authentifizierung und reale Tests sind offen.
+- Entscheidung und Begründung: **Bestätigt** – Type 2 und Type 4, NDEF und Verifikation bleiben Anforderungen.
+- Erneute Betrachtung: keine Reduktion ohne ausdrückliche Nutzerentscheidung.
+
+## D-R6-007 – Passive Pyramide mit zwei microSD-Karten
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: M09–M11
+- Zielsetzung und Motivation: Austauschbaren Datenspeicher in der passiven Pyramide bereitstellen.
+- Alternativen: Pyramiden-MCU, zusätzlicher SD-Controller, USB-Kartenleser, eMMC.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`
+- Einwände/Abweichungen: JBOD/RAID1 und Fehlerfallqualifikation bleiben offen.
+- Entscheidung und Begründung: **Bestätigt** – zwei direkt am ESP32-S3 angebundene Karten, fünf SPI-Signale, keine automatische destruktive Initialisierung.
+- Erneute Betrachtung: nur bei bestätigtem neuen Speicherbedarf.
+
+## D-R6-008 – M12-Bedienelemente konzeptionell abgeschlossen
+
+- Datum/Stand: 2026-12-11, R6
+- Betroffene Module: M12
+- Zielsetzung und Motivation: Hardwareseitig eindeutige Betriebs-, Recovery- und Funkbedienung.
+- Alternativen: andere Schalterfamilien und TE-Rückfalloptionen.
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `M12-BEDIENELEMENTE-RECHERCHE-R6.md`
+- Einwände/Abweichungen: endgültige Bauteilauswahl, Beschaltung und Qualifikation fehlen.
+- Entscheidung und Begründung: **Bestätigt** – ON–OFF–RECOVERY, separate WLAN-/Bluetooth-Bedienung und die dokumentierten bevorzugten Kandidaten bilden den konzeptionellen Stand.
+- Erneute Betrachtung: bei Bauteil-, Mechanik- oder Qualifikationsproblemen.
+
+## Nicht bestätigte Reviewvorschläge
+
+Claude- oder andere Reviewberichte werden hier nicht automatisch als
+Entscheidungen übernommen. Solche Befunde stehen zunächst in der jeweiligen
+Review-Statusdatei.

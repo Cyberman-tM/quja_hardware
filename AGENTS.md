@@ -18,12 +18,14 @@ Dieses Repository ist ausschließlich für die physische klingonische Tastatur, 
 R4 unter `hardware/quja-controller-r4/` (oder tatsächlicher vorhandener Pfad): ARCHITEKTUR-R4.md, GPIO-MATRIX.md, SPEICHER-UND-RECOVERY.md, PRUEFPLAN.md, BOM-KOSTEN.md, QUELLEN.md, RECHENWERTE.md, energie.py, kosten.py, kalkulationsbasis.json. Alte Revisionen unter `reviews/archive/`. Pfade sind Vorschläge, nicht Voraussetzung.
 
 ## GPT-Export
+- GitHub unter `origin/main` ist die führende gemeinsame Projektquelle und die normale Transferstelle zwischen ChatGPT und Codex. Der lokale Repository-Stand und seine Git-Historie sind gegenüber einem Export maßgeblich.
+- `GPT-Export.ps1` bleibt ausschließlich eine Rückfalllösung für ausdrücklich benötigte Übergaben oder Wiederherstellungen. Im normalen Arbeitsprozess sind keine regelmäßigen GPT-Exporte erforderlich.
 - Der Auftrag `GPT-Export aktualisieren` bedeutet: `GPT-Export.ps1` aus dem Repository-Wurzelverzeichnis ausführen.
 - `GPT-Export/` ist ein vollständig neu erzeugtes Übergabeprodukt. Das Skript löscht den bisherigen Export innerhalb des Repositorys und baut ihn aus dem aktuellen Repository-Stand neu auf; Dateien aus früheren Exporten dürfen nicht erhalten bleiben.
 - Alle aktuellen Markdown-Dokumente im Repository-Wurzelverzeichnis werden dynamisch direkt exportiert. Neue relevante technische Bereiche werden in thematisch benannte ZIP-Dateien aufgenommen; Builddaten, Caches, temporäre Dateien und vorhandene alte ZIP-Exporte werden nicht als Quelle übernommen.
-- Aktive KiCad-, Software-, Simulations-, Toolchain- und Rechenquellen bleiben in getrennten Archiven. R4/R5 und `reviews/archive/` werden ausschließlich in `05-Historische-Referenzen.zip` bereitgestellt und müssen im Übergabestatus als historische Referenzen erkennbar bleiben.
+- Aktive KiCad-, Software-, Simulations-, Toolchain- und Rechenquellen bleiben in getrennten Archiven. R4/R5 und `reviews/archive/` werden im Referenzarchiv bereitgestellt; aktuelle Reviews bleiben darin in getrennten Pfaden und müssen im Übergabestatus eindeutig von historischen Referenzen unterschieden werden.
 - `GPT-Export/00-PROJEKTSTAND.md` wird bei jedem Lauf automatisch erzeugt und enthält Zeitpunkt, Git-Status, Revision, vollständige Dateiliste, ZIP-Inhalte, Dokumentprioritäten sowie fehlende oder widersprüchliche Informationen.
-- Das technische Limit beträgt 25 Exportdateien; angestrebt werden höchstens 20. Bei Überschreitung muss die Archivierung thematisch verdichtet werden, ohne verbindliche aktuelle Dokumente zu entfernen.
+- Das technische Limit von 25 Dateien betrifft ausschließlich das erzeugte Übergabeprodukt `GPT-Export/`, nicht die Repository-Struktur. Bei einem ausdrücklich angeforderten Export muss die Archivierung bei Überschreitung thematisch verdichtet werden, ohne verbindliche aktuelle Dokumente zu entfernen.
 - `GPT-Export/` ist niemals eine Entwicklungsquelle. Änderungen erfolgen ausschließlich im Repository; anschließend wird der Export erneut erzeugt.
 
 ## Gemeinsame Zusammenarbeit mit ChatGPT und Codex
@@ -33,3 +35,25 @@ R4 unter `hardware/quja-controller-r4/` (oder tatsächlicher vorhandener Pfad): 
 - Vor neuen Arbeiten werden Remote-Änderungen geprüft (`git fetch` beziehungsweise ein geeigneter Abgleich mit `origin/main`).
 - Fremde Änderungen dürfen nicht ungeprüft überschrieben werden; bei Konflikten werden Herkunft und gewünschte Auflösung geklärt.
 - Der GPT-Export bleibt als Rückfalllösung erhalten und wird bei Bedarf mit `GPT-Export.ps1` neu erzeugt; das generierte Verzeichnis `GPT-Export/` bleibt aus dem Entwicklungsstand ausgeschlossen.
+
+## Rollen und Zusammenarbeit mehrerer KI-Systeme
+- Der Nutzer ist Product Owner und entscheidet Anforderungen, Prioritäten und endgültige Freigaben.
+- ChatGPT übernimmt bevorzugt Systemarchitektur, Anforderungsmanagement, modulübergreifende Zusammenhänge, technische Diskussion und Koordination.
+- Codex übernimmt bevorzugt Implementierung, Repository-Pflege, Simulationen, automatisierte Prüfungen und technische Dokumentation.
+- Claude übernimmt bevorzugt unabhängige technische Reviews und Architekturkritik; Gemini Recherche und alternative Lösungsansätze; Copilot Implementierungsunterstützung und zusätzliche Code-Reviews; Zenode Elektronikrecherche, Datenblattprüfung und Schaltungskonzepte.
+- Diese Rollen sind bevorzugte Einsatzgebiete, keine exklusiven Zuständigkeiten. Zusätzliche Systeme werden nur bei erwartetem Erkenntnisgewinn eingesetzt.
+- Die Anzahl zustimmender KI-Systeme ist kein Richtigkeitsnachweis. Entscheidungen werden nicht durch Abstimmungen zwischen KI-Systemen getroffen; Herstellerdaten, Spezifikationen, nachvollziehbare Berechnungen, validierte Simulationen und reproduzierbare Messungen haben Vorrang.
+- Herstellerangaben, garantierte und typische Werte, absolute Maximalwerte, Berechnungen, Simulationen, Messungen und Annahmen sind ausdrücklich zu trennen. Widersprüche werden anhand von Nachweisen untersucht.
+- Ein unabhängiger Reviewer erhält zunächst Anforderungen, relevanten Repository-Stand, Arbeitsunterlagen und einen klaren Auftrag; fremde Review-Schlussfolgerungen werden nicht als Vorgabe mitgeliefert. Reviewberichte genehmigen keine Umsetzung.
+- Nach zwei aufeinanderfolgenden Versuchen ohne substanziellen technischen Fortschritt werden Zielsetzung, Annahmen und Architektur erneut bewertet; mindestens ein grundsätzlich anderer Ansatz und bei Bedarf ein unabhängiges System werden betrachtet. Weitere Iterationen benötigen erwarteten Erkenntnisgewinn.
+
+## Anforderungen, Entscheidungen und Reviews
+- `REQUIREMENTS.md` bleibt die verbindliche Quelle. Neben der Anforderung werden dort, soweit bestätigt, Produktziel, funktionale Anforderung, technische Randbedingung, Sicherheitsanforderung, Kostenziel und bevorzugte Implementierungsvariante unterschieden. Eine bevorzugte Variante ist kein Ersatz für das eigentliche Ziel.
+- `DECISIONS.md` dokumentiert wesentliche Entscheidungen mit ID, Stand, Motivation, Alternativen, Nachweisen, Einwänden, Begründung und Status. Es ersetzt `REQUIREMENTS.md` nicht; verworfene Alternativen bleiben nachvollziehbar.
+- Aktuelle unabhängige Reviews, Stellungnahmen, Bearbeitungsstatus und historische Referenzen werden unter `reviews/` getrennt gehalten. Originalberichte bleiben unverändert. Ohne ausdrückliche Nutzerentscheidung bleiben Reviewbefunde „Noch nicht bewertet“.
+
+## Kostenplanung als laufende Arbeitsregel
+- Kosten werden bereits in der Konzeptphase mit nachvollziehbaren Bandbreiten geführt. Fehlende Positionen werden ausdrücklich ausgewiesen und niemals als null angesetzt.
+- Schätzungen, bestätigte Preise und verbindliche Angebote werden getrennt gekennzeichnet. Versand, Steuern, Bestückung und einmalige Kosten werden ihrer tatsächlichen Zuordnung entsprechend berücksichtigt; Doppelzählungen sind zu vermeiden.
+- Neben der Gesamtsumme werden, soweit sinnvoll abgrenzbar, Zusatzkosten einzelner Produkteigenschaften ausgewiesen, insbesondere Grundfunktion, WLAN, allgemeines NFC, flexible Energieversorgung, priorisierte Leistungsaddition, Datenspeicher-Dock sowie Audio/Sprachausgabe. Gemeinsam genutzte Komponenten werden nicht mehrfach vollständig berechnet.
+- Diese Regeln ändern weder das 75-EUR-Ziel noch die Anforderungen und lösen keine neue Gesamtkalkulation in diesem Arbeitspaket aus.

@@ -14,6 +14,8 @@ Aktive Einstiege:
 - [BOM-KOSTEN-R6.md](BOM-KOSTEN-R6.md) – R6-Kostenmodell
 - [cost-model-r6.py](cost-model-r6.py) – reproduzierbare Summen der R6-Planrechnung
 - [SAFETY-TESTPLAN-R6.md](SAFETY-TESTPLAN-R6.md) – Sicherheitsprüfplan
+- [DECISIONS.md](DECISIONS.md) – zentrale Entscheidungsdokumentation
+- [reviews/CLAUDE-REVIEW-R6-STATUS.md](reviews/CLAUDE-REVIEW-R6-STATUS.md) – Bearbeitungsstatus unabhängiger R6-Reviewbefunde
 - [M04-LED-RECHERCHE-R6.md](M04-LED-RECHERCHE-R6.md) – LED-Arbeitsstand und Qualifikation
 - [M06-AUDIO-RECHERCHE-R6.md](M06-AUDIO-RECHERCHE-R6.md) – Audio-Arbeitsstand und Qualifikation
 - [M12-BEDIENELEMENTE-RECHERCHE-R6.md](M12-BEDIENELEMENTE-RECHERCHE-R6.md) – bestätigte Bedienelemente, Kandidaten und Qualifikation
@@ -30,3 +32,8 @@ Anforderungen eingelesen.
 
 Es wurden keine A1-Produktionsdateien, Footprints, Platinenlayouts oder
 Schaltpläne verändert.
+
+Aktive Reviews und Stellungnahmen werden unter `reviews/` getrennt von den
+historischen R4-/R5-Archiven geführt. Im aktuellen Repository liegen noch keine
+Claude-Originalberichte oder Erwiderungen vor; der R6-Status kennzeichnet die
+Befunde daher als noch nicht bewertet.

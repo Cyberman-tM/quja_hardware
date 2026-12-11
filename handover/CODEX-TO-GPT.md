@@ -51,3 +51,23 @@ Projektdateien geändert.
   unverändert.
 - Restfragen: autorisierte Modellbereitstellung, ngspice-Kompatibilität und
   Bestätigung der LT3033-Pinreihenfolge; danach Prüfstandsplan ausführen.
+
+## Fortsetzung LTspice – 11.12.2026
+
+- `origin/main` wurde abgerufen und der lokale saubere `main` auf `5d32518`
+  fast-forwarded.
+- LTspice, `LT3033.sub`, `LT3033.asy` und das offizielle `LT3033.asc`-Beispiel
+  wurden lokal gefunden. Die sichtbare Pinreihenfolge wurde verifiziert;
+  das proprietäre Modell bleibt außerhalb des Repositories.
+- `m05-lt3033-feed-test/scripts/run_native_smoke.ps1` und
+  `spice/lt3033_native_smoke.cir` binden das lokale ADI-Modell nativ ein.
+  Der Batch-Aufruf erzeugte in dieser Umgebung trotz Wartezeit weder Log noch
+  Raw-Datei; deshalb keine erfundenen CV-/CC-/Rückstromergebnisse.
+- `write_analysis.ps1` und `write_analysis.py` markieren Dropout/nicht
+  erreichbare Sollwerte korrekt, berücksichtigen typischen GND-Strom und
+  rechnen 3,3 V × 1,42/2,0 A mit explizit angenommener 85-%-Wandler-
+  effizienz auf den Busstrom um. Die CSV umfasst 82 Berechnungszeilen.
+- Betroffene Pfade: `m05-lt3033-feed-test/`,
+  `M05-EINSPEISEPFAD-RECHERCHE-R6.md`, `OPEN_ISSUES.md`.
+- Offene Fragen: interaktive LTspice-Ausführung oder funktionierender
+  Batchhost, danach vollständige Zeitreihen und die drei Grundtests.

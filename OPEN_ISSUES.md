@@ -215,8 +215,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
 24. M05 LT3033-Referenztest 11.12.2026: `m05-lt3033-feed-test/` ist angelegt
     und enthält Herstellerkonfiguration, ausführbares ngspice-Testgerüst,
     Berechnungs-CSV und Prüfstandsplan. Das offizielle ADI-LTspice-Modell war
-    auf dem Prüfhost nicht verfügbar; LTspice ist nicht installiert und das
-    Modell wurde wegen ungeklärter Weitergabebedingungen nicht committed.
-    Keine Simulation wurde vorgetäuscht. Offen bleiben Modellbereitstellung,
-    ngspice-Kompatibilität, Pinreihenfolge, CV/CC-Messung, Rückstromtest,
-    Spannungsreserve, Thermik und Kostenprüfung.
+    auf dem Prüfhost zunächst nicht verfügbar; das Modell wurde wegen
+    ungeklärter Weitergabebedingungen nicht committed. Keine Simulation wurde
+    vorgetäuscht. Offen bleiben CV/CC-Messung, Rückstromtest, Spannungsreserve,
+    Thermik und Kostenprüfung.
+
+25. M05 LT3033-Fortsetzung 11.12.2026: Das offizielle ADI-Modell und Symbol
+    sind nach installierter LTspice-Aktualisierung lokal vorhanden; die
+    sichtbare Pinreihenfolge wurde verifiziert. Der native Batch-Smoke-Test
+    beendet sich in der aktuellen Umgebung jedoch ohne LTspice-Log oder
+    Raw-Zeitreihe. Interaktive Ausführung oder ein funktionierender Batchhost
+    bleibt erforderlich. Die Berechnung wurde um Dropout-Kennzeichnung,
+    typischen GND-Strom und explizite 85-%-Wandlerannahme ergänzt.

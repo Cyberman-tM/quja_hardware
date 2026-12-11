@@ -14,9 +14,14 @@ nur daraus abgeleitete Berechnungen.
 ## Modellstatus
 
 - Simulator vorhanden: ngspice 47 (`C:\Tools\ngspice\bin\ngspice_con.exe`).
-- LTspice auf dem Prüfhost: nicht gefunden.
-- Offizielle Modelldatei: nicht im Repository und nicht lokal verfügbar.
-- ngspice-Kompatibilität: nicht nachgewiesen.
+- LTspice auf dem Prüfhost: installiert unter
+  `C:\Users\chris\AppData\Local\Programs\ADI\LTspice\LTspice.exe`.
+- Offizielle Modelldatei: lokal vorhanden unter
+  `C:\Users\chris\AppData\Local\LTspice\lib\sub\LT3033.sub`.
+- Offizielles Symbol: lokal vorhanden unter
+  `C:\Users\chris\AppData\Local\LTspice\lib\sym\PowerProducts\LT3033.asy`.
+- ngspice-Kompatibilität: nicht nachgewiesen; das Modell ist eine native
+  LTspice-Datei.
 - Lizenz/Weitergabebedingungen des ADI-Modells: vor einer Übernahme zu
   bestätigen; deshalb wird keine Modelldatei committed.
 - Ersatzmodell: bewusst nicht erstellt; ein Ersatz würde das zu prüfende
@@ -27,4 +32,6 @@ nur daraus abgeleitete Berechnungen.
 Die Datenblattwerte für ADJ-Referenz, Stromlimit, Dropout, Reverse Current,
 Kondensatoren und GND-Strom sind Herstellerdaten. Die R_ILIM-Werte und
 Verlust-/Busstromwerte in `results/analysis.csv` sind Berechnungen mit
-ausgewiesenen Annahmen. Es gibt in diesem Projekt keine Simulationsergebnisse.
+ausgewiesenen Annahmen. Der native Batch-Smoke-Test wurde angesetzt, lieferte
+aber auf diesem Host weder Log noch Raw-Datei; damit bleiben alle Regelungs-,
+Rückstrom- und Zeitreihenergebnisse offen.

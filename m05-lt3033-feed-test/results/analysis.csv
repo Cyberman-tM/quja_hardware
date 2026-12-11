@@ -1,81 +1,83 @@
-﻿"case","current_A","r_ilim_ohm","status"
-"ILIM_100mA","0,1","5233","formula-derived; verify"
-"ILIM_500mA","0,5","1035,4","formula-derived; verify"
-"ILIM_900mA","0,9","569","formula-derived; verify"
-"ILIM_1500mA","1,5","335,8","datasheet example"
-"ILIM_3000mA","3","160,9","datasheet example"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
-"POWER","0,25",,"calculation; excludes GND current"
-"POWER","0,5",,"calculation; excludes GND current"
-"POWER","0,9",,"calculation; excludes GND current"
-"POWER","1,5",,"calculation; excludes GND current"
-"POWER","3",,"calculation; excludes GND current"
+﻿"case","current_A","r_ilim_ohm","status","vin_V","vset_V","drop_V","gnd_current_typ_A","ldo_loss_W_ideal","load_3v3_A","converter_efficiency","bus_power_W","bus_current_at_4p3V_A"
+"ILIM_100mA","0,1","5233","formula-derived; verify",,,,,,,,,
+"ILIM_500mA","0,5","1035,4","formula-derived; verify",,,,,,,,,
+"ILIM_900mA","0,9","569","formula-derived; verify",,,,,,,,,
+"ILIM_1500mA","1,5","335,8","datasheet example",,,,,,,,,
+"ILIM_3000mA","3","160,9","datasheet example",,,,,,,,,
+"POWER","0,25",,"calculation; typical GND current included","5,25","4","1,25","0,006","0,344",,,,
+"POWER","0,5",,"calculation; typical GND current included","5,25","4","1,25","0,006","0,6565",,,,
+"POWER","0,9",,"calculation; typical GND current included","5,25","4","1,25","0,013","1,19325",,,,
+"POWER","1,5",,"calculation; typical GND current included","5,25","4","1,25","0,013","1,94325",,,,
+"POWER","3",,"calculation; typical GND current included","5,25","4","1,25","0,027","3,89175",,,,
+"POWER","0,25",,"calculation; typical GND current included","5,25","4,3","0,95","0,006","0,269",,,,
+"POWER","0,5",,"calculation; typical GND current included","5,25","4,3","0,95","0,006","0,5065",,,,
+"POWER","0,9",,"calculation; typical GND current included","5,25","4,3","0,95","0,013","0,92325",,,,
+"POWER","1,5",,"calculation; typical GND current included","5,25","4,3","0,95","0,013","1,49325",,,,
+"POWER","3",,"calculation; typical GND current included","5,25","4,3","0,95","0,027","2,99175",,,,
+"POWER","0,25",,"calculation; typical GND current included","5,25","4,6","0,65","0,006","0,194",,,,
+"POWER","0,5",,"calculation; typical GND current included","5,25","4,6","0,65","0,006","0,3565",,,,
+"POWER","0,9",,"calculation; typical GND current included","5,25","4,6","0,65","0,013","0,65325",,,,
+"POWER","1,5",,"calculation; typical GND current included","5,25","4,6","0,65","0,013","1,04325",,,,
+"POWER","3",,"calculation; typical GND current included","5,25","4,6","0,65","0,027","2,09175",,,,
+"POWER","0,25",,"calculation; typical GND current included","5","4","1","0,006","0,28",,,,
+"POWER","0,5",,"calculation; typical GND current included","5","4","1","0,006","0,53",,,,
+"POWER","0,9",,"calculation; typical GND current included","5","4","1","0,013","0,965",,,,
+"POWER","1,5",,"calculation; typical GND current included","5","4","1","0,013","1,565",,,,
+"POWER","3",,"calculation; typical GND current included","5","4","1","0,027","3,135",,,,
+"POWER","0,25",,"calculation; typical GND current included","5","4,3","0,7","0,006","0,205",,,,
+"POWER","0,5",,"calculation; typical GND current included","5","4,3","0,7","0,006","0,38",,,,
+"POWER","0,9",,"calculation; typical GND current included","5","4,3","0,7","0,013","0,695",,,,
+"POWER","1,5",,"calculation; typical GND current included","5","4,3","0,7","0,013","1,115",,,,
+"POWER","3",,"calculation; typical GND current included","5","4,3","0,7","0,027","2,235",,,,
+"POWER","0,25",,"calculation; typical GND current included","5","4,6","0,4","0,006","0,13",,,,
+"POWER","0,5",,"calculation; typical GND current included","5","4,6","0,4","0,006","0,23",,,,
+"POWER","0,9",,"calculation; typical GND current included","5","4,6","0,4","0,013","0,425",,,,
+"POWER","1,5",,"calculation; typical GND current included","5","4,6","0,4","0,013","0,665",,,,
+"POWER","3",,"calculation; typical GND current included","5","4,6","0,4","0,027","1,335",,,,
+"POWER","0,25",,"calculation; typical GND current included","4,75","4","0,75","0,006","0,216",,,,
+"POWER","0,5",,"calculation; typical GND current included","4,75","4","0,75","0,006","0,4035",,,,
+"POWER","0,9",,"calculation; typical GND current included","4,75","4","0,75","0,013","0,73675",,,,
+"POWER","1,5",,"calculation; typical GND current included","4,75","4","0,75","0,013","1,18675",,,,
+"POWER","3",,"calculation; typical GND current included","4,75","4","0,75","0,027","2,37825",,,,
+"POWER","0,25",,"calculation; typical GND current included","4,75","4,3","0,45","0,006","0,141",,,,
+"POWER","0,5",,"calculation; typical GND current included","4,75","4,3","0,45","0,006","0,2535",,,,
+"POWER","0,9",,"calculation; typical GND current included","4,75","4,3","0,45","0,013","0,46675",,,,
+"POWER","1,5",,"calculation; typical GND current included","4,75","4,3","0,45","0,013","0,73675",,,,
+"POWER","3",,"calculation; typical GND current included","4,75","4,3","0,45","0,027","1,47825",,,,
+"POWER","0,25",,"calculation; typical GND current included","4,75","4,6","0,15","0,006","0,0660000000000001",,,,
+"POWER","0,5",,"calculation; typical GND current included","4,75","4,6","0,15","0,006","0,1035",,,,
+"POWER","0,9",,"calculation; typical GND current included","4,75","4,6","0,15","0,013","0,19675",,,,
+"POWER","1,5",,"calculation; typical GND current included","4,75","4,6","0,15","0,013","0,286750000000001",,,,
+"POWER","3",,"calculation; typical GND current included","4,75","4,6","0,15","0,027","0,578250000000001",,,,
+"POWER","0,25",,"calculation; typical GND current included","4,5","4","0,5","0,006","0,152",,,,
+"POWER","0,5",,"calculation; typical GND current included","4,5","4","0,5","0,006","0,277",,,,
+"POWER","0,9",,"calculation; typical GND current included","4,5","4","0,5","0,013","0,5085",,,,
+"POWER","1,5",,"calculation; typical GND current included","4,5","4","0,5","0,013","0,8085",,,,
+"POWER","3",,"calculation; typical GND current included","4,5","4","0,5","0,027","1,6215",,,,
+"POWER","0,25",,"calculation; typical GND current included","4,5","4,3","0,2","0,006","0,077",,,,
+"POWER","0,5",,"calculation; typical GND current included","4,5","4,3","0,2","0,006","0,127",,,,
+"POWER","0,9",,"calculation; typical GND current included","4,5","4,3","0,2","0,013","0,2385",,,,
+"POWER","1,5",,"calculation; typical GND current included","4,5","4,3","0,2","0,013","0,3585",,,,
+"POWER","3",,"calculation; typical GND current included","4,5","4,3","0,2","0,027","0,7215",,,,
+"POWER","0,25",,"dropout/not reachable; no negative loss","4,5","4,6","-0,0999999999999996","0,006",,,,,
+"POWER","0,5",,"dropout/not reachable; no negative loss","4,5","4,6","-0,0999999999999996","0,006",,,,,
+"POWER","0,9",,"dropout/not reachable; no negative loss","4,5","4,6","-0,0999999999999996","0,013",,,,,
+"POWER","1,5",,"dropout/not reachable; no negative loss","4,5","4,6","-0,0999999999999996","0,013",,,,,
+"POWER","3",,"dropout/not reachable; no negative loss","4,5","4,6","-0,0999999999999996","0,027",,,,,
+"POWER","0,25",,"calculation; typical GND current included","4,25","4","0,25","0,006","0,088",,,,
+"POWER","0,5",,"calculation; typical GND current included","4,25","4","0,25","0,006","0,1505",,,,
+"POWER","0,9",,"calculation; typical GND current included","4,25","4","0,25","0,013","0,28025",,,,
+"POWER","1,5",,"calculation; typical GND current included","4,25","4","0,25","0,013","0,43025",,,,
+"POWER","3",,"calculation; typical GND current included","4,25","4","0,25","0,027","0,86475",,,,
+"POWER","0,25",,"dropout/not reachable; no negative loss","4,25","4,3","-0,0499999999999998","0,006",,,,,
+"POWER","0,5",,"dropout/not reachable; no negative loss","4,25","4,3","-0,0499999999999998","0,006",,,,,
+"POWER","0,9",,"dropout/not reachable; no negative loss","4,25","4,3","-0,0499999999999998","0,013",,,,,
+"POWER","1,5",,"dropout/not reachable; no negative loss","4,25","4,3","-0,0499999999999998","0,013",,,,,
+"POWER","3",,"dropout/not reachable; no negative loss","4,25","4,3","-0,0499999999999998","0,027",,,,,
+"POWER","0,25",,"dropout/not reachable; no negative loss","4,25","4,6","-0,35","0,006",,,,,
+"POWER","0,5",,"dropout/not reachable; no negative loss","4,25","4,6","-0,35","0,006",,,,,
+"POWER","0,9",,"dropout/not reachable; no negative loss","4,25","4,6","-0,35","0,013",,,,,
+"POWER","1,5",,"dropout/not reachable; no negative loss","4,25","4,6","-0,35","0,013",,,,,
+"POWER","3",,"dropout/not reachable; no negative loss","4,25","4,6","-0,35","0,027",,,,,
+"DOWNSTREAM_BUS",,,"calculation; explicit assumed efficiency",,,,,,"1,42","0,85","5,51294117647059","1,28207934336525"
+"DOWNSTREAM_BUS",,,"calculation; explicit assumed efficiency",,,,,,"2","0,85","7,76470588235294","1,80574555403557"

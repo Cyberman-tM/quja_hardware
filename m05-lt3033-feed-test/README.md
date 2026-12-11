@@ -6,12 +6,12 @@ keine Integration in M14 und keine Fertigungsfreigabe.
 
 ## Ergebnis dieser Runde
 
-Der LT3033 bleibt ein technischer Referenzkandidat. ADI weist ein LTspice-
-Modell aus, aber auf dem Prüfhost ist weder LTspice installiert noch konnte
-das offizielle DC2362A-Archiv zuverlässig abgerufen werden. Das Modell wird
-nicht rekonstruiert, konvertiert oder als eigenes Ersatzmodell ausgegeben.
-Die ngspice-Ausführung ist deshalb bis zur Bereitstellung des autorisierten
-Modells blockiert. Es wurden keine simulierten Erfolgsergebnisse erzeugt.
+Der LT3033 bleibt ein technischer Referenzkandidat. Das offizielle ADI-Modell
+und Symbol sind lokal in der LTspice-Installation vorhanden und wurden anhand
+der Pinreihenfolge verifiziert. Der native Batch-Aufruf von LTspice beendet
+sich auf diesem Host jedoch ohne `log`/`raw`; eine erneute Ausführung darf
+deshalb nicht als Simulationsergebnis gewertet werden. Es wurden keine
+simulierten Erfolgsergebnisse erzeugt.
 
 ## Projektdateien
 
@@ -19,6 +19,8 @@ Modells blockiert. Es wurden keine simulierten Erfolgsergebnisse erzeugt.
   `.include`-Stelle, Herstellerkonfiguration 5 V → 4,3 V und 500 mA.
 - `scripts/run_model_test.ps1`: prüft Modellpfad und Simulator; startet erst
   bei explizit gesetztem `LT3033_MODEL_PATH`.
+- `scripts/run_native_smoke.ps1`: bindet die lokale ADI-Datei ein und prüft
+  den nativen LTspice-Batchpfad.
 - `scripts/write_analysis.py`: erzeugt die reproduzierbare Rechen-CSV für
   ILIM-Widerstände und Bus-/Verlustannahmen.
 - `docs/model-provenance.md`: Herkunft, Modellstatus und Weitergabestatus.
@@ -29,9 +31,9 @@ Modells blockiert. Es wurden keine simulierten Erfolgsergebnisse erzeugt.
 
 ```powershell
 python scripts/write_analysis.py
-./scripts/run_model_test.ps1
+./scripts/run_native_smoke.ps1
 ```
 
-Der zweite Aufruf endet ohne Modell absichtlich mit einem erklärten Fehler.
-Mit einem rechtmäßig verfügbaren LT3033-Modell kann dessen vollständiger Pfad
-über `LT3033_MODEL_PATH` gesetzt werden. Das Modell wird nicht committed.
+Der native Smoke-Test endet derzeit ohne Ergebnisdateien; das Modell wird
+nicht committed. Die Ausführung muss anschließend interaktiv in LTspice oder
+auf einem Host mit funktionierendem Batchpfad wiederholt werden.

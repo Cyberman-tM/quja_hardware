@@ -15,10 +15,21 @@ for current in limits:
 for vin in (5.25, 5.00, 4.75, 4.50, 4.25):
     for vset in (4.0, 4.3, 4.6):
         for iout in (0.25, 0.50, 0.90, 1.50, 3.00):
+            drop = vin - vset
+            gnd = 0.0032 if iout <= 0.1 else 0.006 if iout <= 0.5 else 0.013 if iout <= 1.5 else 0.027
+            reachable = drop >= 0.095
             rows.append({"case": "POWER", "vin_V": vin, "vset_V": vset,
-                         "current_A": iout, "drop_V": vin-vset,
-                         "ldo_loss_W_ideal": (vin-vset)*iout,
-                         "status": "calculation; excludes GND current"})
+                         "current_A": iout, "drop_V": drop, "gnd_current_typ_A": gnd,
+                         "ldo_loss_W_ideal": (drop*iout + vin*gnd) if reachable else "",
+                         "status": "calculation; typical GND current included" if reachable else "dropout/not reachable; no negative loss"})
+
+for eff in (0.85,):
+    for load in (1.42, 2.0):
+        bus_power = 3.3 * load / eff
+        rows.append({"case": "DOWNSTREAM_BUS", "load_3v3_A": load,
+                     "converter_efficiency": eff, "bus_power_W": bus_power,
+                     "bus_current_at_4p3V_A": bus_power / 4.3,
+                     "status": "calculation; explicit assumed efficiency"})
 
 fields = sorted({key for row in rows for key in row})
 with OUT.open("w", newline="", encoding="utf-8") as handle:

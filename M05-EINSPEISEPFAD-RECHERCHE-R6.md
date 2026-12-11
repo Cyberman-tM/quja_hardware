@@ -238,3 +238,15 @@ Modellherkunft, Lizenzvorbehalt und der konkrete Laborplan stehen in
 `m05-lt3033-feed-test/docs/model-provenance.md` und `docs/bench-plan.md`.
 Die ausgeführte CSV enthält ausschließlich R_ILIM- und Verlustleistungs-
 Berechnungen und ist kein Nachweis realer Regelung.
+
+## Fortsetzung 11.12.2026 – LTspice installiert
+
+Das offizielle ADI-Modell `LT3033.sub`, das Symbol `LT3033.asy` und das
+Herstellerbeispiel `LT3033.asc` wurden in der lokalen LTspice-Installation
+gefunden. Die Pinreihenfolge wurde aus dem Symbol verifiziert. Ein nativer
+Batch-Smoke-Test mit dem Modell wurde angesetzt, erzeugte auf dem Prüfhost
+jedoch weder Log noch Raw-Datei; daher bleiben CV, CC, Rückstrom und
+Zeitreihen unnachgewiesen. Die Berechnung wurde korrigiert: Dropoutfälle
+werden als nicht erreichbar markiert, negative Verlustleistungen entfallen,
+typischer GND-Strom wird ausgewiesen und 3,3-V-Lasten werden mit expliziter
+85-%-Wandlerannahme auf den 4,3-V-Bus umgerechnet.

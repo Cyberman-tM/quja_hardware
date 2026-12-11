@@ -1,0 +1,59 @@
+# Generated GPT handover export; rebuild with GPT-Export.ps1 when needed.
+/GPT-Export/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# PlatformIO and common build output
+.pio/
+.platformio/
+build/
+dist/
+out/
+release/
+*.elf
+*.hex
+*.bin
+*.uf2
+*.map
+
+# Node/tool caches (if used by project tooling)
+node_modules/
+.npm/
+.yarn/
+.cache/
+
+# Temporary, editor, and OS files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.lck
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Local-only GitHub/Codex metadata
+.codex/
+.github-local/

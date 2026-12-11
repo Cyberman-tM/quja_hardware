@@ -1,0 +1,26 @@
+Drill report for quja-keymatrix-passive.kicad_pcb
+Created on 2026-12-05T23:46:31
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'quja-keymatrix-passive-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (56 holes))
+    T2  3.000mm  0.1181"  (50 holes))
+
+    Total plated holes count 106
+
+
+Drill file 'quja-keymatrix-passive-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  0.600mm  0.0236"  (30 holes))
+    T2  1.750mm  0.0689"  (50 holes))
+    T3  3.988mm  0.1570"  (25 holes))
+
+    Total unplated holes count 105

@@ -1,0 +1,5 @@
+ngspice: ngspice-47 via C:\Tools\ngspice\bin\ngspice_con.exe
+Python: nicht ausführbar; python.exe und python3.exe waren nur Windows-App-Aliase
+Modell: Vset 4.6/4.3/4.0 V, Rdroop 0.02 ohm, individuelle Limits
+Dynamik: 100 ms pro Lauf; tau 10 us/100 us/1 ms; Cbus 100/470/1000 uF
+Lasten: CC 0.5->1.2->0.5 A; CP 2.5->5.5->2.5 W

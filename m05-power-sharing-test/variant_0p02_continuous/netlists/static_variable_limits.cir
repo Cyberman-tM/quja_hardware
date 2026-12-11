@@ -1,0 +1,18 @@
+* M05 0.02-ohm variant; values are overridden by the investigation runner.
+.title M05 static variable limits 0.02 ohm
+.param VLOAD=1 VNODE=4.3 L1=3 L2=0.5 L3=0 V1=4.6 V2=4.3 V3=4.0 R1=0.02 R2=0.02 R3=0.02
+G1 0 bus value={max(0,min(L1,(V1-V(bus))/R1))}
+G2 0 bus value={max(0,min(L2,(V2-V(bus))/R2))}
+G3 0 bus value={max(0,min(L3,(V3-V(bus))/R3))}
+Iload bus 0 DC {VLOAD}
+Rbleed bus 0 1G
+.nodeset v(bus)={VNODE}
+.options itl1=500 itl4=1000
+.op
+.control
+op
+print v(bus) @g1[i] @g2[i] @g3[i]
+quit
+.endc
+.end
+

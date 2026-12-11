@@ -1,0 +1,13 @@
+ref,part,function,package,quantity,price_indicator_eur_10pcs,model_or_status,notes
+QP1,IRF4905PBF,linear P-MOSFET pass device,TO-220AB,1,1.20,manufacturer model required,DC-SOA and thermal data must be checked
+QP2,IRF4905PBF,back-to-back reverse blocking P-MOSFET,TO-220AB,1,1.20,manufacturer model required,not a final selection; second device may be lower-loss
+U1,TLV9062IDR,dual RRIO control op-amp,SOIC-8,1,0.55,TI macro-model preferred,1.8-5.5 V; 10 MHz GBW; finite-loop simulation
+U2,INA181A2IDBVR,50 V/V high-side current sense amplifier,SOT-23-6,1,0.55,TI macro-model preferred,2.7-5.5 V; 20 mΩ shunt gives 1.0 V/A; A2 is the 50-V/V grade
+U3,REF3325AIDBZR,2.5 V reference, SOT-23-3,1,0.55,model optional,split to 0.6 V CV reference and 1.2 V CC full-scale
+RSHUNT,WSL2010R0200FEA,20 mΩ Kelvin shunt,2010,1,0.20,passive SPICE,verify pulse/DC rating and tolerance
+D1-D6,BAT54H,reference and gate-source clamps,SOD-323,6,0.10,passive SPICE,small-signal only; no diode-OR gate summing
+QOFF1/QOFF2,BSS84,local gate-to-source disable PMOS,SOT-23,2,0.10,manufacturer model optional,each gate is forced to its own source
+R/C,standard 1%/C0G/X7R,feedback compensation and decoupling,mixed,1,0.80,passive SPICE,includes 10 uF input,10 uF local output,470 uF bus
+F1,PTC 3 A resettable fuse,input fault limiting,SMD,1,0.25,not simulated in detail,USB source protection
+TOTAL,,, ,,,5.50,indicative only; excludes PCB assembly, shipping, tax and thermal hardware
+

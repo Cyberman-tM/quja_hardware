@@ -1,0 +1,111 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 ideal three-source sharing
+
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.540000e+00
+@g1[i] = 1.000000e-01
+@g2[i] = 0.000000e+00
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.360000e+00
+@g1[i] = 4.000000e-01
+@g2[i] = 0.000000e+00
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.300000e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 0.000000e+00
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.150000e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 2.500000e-01
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.000000e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 4.000000e-09
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 3.880000e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 2.000000e-01
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = -2.22045e-07
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 5.000000e-01
+Reset re-loads circuit M05 ideal three-source sharing
+
+Circuit: M05 ideal three-source sharing
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = -1.00000e+08
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 5.000000e-01
+ngspice-47 done

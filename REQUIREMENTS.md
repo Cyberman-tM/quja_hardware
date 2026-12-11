@@ -1,0 +1,74 @@
+# quja' Hardware – aktueller R6-Anforderungsstand
+
+Stand: 11.12.2026. R6 ersetzt die aktiven R5-Anforderungen. R4/R5 bleiben technische Referenzen; A1-Dateien, Footprints und PCB-Toolchain bleiben unverändert. Bei Widersprüchen gilt dieses Dokument.
+
+## Produkt und A1
+
+- Physische klingonische Tastatur mit 63 Tasten, drei passiven A1-Platinen, Hot-Swap-Sockeln und vorhandenen Matrixdioden. A1 wird nicht geändert.
+- M01 ist als ESP32-S3-WROOM-1-N16R8 (LCSC C2913202) festgelegt. Das Modul wird extern per SMD bestückt, bevorzugt direkt auf dem späteren Carrier M14, und aus der zentralen M05-3,3-V-Versorgung gespeist. Vorläufiger Kalkulationswert: 6 EUR inklusive USt. je Modul, exklusive Versand und Bestückung. WROOM-1U mit externer Antenne bleibt eine Alternative bei mechanischen oder funktechnischen Problemen; ein kompatibles N16R8-Entwicklungsboard dient dem Prototyping. Carrier-Ausführung, Pinbelegung, Grundbeschaltung und Antennenposition bleiben offen.
+- Drei rote Emblemsegmente für USB/BLE/WLAN; choH-/Num-Anzeigen und Pyramidenstatus bleiben. Keine dekorative Beleuchtung.
+- Selbst gedruckte Tastenkappen, Gehäuse, Träger und Halterungen zählen mit 0 EUR. Zugekaufte Mechanik zählt. Arbeitszeit, Entwicklung und eigener Druck sind vom 75-EUR-Ziel ausgeschlossen.
+
+## Matrix und Anzeige
+
+- Ein separater kleiner Scan-MCU scannt die 5×14-Matrix, entprellt und meldet Zustände/Änderungen an den ESP32-S3. Er übernimmt keine klingonische Übersetzung, Profile oder Makrologik. Bevorzugter, noch nicht endgültig freigegebener Kandidat ist STM32G030K8T6 (LCSC C431631, LQFP32, vorläufig 2 EUR), direkt extern auf M14 bestückt. CH32V203C8T6 bleibt kostengünstige Alternative.
+- Für M03 sind I²C und eine Interruptleitung vorgesehen; SWD-Serviceanschlüsse sind vorzusehen. Pinbelegung, Wake-up aus beliebiger Taste, Schlafstrom, verlustfreie Erfassung kurzer Tastenbetätigungen, Event-FIFO sowie Update-/Recovery-Verfahren bleiben offen.
+- Der Scan-MCU muss alle Matrixleitungen sicher beherrschen und bei Reset/Kommunikationsfehlern hochohmig beziehungsweise in einem nachgewiesenen sicheren Zustand bleiben. Die vorhandene A1-Diodenpolarität bleibt unverändert. Wake-up aus beliebiger Taste und Wiederanlauf werden untersucht.
+- M04 ist verbindlich auf sieben logische LED-Kanäle festgelegt: 3× Rot für USB, Bluetooth und WLAN, 2× choH für Amber und Blau, 1× Num für Amber sowie 1× gemeinsame Pyramidenbeleuchtung. Widersprüchliche Altangaben sind überholt; RGB-Pyramidenbeleuchtung entfällt. SN74LVC595A bleibt als kostengünstige Lösung bevorzugt, ein Ausgang bleibt frei. Treiber, LED-Ausführung, OE/Reset, Strombegrenzung und Helligkeitsregelung bleiben technisch zu qualifizieren.
+
+## NFC und Datenpyramide
+
+- NFC muss NFC Forum Type 2 und Type 4 lesen/schreiben, NDEF verarbeiten, UID/Kapazität soweit verfügbar lesen, Rohdaten/Auth je Tag unterstützen und Schreibdaten verifizieren. ISO 14443-A allein ist kein Nachweis.
+- Bevorzugt wird ein fertig zugekauftes, austauschbares Modul. PN532, ST25R3916/3916B und PN7160 sind lediglich Untersuchungskandidaten; Type-4-Reader, ISO-DEP/APDU, NDEF-Bibliothek, Modulrevision und Verfügbarkeit müssen vor einer Auswahl nachgewiesen werden.
+- Die Pyramide bleibt passiv und enthält zwei unabhängig nutzbare microSD-Karten direkt am ESP32-S3. Es gibt keinen Pyramiden-MCU, keinen zusätzlichen SD-Controller, keinen USB-Kartenleser, keinen USB-Stick und kein eMMC. Der M09-SPI umfasst fünf Signale: CLK, MOSI, MISO, CS1 und CS2; 3,3 V ist gemeinsam. JBOD/RAID1 sind spätere Optionen. Unbekannte oder ausgetauschte Karten dürfen nicht automatisch formatiert, initialisiert oder destruktiv verändert werden. Eine passive NFC-Konfiguration kann Pyramiden-ID, Namen, Speichermodus, erwartete Kartenanzahl/-identitäten und Formatversion tragen. Eine unlesbare Konfiguration darf keinen Speichermodus erraten.
+
+## Energiequellen
+
+Es gibt drei unabhängige Eingänge, ohne Ladefunktion und ohne Rückspeisung:
+
+1. äußerer USB-C-Daten- und Stromanschluss;
+2. separater USB-C-5-V-Versorgungseingang im Energie-/Powerbankfach;
+3. interner Batteriehalter für vier AA-Zellen.
+
+Unterstützt werden Alkaline-AA, NiMH-AA und AA-Formate mit eigenem, geregeltem 1,5-V-Ausgang, sofern für den Serienbetrieb geeignet. Ungeschützte Lithium-Ionen- und 14500-Zellen sind nicht zulässig. Der Eingangsschutz muss vorhersehbare Fehlbestückungen, insbesondere bis 16,8 V aus vier Li-Ionen-Zellen, ohne gefährliche Auswirkungen beherrschen; 24 V bleibt ein zu untersuchendes Zusatzentwicklungsziel.
+
+Variante A (priorisierte Kombination PC-USB + Zusatz-USB + Batterie) ist funktional bevorzugt, aber nicht entschieden. Varianten B (zwei USB-Quellen, Batterie nur alternativ) und C (einfache automatische Umschaltung) bleiben Vergleichsvarianten. Gewöhnliche Dioden-ODER- oder MUX-Schaltungen dürfen nicht als Stromaddition ausgegeben werden, solange Stromteilung und Rückspeisung nicht nachgewiesen sind.
+
+Verbindlich sind je Eingang Strombegrenzung, Kurzschluss-/Überlastschutz, Rückstromsperre, Überspannungs- und Unterspannungsabschaltung, kontrollierter Inrush, geringer Abschaltreststrom, Batteriehalter-Temperaturüberwachung und kein wiederholtes Einschalten bei erschöpfter Batterie. Einzelzellüberwachung ist nicht bevorzugt; ausreichende Gesamtspannungsüberwachung muss geprüft, nicht behauptet werden.
+
+USB-C-Stromankündigung, Vor-/Nach-Enumeration, Suspend, Hubs, Kabelabfall, Powerbank-Abschaltung und Quellenverlust während SD-Schreibvorgängen werden berücksichtigt. USB-PD wird nicht verwendet.
+
+Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwareseitig freigeben/abschalten und den unabhängigen Recovery-Start wählen; er führt nicht den Laststrom. Schnelles OFF→RECOVERY muss auch bei geladenen Kondensatoren einen definierten Reset/Startmodus erzeugen. DPDT ist bevorzugt, geeignete DP3T-Schalter mit unbeschaltetem Mittelkontakt sind zulässig. Haupt- und WLAN-Schalter werden seitlich, der Bluetooth-Taster oben separat, kabelgebunden, lösbar und einzeln austauschbar montiert. Eigene 3D-gedruckte Halterungen und dekorative Kappen sind vorgesehen; zusätzliche Platinen sind nur bei technischem Bedarf zulässig. RECOVERY läuft ausschließlich über USB und deaktiviert Bluetooth und WLAN. WLAN bleibt im reinen Batteriebetrieb deaktiviert. Der Bluetooth-Taster wird exklusiv nach Betätigungsdauer ausgewertet: kurz schaltet Bluetooth, 3 Sekunden startet Pairing, 10 Sekunden löscht Kopplungen. Die rote Bluetooth-LED zeigt deaktiviert durch Aus, aktiv/nicht verbunden durch langsames Blinken, Pairing durch schnelles Blinken und verbunden durch Dauerlicht. Bevorzugte Kandidaten sind G-Switch SK-23D07-Familie, C2848891 als Referenzkandidat mit längerem Betätiger, SK12D07-Familie und Omron B3F-4055 (LCSC C84931). TE MHS22304/MHS12204 bleiben Rückfalloptionen. JST-PH ist bevorzugt; der Verwechslungsschutz umfasst auch M06. Endgültige Bauteilauswahl, Beschaltung und Qualifikation bleiben offen.
+
+## Leistungsmanagement und Audio
+
+- PC-Versorgung: vollständiger Betrieb innerhalb des nachgewiesenen Budgets.
+- USB-Netzteil/Powerbank ohne PC: BLE, WLAN/Web, NFC, Pyramide, Status und Audio; USB-Datenfunktionen entfallen.
+- Nur Batterie: BLE, Matrix, erforderliche Statusanzeigen und Audio; WLAN, NFC und Pyramide bleiben aus. Zusatzverbraucher dürfen nur bei ausreichender Reserve zugeschaltet werden.
+- Eigenständige akustische Versorgungsausfallwarnung mit kleiner Kondensatorreserve, geringem Ruhestrom, ohne Abhängigkeit von der normalen Audioausgabe. Keine Warnung beim Verlust einer einzelnen Quelle, wenn die Restversorgung genügt.
+- Allgemeine Audioausgabe über ESP32-S3-I²S und kleinen Class-D-Verstärker; abschaltbar, Ereignis-IDs und austauschbare Sprachpakete im Flash. Kritische Warnungen benötigen einen Fallback-Ton. Verstärker, Lautsprecher und Modul bleiben offen.
+- M06-Arbeitsstand: `MAX98357AETE+T` (LCSC C910544) ist als bevorzugter Kandidat vorgesehen, 3,3 V, I²S ohne MCLK, mono, Abschaltung über `SD_MODE`, 8-Ohm-Lautsprecher mit etwa 1 W, austauschbar über bevorzugt JST-PH und separate verschraubte Halterung. Sprache soll in etwa 1 m verständlich sein; Musik ist kein Ziel. Signaltöne und Sprachmeldungen sind getrennt konfigurierbar, Sprachpakete und eigene Aufnahmen austauschbar. MP3 im internen Flash wird zunächst mit 24 kHz und 32–64 kbit/s geprüft. Audio bleibt im Batteriebetrieb verfügbar. Diese konzeptionellen Eckpunkte sind übernommen; konkrete Lautsprecherwahl, Stecker, Beschaltung, Bestückbarkeit und Praxistests bleiben offen.
+
+## Kosten und Sicherheit
+
+- Beschaffungskosten-Ziel: 75 EUR je Tastatur bei zehn Stück, einschließlich zugekaufter Komponenten, A1-/Controller-Platinen, Bestückung, Mechanik-Kaufteilen, Versand und Steuern. Powerbank, Batterie, Datenstein-Pyramide, eigener 3D-Druck, Arbeitszeit und Entwicklung sind ausgeschlossen.
+- Jede Überschreitung wird ausgewiesen; Anforderungen werden nicht zur Zielerreichung gestrichen.
+- Keine Sicherheitsfunktion darf ausschließlich von Firmware abhängen. R6 benötigt einen nachvollziehbaren Prüfplan für Quellenverlust, Fehlbestückung, Überstrom, Überspannung, Unterspannung, Temperatur, Reset/Boot, SD-Entnahme, NFC-/Audio-Last und 24-V-Zusatztest.
+- Kein Produktionslayout, keine Fertigungsfreigabe und keine Änderung der bestehenden A1-Hardware in dieser Revision.
+
+## Dock und Pyramide – bestätigter Arbeitsstand
+
+- Die Pyramide wird ausschließlich durch Eigengewicht auf dem Dock gehalten: keine Magnete und keine mechanische Dockverriegelung. Vier Aufsetzorientierungen um 90° sind elektrisch identisch.
+- Das Dock benötigt acht logische Verbindungen einschließlich der gemeinsamen Pyramiden-LED-Steuerleitung: GND, 3,3 V, SPI CLK/MOSI/MISO, CS1, CS2 und LED-Steuerung. Keine Rotationserkennung und keine zusätzlichen RGB-Leitungen.
+- Bevorzugt sind acht isolierte metallische Kontaktkörper in der Pyramide mit rotationssymmetrischen Außenflächen; als Ausgangskonzept entsprechen vier Außenpositionen je Netz insgesamt 32 physischen Positionen auf der Pyramidenseite. Zunächst sind acht leichte Federstreifen im Dock vorgesehen. Phosphorbronze-Streifen (0,10–0,15 mm, etwa 2 mm breit, etwa 10 mm frei, etwa 0,5 mm Arbeitsweg) sind nur Rechen-Ausgangswerte; Kraft, Kontaktwiderstand, Beschichtung, Alterung, Fertigung und NFC-Verträglichkeit müssen qualifiziert werden.
+- Bevorzugte Anwesenheitserkennung ist Panasonic ESE16J001 (LCSC C79140, NO, 0,25 N max., 50.000 Zyklen, vorläufig 0,50 EUR). Die Hardwarefreigabe muss Versorgung und aktiv getriebene Dockleitungen sperren, bei Öffnen unmittelbar abschalten und nach Prellen eine neue ausdrückliche Freigabe verlangen. Schalter, Logik, Load-Switches und Treiber bleiben zu qualifizieren.
+- Die Sollsequenz lautet beim Aufsetzen: GND, übrige Kontakte, Anwesenheitsschalter, Prüfung/Freigabe; beim Abheben: Schalteröffnung, hardwareseitige Sperre, übrige Kontakte, GND. Schräge Bewegungen, Prellen und die tatsächliche Sequenz bleiben zu prüfen.
+- M11 bevorzugt einen horizontalen Sockel mit zwei liegenden Korean-Hroparts-TF-01A-Sockeln (C91145, ca. 0,19 USD als Preisindikator), acht Kontaktkörpern, vier optionalen Seiten-LEDs, zwei Kontakten zur Spitzen-LED und passivem NFC-Tag. Die Haube ist separat verschraubt, enthält Geheimfach und vier Gewichtskammern; etwa 50–100 g Gesamtgewicht sind ein Zielbereich, nicht verbindlich. Senkrechte SD-Tochterplatinen und eine zwingende elektronische/mechanische UND-Verriegelung sind verworfen beziehungsweise nicht mehr festgelegt.
+## Ergänzende bestätigte M05-Anforderungen
+
+- Die priorisierte Leistungsaddition aller drei Quellen ist funktional verbindlich; eine reine Quellenumschaltung erfüllt die Anforderung nicht.
+- Priorität: USB-Daten vor USB-Strom vor Batterie; möglichst konfigurierbar, Batterieunterstützung möglichst deaktivierbar.
+- Beide USB-Eingänge werden hardwareseitig für 5 V/3 A dimensioniert, ohne USB-PD; tatsächliche Stromentnahme wird nach USB-Freigabe begrenzt. Zentrale Versorgung: 3,3 V/2 A Dauerstrom plus Transientenreserve.
+- Keine manuelle Auswahl der Batteriechemie. Einzelzellüberwachung aller vier AA-Zellen ist bevorzugt. Zwei bedrahtete 10-kΩ-NTCs, optional vier, mit hardwareseitiger Temperaturabschaltung und Sensordefekterkennung.
+- Adaptive Reduzierung der Batteriebelastung, Spannungs-/Strommessung aller drei Quellen und hardwareseitig verriegelte Sicherheitsabschaltung mit bewusstem Aus-/Wiedereinschalten sind erforderlich beziehungsweise zu qualifizieren.
+- Batteriehalter zählt zum 75-EUR-Kostenrahmen, Batterien und Powerbank nicht. Bluetooth bleibt im Batteriebetrieb verfügbar; Recovery erfolgt ausschließlich über USB.

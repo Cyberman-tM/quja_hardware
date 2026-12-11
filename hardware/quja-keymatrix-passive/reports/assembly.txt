@@ -1,0 +1,1 @@
+bom_rows=4 placed_bottom=53 back_paste_pads=128 front_paste_pads=0

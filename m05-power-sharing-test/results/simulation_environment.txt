@@ -1,0 +1,6 @@
+Simulator: ngspice-47
+Executable: ngspice_con.exe
+Executable path used: C:\Tools\ngspice\bin\ngspice_con.exe
+Mode: batch
+Python: not executable on this host; WindowsApps aliases only
+Date: 2026-12-11

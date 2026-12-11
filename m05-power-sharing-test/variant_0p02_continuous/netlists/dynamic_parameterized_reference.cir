@@ -1,0 +1,28 @@
+* Preserved reference: original unbounded constant-power model.
+* The active investigation uses dynamic_parameterized.cir with VUV limiting.
+.title M05 dynamic reference 0.02 ohm
+.param TAU=100u CBUS=470u V1=4.6 V2=4.3 V3=4.0 L1=0.5 L2=0.5 L3=1.5
+G1 0 bus value={V(ctrl1)}
+G2 0 bus value={V(ctrl2)}
+G3 0 bus value={V(ctrl3)}
+Cbus bus 0 {CBUS}
+C1 ctrl1 0 1
+C2 ctrl2 0 1
+C3 ctrl3 0 1
+Rctrl1 ctrl1 0 1G
+Rctrl2 ctrl2 0 1G
+Rctrl3 ctrl3 0 1G
+Gctrl1 0 ctrl1 value={(L1-0.5*((L1-0.5*((V1-V(bus))/0.02+sqrt(((V1-V(bus))/0.02)^2+1e-12)))+sqrt((L1-0.5*((V1-V(bus))/0.02+sqrt(((V1-V(bus))/0.02)^2+1e-12)))^2+1e-12))-V(ctrl1))/TAU}
+Gctrl2 0 ctrl2 value={(L2-0.5*((L2-0.5*((V2-V(bus))/0.02+sqrt(((V2-V(bus))/0.02)^2+1e-12)))+sqrt((L2-0.5*((V2-V(bus))/0.02+sqrt(((V2-V(bus))/0.02)^2+1e-12)))^2+1e-12))-V(ctrl2))/TAU}
+Gctrl3 0 ctrl3 value={(L3-0.5*((L3-0.5*((V3-V(bus))/0.02+sqrt(((V3-V(bus))/0.02)^2+1e-12)))+sqrt((L3-0.5*((V3-V(bus))/0.02+sqrt(((V3-V(bus))/0.02)^2+1e-12)))^2+1e-12))-V(ctrl3))/TAU}
+Vpctrl pctrl 0 PWL(0 1 50m 1 50.01m 3 100m 3 100.01m 6 150m 6 150.01m 3 200m 3 200.01m 1 250m 1)
+BLOAD bus 0 I={V(pctrl)/max(V(bus),1m)}
+Cload bus 0 1p
+.ic V(bus)=4.58 V(ctrl1)=0.5 V(ctrl2)=0 V(ctrl3)=0
+.tran 10u 250m uic
+.control
+run
+wrdata dynamic_reference.csv time v(bus) v(ctrl1) v(ctrl2) v(ctrl3) i(BLOAD)
+quit
+.endc
+.end

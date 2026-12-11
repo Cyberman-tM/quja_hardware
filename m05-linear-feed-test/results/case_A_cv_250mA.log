@@ -1,0 +1,81 @@
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 corrected linear USB CV CC feed
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                           5
+vcc                                          5
+src                                      4.975
+mid                                    4.35984
+gate1                                  3.90499
+gate2                                  3.24816
+out2                                   4.30499
+out                                    4.29999
+bus                                    4.29999
+load                                   4.29999
+cs                                        0.25
+eis_int1                                  0.25
+vset                                       4.3
+cvraw                                  0.56159
+ecv_raw_int1                           0.56159
+cv                                    0.555607
+ilim                                       0.5
+ccraw                                    25000
+ecc_raw_int1                             25000
+cc                                     31.5508
+en                                           5
+enok                                         1
+revok                                        1
+off                                          5
+ext                                          0
+b_off#branch                            -5e-05
+b_revok#branch                               0
+b_enok#branch                                0
+becc_raw#branch                              0
+becv_raw#branch                              0
+beis#branch                                  0
+ecc_raw#branch                        -24.9685
+ecv_raw#branch                     -5.9828e-06
+eis#branch                                   0
+vext_src#branch                    4.29999e-09
+ven#branch                                   0
+vilim#branch                                 0
+vset_src#branch                              0
+vload#branch                              0.25
+vsense#branch                             0.25
+vcc#branch                             12.5733
+vusb#branch                          -0.250049
+
+
+No. of Data Rows : 896880
+
+  Measurements for Transient Analysis
+
+vbus_40             =  4.30145e+00
+iload_40            =  2.50084e-01
+isource_40          =  -2.30097e-01
+vgate1_40           =  4.31624e+00
+vgate2_40           =  4.09784e+00
+vmid_40             =  4.75971e+00
+vbus_80             =  4.29835e+00
+iload_80            =  2.49904e-01
+isource_80          =  1.77880e-01
+iusb_80             =  -1.56662e-01
+iext_80             =  4.29835e-09
+vgate1_80           =  4.90234e+00
+vgate2_80           =  2.66105e+00
+vmid_80             =  4.33328e+00
+
+ngspice-47 done

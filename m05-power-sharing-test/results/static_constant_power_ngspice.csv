@@ -1,0 +1,10 @@
+power_W,bus_V,status
+0.5,4.533835,ok
+1.0,4.465649,ok
+2.0,4.322375,ok
+3.0,4.168154,ok
+4.0,4.000003,ok
+5.0,3.813306,ok
+5.5,3.710762,ok
+6.0,,no_valid_operating_point
+7.0,,no_valid_operating_point

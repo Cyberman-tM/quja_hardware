@@ -1,0 +1,29 @@
+* M05 dynamic idealized regulator model, ngspice-47.
+.title M05 dynamic load step
+G1 0 bus value={V(ctrl1)}
+G2 0 bus value={V(ctrl2)}
+G3 0 bus value={V(ctrl3)}
+Cbus bus 0 470u
+C1 ctrl1 0 1
+C2 ctrl2 0 1
+C3 ctrl3 0 1
+Rctrl1 ctrl1 0 1G
+Rctrl2 ctrl2 0 1G
+Rctrl3 ctrl3 0 1G
+Gctrl1 0 ctrl1 value={(max(0,min(0.5,max(0,(4.6-V(bus))/0.6)))-V(ctrl1))/1m}
+Gctrl2 0 ctrl2 value={(max(0,min(0.5,max(0,(4.3-V(bus))/0.6)))-V(ctrl2))/1m}
+Gctrl3 0 ctrl3 value={(max(0,min(0.5,max(0,(4.0-V(bus))/0.6)))-V(ctrl3))/1m}
+Iload bus 0 PWL(0 0.5 2m 0.5 2.001m 1.2 8m 1.2 8.001m 0.5 12m 0.5)
+.ic V(bus)=4.3 V(ctrl1)=0.5 V(ctrl2)=0 V(ctrl3)=0
+.tran 1u 12m uic
+.meas tran BUS_MIN MIN v(bus)
+.meas tran BUS_MAX MAX v(bus)
+.meas tran C1_MAX MAX v(ctrl1)
+.meas tran C2_MAX MAX v(ctrl2)
+.meas tran C3_MAX MAX v(ctrl3)
+.control
+run
+wrdata results/dynamic_load.csv time v(bus) v(ctrl1) v(ctrl2) v(ctrl3)
+quit
+.endc
+.end

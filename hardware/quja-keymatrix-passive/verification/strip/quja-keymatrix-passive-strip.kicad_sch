@@ -1,0 +1,874 @@
+(kicad_sch (version 20260306) (generator "eeschema")
+        (generator_version "10.0") (uuid "00ae2e0f-582b-5941-a1f7-57df9fc3b9ed") (paper "A3")
+        (title_block (title "quja' Passive Matrix - Detached 5x1") (rev "A1")
+        (comment 1 "ROW -> MX switch -> diode -> COL")
+        (comment 2 "No power or ground pins on the passive matrix"))
+        (lib_symbols (symbol "marbastlib-mx:MX_SW_HS_CPG151101S11"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MX_SW_HS_CPG151101S11"
+				(at 0 -1.524 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "marbastlib-mx:SW_MX_HS_CPG151101S11_1u"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MX_SW_HS_CPG151101S11_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		) (symbol "Device:D"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		) (symbol "Connector_Generic:Conn_01x06"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x06"
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x06_1_1"
+			(rectangle
+				(start -1.27 6.35)
+				(end 1.27 -8.89)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "marbastlib-mx:MX_SW_HS_CPG151101S11") (at 33.02 33.02 0)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "493fa163-70fd-5be6-b3f8-460d0b298b56")
+        (property "Reference" "SW21" (at 33.02 26.07 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CPG151101S11-16" (at 33.02 27.72 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "marbastlib-mx:SW_MX_HS_CPG151101S11_1u" (at 33.02 33.02 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "431c6627-9963-537e-9152-7fd1ba3fbbe3"))
+(pin "2" (uuid "bbfe6b0e-4546-511a-b494-473f55a72ba5"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "SW21") (unit 1)))))
+(symbol (lib_id "Device:D") (at 53.34 33.02 180)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "31c9da9e-433b-5ff6-b5cb-a5a1411892f8")
+        (property "Reference" "D21" (at 53.34 28.37 0)
+            (effects (font (size 1 1))))
+        (property "Value" "1N4148W" (at 53.34 30.02 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "Diode_SMD:D_SOD-123" (at 53.34 33.02 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "56428418-a22f-5675-a4aa-c5c683e81d0b"))
+(pin "2" (uuid "ff1c7a09-d9ae-5871-8411-9965102874c6"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "D21") (unit 1)))))
+(label "X_ROW0" (at 25.40 33.02 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "4821ef4e-287d-5813-b3e2-d79c0a214bde"))
+(wire (pts (xy 25.40 33.02) (xy 27.94 33.02))
+        (stroke (width 0) (type default)) (uuid "5ccf9549-2cb1-5d43-b3ad-ade995dfe3fa"))
+(label "SW_D21" (at 38.10 33.02 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "2356885a-61cf-51c9-acd3-f92405367da2"))
+(wire (pts (xy 38.10 33.02) (xy 49.53 33.02))
+        (stroke (width 0) (type default)) (uuid "a03fa2b9-c0a1-5c7f-b21f-6e632657d8b2"))
+(wire (pts (xy 57.15 33.02) (xy 59.69 33.02))
+        (stroke (width 0) (type default)) (uuid "2e32896f-80d1-571b-b436-c83bc3057231"))
+(label "X_COL4" (at 59.69 33.02 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "8b581053-1af3-5382-90cb-aaf9a4e25ef7"))
+(symbol (lib_id "marbastlib-mx:MX_SW_HS_CPG151101S11") (at 33.02 58.42 0)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "8d2e450d-99b2-5478-90d7-7b677dbb6ac7")
+        (property "Reference" "SW22" (at 33.02 51.47 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CPG151101S11-16" (at 33.02 53.12 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "marbastlib-mx:SW_MX_HS_CPG151101S11_1u" (at 33.02 58.42 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "11de3d0d-48e0-5f85-a074-900d2289d0ee"))
+(pin "2" (uuid "e0427047-37bd-5301-bb95-d29667e3b99f"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "SW22") (unit 1)))))
+(symbol (lib_id "Device:D") (at 53.34 58.42 180)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "02753c89-d568-58ef-ad29-80c30573ca78")
+        (property "Reference" "D22" (at 53.34 53.77 0)
+            (effects (font (size 1 1))))
+        (property "Value" "1N4148W" (at 53.34 55.42 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "Diode_SMD:D_SOD-123" (at 53.34 58.42 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "ec42878f-8652-5315-89dc-e6a14f54d4a7"))
+(pin "2" (uuid "102e23be-c79d-5dbc-aa76-06e9b1e17bfc"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "D22") (unit 1)))))
+(label "X_ROW1" (at 25.40 58.42 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "ba9b76cd-b389-52c6-a10e-560e08e37b73"))
+(wire (pts (xy 25.40 58.42) (xy 27.94 58.42))
+        (stroke (width 0) (type default)) (uuid "042e9bdc-9a9a-53ff-be3d-3d68563af874"))
+(label "SW_D22" (at 38.10 58.42 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "eae46465-b44d-5453-b1e1-2a98b049a06e"))
+(wire (pts (xy 38.10 58.42) (xy 49.53 58.42))
+        (stroke (width 0) (type default)) (uuid "43f3220a-2bde-588d-a9c6-fa9159cb7586"))
+(wire (pts (xy 57.15 58.42) (xy 59.69 58.42))
+        (stroke (width 0) (type default)) (uuid "a98fd365-a6f4-535c-b9b3-232377e3a382"))
+(label "X_COL4" (at 59.69 58.42 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "fcde85ee-2020-57ed-a9ee-8561659eaee1"))
+(symbol (lib_id "marbastlib-mx:MX_SW_HS_CPG151101S11") (at 33.02 83.82 0)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "38990854-afb3-5c5b-ac1a-76c58884ee35")
+        (property "Reference" "SW23" (at 33.02 76.87 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CPG151101S11-16" (at 33.02 78.52 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "marbastlib-mx:SW_MX_HS_CPG151101S11_1u" (at 33.02 83.82 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "378e0da0-29ae-5310-a919-1b97f564cd66"))
+(pin "2" (uuid "b97d7a4b-b8ba-5eb6-8fae-cc9e1f9a14bf"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "SW23") (unit 1)))))
+(symbol (lib_id "Device:D") (at 53.34 83.82 180)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "da15ebf5-26e0-5cd5-a41f-9114a242f7f2")
+        (property "Reference" "D23" (at 53.34 79.17 0)
+            (effects (font (size 1 1))))
+        (property "Value" "1N4148W" (at 53.34 80.82 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "Diode_SMD:D_SOD-123" (at 53.34 83.82 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "b8c9c881-90a9-5a93-b644-dcdf619b7e30"))
+(pin "2" (uuid "04922e75-4d73-58ea-931f-964a89563436"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "D23") (unit 1)))))
+(label "X_ROW2" (at 25.40 83.82 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "0bab7cf7-e552-5d26-b54a-3ff08ec025aa"))
+(wire (pts (xy 25.40 83.82) (xy 27.94 83.82))
+        (stroke (width 0) (type default)) (uuid "4c222959-50a1-5960-8e2b-2dc043551801"))
+(label "SW_D23" (at 38.10 83.82 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "fb46b61c-4b40-5f2a-a502-d89b8e996949"))
+(wire (pts (xy 38.10 83.82) (xy 49.53 83.82))
+        (stroke (width 0) (type default)) (uuid "f6bfb12e-bf56-5abe-a676-ce357b73ddfb"))
+(wire (pts (xy 57.15 83.82) (xy 59.69 83.82))
+        (stroke (width 0) (type default)) (uuid "dd0ce9fa-5ee5-5df5-be3d-7208b0c46c7a"))
+(label "X_COL4" (at 59.69 83.82 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "5be98d26-a5b3-5ce4-9c65-067aed7ff2e0"))
+(symbol (lib_id "marbastlib-mx:MX_SW_HS_CPG151101S11") (at 33.02 109.22 0)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "cd10e636-44d0-5f21-981b-44023de7b47a")
+        (property "Reference" "SW24" (at 33.02 102.27 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CPG151101S11-16" (at 33.02 103.92 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "marbastlib-mx:SW_MX_HS_CPG151101S11_1u" (at 33.02 109.22 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "73a330ca-338e-57c5-8c27-5d81e89a5351"))
+(pin "2" (uuid "f55837cd-c108-5b00-81c2-1f4eeaabb5c4"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "SW24") (unit 1)))))
+(symbol (lib_id "Device:D") (at 53.34 109.22 180)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "84c55113-8da5-5cfa-863f-8997c430bc08")
+        (property "Reference" "D24" (at 53.34 104.57 0)
+            (effects (font (size 1 1))))
+        (property "Value" "1N4148W" (at 53.34 106.22 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "Diode_SMD:D_SOD-123" (at 53.34 109.22 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "9fe64c68-eabc-5131-8eda-8fdebf33aef3"))
+(pin "2" (uuid "f49f41a0-2451-5da9-994d-395640e1051c"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "D24") (unit 1)))))
+(label "X_ROW3" (at 25.40 109.22 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "f7877104-9b97-5256-8753-1aecf1c1e237"))
+(wire (pts (xy 25.40 109.22) (xy 27.94 109.22))
+        (stroke (width 0) (type default)) (uuid "ee3355d2-f172-5cda-ae14-7fc27c450931"))
+(label "SW_D24" (at 38.10 109.22 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "b7acde64-9b04-5d79-9998-314909bbf93e"))
+(wire (pts (xy 38.10 109.22) (xy 49.53 109.22))
+        (stroke (width 0) (type default)) (uuid "e3e6722a-f65a-57cd-abb0-ec20424382e7"))
+(wire (pts (xy 57.15 109.22) (xy 59.69 109.22))
+        (stroke (width 0) (type default)) (uuid "533f9bc0-7069-541d-81e4-e767e39f5f3c"))
+(label "X_COL4" (at 59.69 109.22 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "1dd4d5ea-4c1c-59b3-97ae-a4274cdae101"))
+(symbol (lib_id "marbastlib-mx:MX_SW_HS_CPG151101S11") (at 33.02 134.62 0)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "a2954720-ed29-5a1d-ae95-f51d92ba3786")
+        (property "Reference" "SW25" (at 33.02 127.67 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CPG151101S11-16" (at 33.02 129.32 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "marbastlib-mx:SW_MX_HS_CPG151101S11_1u" (at 33.02 134.62 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "74c9ffd4-bf87-556e-8c00-e25b267109e4"))
+(pin "2" (uuid "e70b6bc3-f9cd-5689-90bf-94a9412d01f0"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "SW25") (unit 1)))))
+(symbol (lib_id "Device:D") (at 53.34 134.62 180)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "912afe7b-4c07-5c86-8255-377ae883c945")
+        (property "Reference" "D25" (at 53.34 129.97 0)
+            (effects (font (size 1 1))))
+        (property "Value" "1N4148W" (at 53.34 131.62 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "Diode_SMD:D_SOD-123" (at 53.34 134.62 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "9397ec56-9887-506b-a6d1-814a1293ad63"))
+(pin "2" (uuid "749a79de-41b6-52b3-90f9-7640381be48c"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "D25") (unit 1)))))
+(label "X_ROW4" (at 25.40 134.62 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "a956aaf9-5e51-58f3-999c-24a0527fd789"))
+(wire (pts (xy 25.40 134.62) (xy 27.94 134.62))
+        (stroke (width 0) (type default)) (uuid "690b70b0-59ed-5d48-98a3-4c85bfb7f49f"))
+(label "SW_D25" (at 38.10 134.62 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "ed9ff782-250c-5637-a8d6-2883a4d2456b"))
+(wire (pts (xy 38.10 134.62) (xy 49.53 134.62))
+        (stroke (width 0) (type default)) (uuid "52b978e8-830e-53f2-8130-3186237a1092"))
+(wire (pts (xy 57.15 134.62) (xy 59.69 134.62))
+        (stroke (width 0) (type default)) (uuid "7c55944c-f907-5320-8810-30f28955c669"))
+(label "X_COL4" (at 59.69 134.62 0)
+        (effects (font (size 1 1)) (justify left bottom))
+        (uuid "ef4183ee-fa4c-5cda-84a1-b6cfd188efb9"))
+(symbol (lib_id "Connector_Generic:Conn_01x06") (at 48.26 180.34 0)
+        (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (in_pos_files yes) (dnp no) (uuid "1dc9569e-ccb0-5764-8836-552053c44372")
+        (property "Reference" "J3" (at 48.26 171.61 0)
+            (effects (font (size 1 1))))
+        (property "Value" "FPC-05F-6PH20" (at 48.26 173.26 0)
+            (effects (font (size .85 .85))))
+        (property "Footprint" "Connector_quja:XUNPU_FPC-05F-6PH20_1x06_P0.50mm" (at 48.26 180.34 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (pin "1" (uuid "8f6d8086-3dc9-5568-971e-cc98f49e6413"))
+(pin "2" (uuid "45153146-5ebc-54d9-9cdd-0cd5936b2e39"))
+(pin "3" (uuid "b45e37a0-6ba3-5296-bb9d-47e0bfbeb097"))
+(pin "4" (uuid "b0ff5dc7-c958-5b1c-a551-7c54434560ed"))
+(pin "5" (uuid "94ffe25b-df2c-5337-8c26-3437827a8e07"))
+(pin "6" (uuid "4508c1fb-1aa9-5686-b286-a1f9cd2b8f6a"))
+        (instances (project "quja-keymatrix-passive-strip" (path "/00ae2e0f-582b-5941-a1f7-57df9fc3b9ed" (reference "J3") (unit 1)))))
+(label "X_COL4" (at 38.10 175.26 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "b08fe0ce-5caa-53fb-bf0a-5985dba6f402"))
+(wire (pts (xy 38.10 175.26) (xy 43.18 175.26))
+        (stroke (width 0) (type default)) (uuid "2f1a700f-b669-5063-8212-9167132958eb"))
+(label "X_ROW4" (at 38.10 177.80 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "d41d27ec-dd65-59f5-9dd6-80a6c17e50c4"))
+(wire (pts (xy 38.10 177.80) (xy 43.18 177.80))
+        (stroke (width 0) (type default)) (uuid "8a9cbe41-e1a5-53e5-a905-cf20e551e35a"))
+(label "X_ROW3" (at 38.10 180.34 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "e6d5bd8a-65c0-568b-a7df-6927b915979a"))
+(wire (pts (xy 38.10 180.34) (xy 43.18 180.34))
+        (stroke (width 0) (type default)) (uuid "b693e84a-62ba-5f3e-85f6-efd95bb9ddef"))
+(label "X_ROW2" (at 38.10 182.88 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "e7ad1ef1-90fc-5adb-9a8a-534e1019862e"))
+(wire (pts (xy 38.10 182.88) (xy 43.18 182.88))
+        (stroke (width 0) (type default)) (uuid "5be00332-bfe5-5e5c-ad2a-dda43810b6c4"))
+(label "X_ROW1" (at 38.10 185.42 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "4593402e-b63a-53a9-9054-53c2be625f7a"))
+(wire (pts (xy 38.10 185.42) (xy 43.18 185.42))
+        (stroke (width 0) (type default)) (uuid "ef478eb4-3b26-5f32-848c-4687a732e232"))
+(label "X_ROW0" (at 38.10 187.96 180)
+        (effects (font (size 1 1)) (justify right bottom))
+        (uuid "53248ff3-d495-5922-bb3c-2e10f1f1a1e4"))
+(wire (pts (xy 38.10 187.96) (xy 43.18 187.96))
+        (stroke (width 0) (type default)) (uuid "183c0166-2b30-5279-a0f0-1c222034bd92"))
+(text "Standalone 5x1: J3 is the complete passive matrix interface." (at 38.10 202.00 0)
+        (effects (font (size 1.25 1.25)) (justify left))
+        (uuid "f7a8d998-f7e4-5f38-be8b-231157e50220"))
+)

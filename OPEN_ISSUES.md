@@ -1,0 +1,213 @@
+# Offene Punkte – R6 modular
+
+Stand: 11.12.2026. R6 bleibt aktueller Arbeitsstand; R4/R5 sind Referenzen.
+Die Änderungsbeschreibung vom 07.12.2026 legt Module fest, ersetzt aber noch
+keine konkreten Bauteil-, Pin- oder Layoutentscheidungen.
+
+## Zentrale Modulstatusübersicht
+
+Die Statusangabe beschreibt den Bearbeitungsstand des Grundkonzepts. Offene
+Schaltpläne, Bestückbarkeit oder Tests setzen ein festgelegtes Grundkonzept
+nicht automatisch zurück.
+
+| Modul | Status | Verbleibender Schwerpunkt |
+|---|---|---|
+| M01 | ausgewählt | Carrier-/GPIO-Details |
+| M02 | Grundkonzept festgelegt | unverändert |
+| M03 | bevorzugter Kandidat vorhanden | Detailausarbeitung und Qualifikation |
+| M04 | verbindlich festgelegt | technische Qualifikation |
+| M05 | Grundkonzept festgelegt | Versorgungstopologie |
+| M06 | Grundkonzept festgelegt | Lautsprecher, Stecker, Beschaltung und Praxistest |
+| M07 | Grundkonzept festgelegt | Umsetzung des unabhängigen Warnsystems |
+| M08 | Grundkonzept festgelegt | Modulqualifikation und Hardwaretest |
+| M09 | Grundkonzept festgelegt | Schnittstellen-/Fehlerfallqualifikation |
+| M10/M11 | Grundkonzept festgelegt | Dock-/Pyramidenqualifikation |
+| M12 | konzeptionell abgeschlossen | endgültige Bauteilauswahl, Beschaltung und Qualifikation |
+| M13 | Grundkonzept offen | optionale Erweiterung ausarbeiten |
+| M14 | Grundkonzept offen | bewusst erst nach den Vorarbeiten bearbeiten |
+
+Konzeptionelle Arbeitsreihenfolge: **M12 → M05/M07 → M13 → M14**.
+
+## Priorität 1 – M01/M03/M04
+
+1. M01 ist entschieden: ESP32-S3-WROOM-1-N16R8, LCSC C2913202, externe
+   SMD-Bestückung bevorzugt direkt auf M14, 6 EUR inkl. USt. je Modul ohne
+   Versand/Bestückung. Offen bleiben Carrier-Ausführung, tatsächliche GPIOs,
+   Bootstraps, USB, PSRAM/Flash-Reservierungen, Service, Antennenfreiraum und
+   Grundbeschaltung. WROOM-1U bleibt Alternative; ein kompatibles N16R8-
+   Entwicklungsboard dient dem Prototyping.
+2. Der bevorzugte, noch nicht freigegebene Scan-MCU ist STM32G030K8T6,
+   LCSC C431631, LQFP32, direkte SMD-Bestückung auf M14, vorläufig 2 EUR.
+   CH32V203C8T6 bleibt Alternative. Offen bleiben vollständige Pinbelegung,
+   I²C/IRQ-Protokoll, Wake-up aus beliebiger Taste, Schlafstrom, verlustfreie
+   Erfassung kurzer Tastenbetätigungen, Event-FIFO, SWD-Service und
+   Update-/Recovery-Verfahren.
+3. M04 ist verbindlich auf sieben logische LED-Kanäle festgelegt: 3× Rot für
+   USB/Bluetooth/WLAN, 2× choH Amber/Blau, 1× Num Amber und 1× gemeinsame
+   Pyramidenbeleuchtung. SN74LVC595A + Vorwiderstände + OE-PWM bleibt bevorzugt;
+   ein Ausgang bleibt frei, TLC59282DBQ bleibt Alternative. Gemeinsame
+   Helligkeitsregelung, niedrige Standardhelligkeit, hardwareseitige Sperre und
+   die Qualifikation blauer/weißer LEDs bei 3,3 V und 1–2 mA bleiben offen.
+   Details:
+   M04-LED-RECHERCHE-R6.md.
+
+## Priorität 2 – Energie und Sicherheit
+
+4. Quellenarchitektur A (priorisierte Addition), B (USB kombiniert, Batterie
+   alternativ) und C (einfache Umschaltung) mit echter Stromteilung,
+   Rückspeisesperre, OV/UV, Inrush, Thermik und Kabelabfall vergleichen.
+5. AA-Gesamtspannungsgrenzen, NTC, Batterie-Wandler und Fehlerfälle prüfen:
+   Mischchemie, ungleich entladen, einzelne Umpolung, 14500/16,8 V und optional
+   24 V. Keine Einzelzellüberwachung als stillschweigende Zusage.
+6. ON–OFF–RECOVERY-Hauptschalter, Kondensatorentladung, Recovery-Start,
+   bewusstes Ausschalten und Warnsignalverhalten definieren.
+7. Eigenständige Ausfallwarnung mit kleinem Signalgeber und Puffer auswählen;
+   keine Fehlwarnung beim Verlust einer einzelnen ausreichenden Quelle.
+
+18. M05/M07-Recherche 11.12.2026: Variante A ist als Arbeitsentwurf ein
+    gemeinsamer 5-V-Bus mit drei separat geschützten TPS25947-Pfaden und einem
+    Batterie-Buck-Boost; TPS2121/TPS2120 gelten nur als 2-zu-1-MUX und nicht
+    als Dreiquellen-Leistungsaddition. Batterie-Einzelzellmessung wird nicht
+    als Serienfunktion zugesagt; Packspannung, zwei NTCs und unabhängiges
+    Hardware-Latch bleiben der konservative R6-Stand. M07-Arbeitskandidat ist
+    ein 3-V-Piezo mit etwa 3 mA und vorläufig 6,8 mF Puffer. Details:
+    `M05-M07-ENERGIE-RECHERCHE-R6.md`.
+
+19. M05-Simulation 11.12.2026: Die 0,6-Ohm-Referenz blieb unverändert. Die
+    ergänzte `m05-power-sharing-test/variant_0p02_continuous/`-Variante mit
+    individuellen Limits bestätigt in ngspice den Fehlerfall 3 A/0,5 A bei
+    1 A Last als 1,0/0/0 A; bei 0,1/0,5/1,5 A werden 0,1/0,5/0,4 A geteilt.
+    Die 100-ms-Dynamikmatrix mit 10 us/100 us/1 ms und 100/470/1000 uF zeigt
+    deutliche Empfindlichkeit; 1 ms/100 uF/CP läuft numerisch weg. Python-
+    Grenzfallbehandlung und exakte Konstantleistungs-Maximumsuche wurden
+    korrigiert. Das bleibt eine Modellhypothese, kein Nachweis realer
+    Reglerstabilität, Dauerstromfähigkeit, Thermik oder Rückstromfestigkeit.
+    Details: `M05-LEISTUNGSADDITION-SIMULATION-R6.md`.
+
+## Priorität 3 – M08/M09/M10/M11
+
+8. NFC-Modul aus MFRC522/kompatiblen RC522, WS1850S, FM17550, FM17580,
+   ST25R3916/3916B und PN7160 auswählen; Type-2/Type-4A/Type-4B,
+   ISO-DEP/APDU, NDEF, UID/CC, Auth, Readback, Strom und Dockantenne testen.
+   Zwischenstand 2026-12-09: Der ELECHOUSE PN7160 NFC RFID Module-I2C ist als
+   konkrete, fertig bestückte Option verfügbar (I2C, IRQ, VEN, integrierte
+   Antenne, 42,83 x 40,53 mm, 3,3/5-V-VANT-Konfiguration). Der PN7160-IC
+   verfügt über integrierte NCI-2.0-Firmware und dokumentierte Reader/Writer-
+   Funktionen bis NFC Forum Type 1–5; die ESP32-Arduino-Unterstützung ist
+   jedoch über eine produktbezogene Bibliothek zu verifizieren, insbesondere
+   für Type-4-A/APDU, Rohdaten und Authentifizierung.
+   Der ELECHOUSE ST25R3916B Mini V2 ist kompakter (27 x 20 mm plus 52 x 5,5
+   mm FPC-Antenne mit Anti-Metall-Rückseite), unterstützt I2C/SPI und hat eine
+   ESP32-Fork der ST-RFAL-Bibliothek. Deren aktuelle Beispiele belegen Type-4B-
+   NDEF, nicht automatisch vollständige Type-4A/APDU-Abdeckung.
+   Günstige RC522-/MFRC522-Module und die weiteren Frontends sind günstig bzw.
+   verfügbar, aber Type-4/APDU muss als zusätzliche Implementierung und
+   Testaufwand behandelt werden. Keine dieser Beobachtungen ersetzt den
+   geplanten Test mit dem realen Pyramidentag und Dock-Metall.
+   Als weitere Option ist der ELECHOUSE PN5180 mit einer aktuellen ESP-IDF-
+   Komponente für ISO14443-4/Type-4, APDU und NDEF interessant; er ist jedoch
+   SPI-only, benötigt eine 5-V-RF-Versorgung und ist deshalb für den
+   vorgesehenen 3,3-V-/Niedrigverbrauchspfad nur bedingt attraktiv.
+   M08-Erweiterung 09.12.2026: Die vorhandenen RC522-Module sind als
+   kostengünstige NFC-A-/NTAG-Testbasis nutzbar, aber kein Type-4-/Type-B-
+   Erfüllungsnachweis. MFRC522 ist laut Datenblatt Type-A/MIFARE/NTAG-only;
+   `Arduino_MFRC522v2Extended` zeigt RATS-/Type-4-Lesegrundlagen, nicht den
+   erforderlichen vollständigen Schreib-/Chaining-/Authentifizierungsworkflow.
+   WS1850S wird von M5Stack als A/B-Reader mit Type-4-Tabellen genutzt; der
+   geprüfte DFRobot-FM17550-Arduino-Code bleibt bei MIFARE-Classic-
+   Register-/Blockoperationen. Das neue unabhängige Projekt
+   `nfc-test-rp2040/` ist angelegt und am 09.12.2026 lokal erfolgreich
+   kompiliert; Upload und Hardwaretest mit realem Testtag stehen noch aus.
+9. Zwei direkt vom ESP32-S3 betriebene, liegende microSD-Karten mit gemeinsamem
+   SPI (CLK, MOSI, MISO, CS1, CS2) qualifizieren; keine Zusatzcontroller, USB-Leser, Sticks oder
+   eMMC. JBOD/RAID1 bleiben spätere Optionen; unbekannte Karten nicht
+   automatisch formatieren oder initialisieren.
+10. Acht Docknetze einschließlich der gemeinsamen LED-Steuerleitung, vier rotationssymmetrische Orientierungen, Eigengewicht,
+    Federstreifen, Kontaktkörper, Leitkleber, Anwesenheitsschalter und
+    hardwareseitige Freigabe qualifizieren; Magnet-/Metall-/NFC-Abstände,
+    schräges Aufsetzen und sichere Entnahme einbeziehen.
+11. Neue Pyramidenhaube mit horizontalem Sockel, zwei liegenden Sockeln,
+    vier optionalen Seiten-LEDs, Spitzen-LED, Geheimfach und vier
+    Gewichtskammern als 3D-Druck-Prototyp prüfen. Senkrechte Tochterplatinen
+    und eine zwingende UND-Verriegelung sind keine Vorzugsarchitektur.
+12. Zwei-Karten-USB-/WLAN-Dateisystemübergabe, Besitz, Cache/Unmount,
+    Entnahme und Fehleranzeige definieren.
+
+## Priorität 4 – Audio, Kosten, Carrier
+
+13. M06-Konzept ist festgelegt: MAX98357AETE+T (LCSC C910544) bevorzugt,
+    3,3 V, I²S ohne MCLK, mono, SD_MODE-Abschaltung, etwa 1 W an 8 Ω,
+    austauschbarer bevorzugt gekapselter Lautsprecher, JST-PH und separate
+    verschraubte Halterung. Sprache in etwa 1 m, getrennte Signaltöne/
+    Sprachmeldungen, austauschbare Sprachpakete/eigene Aufnahmen, MP3 im
+    Flash zunächst 24 kHz und 32–64 kbit/s, auch bei Batteriebetrieb.
+    Offen bleiben konkrete Lautsprecherwahl, Stecker, Beschaltung,
+    Bestückbarkeit und Praxistests. Vorläufiger Kostenplanwert 4 EUR ist
+    keine bestätigte Einkaufssumme; die austauschbare Variante kann teurer
+    sein. Sprachspeicher darf Recovery/Sicherheit nicht verdrängen.
+14. Carrier/Backplane erst nach M01/M03/M04/M05/M08 auswählen; keine Module,
+    Stecker oder Bauteile vorzeitig als festgelegt behandeln.
+15. BOM aus realen Einzelpositionen neu aufbauen: 30 A1-Platinen mit realer
+    Staffel/Fracht/USt., zwei Karten, Scan-MCU, acht LED-Kanäle, drei Energie-
+    pfade, Audio, Warnung, Kaufmechanik und Dockschutz. Keine Doppelzählung.
+16. Prüfplan für zwei aktive Karten, Scan-MCU, Hauptschalter/Recovery,
+    Dateisystemübergabe und Geheimfach-Prototyp aktualisieren.
+
+17. M12 ist konzeptionell abgeschlossen. Hauptschalter und WLAN-Schalter sind
+    seitlich, der Bluetooth-Taster oben separat, kabelgebunden, lösbar und
+    einzeln austauschbar zu montieren; eigene Druckhalter und Betätigungskappen
+    sind vorgesehen. Hauptschalter: ON–OFF–RECOVERY, hardwareseitige
+    Abschaltung, RECOVERY ausschließlich über USB ohne Bluetooth/WLAN. DPDT ist
+    bevorzugt, geeignete DP3T-Schalter mit unbeschaltetem Mittelkontakt sind
+    zulässig. Bevorzugt: G-Switch SK-23D07-Familie, C2848891 als Referenz mit
+    längerem Betätiger; WLAN SK12D07-Familie; Bluetooth Omron B3F-4055,
+    LCSC C84931. TE MHS22304/MHS12204 bleiben Rückfalloptionen. JST-PH ist
+    bevorzugt; Verwechslungsschutz muss M06 einschließen. Vorläufige
+    Kostenplanung: 0,30 + 0,30 + 0,70 + 1,20 + 0,50 = 3,00 EUR je Gerät.
+    Planwerte, keine Einkaufspreise; höhere Recherchevarianten bleiben als
+    Vergleich erhalten. Details: M12-BEDIENELEMENTE-RECHERCHE-R6.md.
+
+Keine endgültige Scan-MCU-, NFC-, PowerPath- oder Carrier-Entscheidung. M04 ist
+verbindlich siebenkanalig festgelegt; technische Qualifikation bleibt offen.
+M06 ist konzeptionell abgeschlossen; bevorzugte 3,3-V-Versorgung, Lautsprecher,
+Stecker, Beschaltung und Tests bleiben offen. M12 ist konzeptionell
+abgeschlossen; endgültige Bauteilauswahl, Beschaltung und praktische
+Qualifikation bleiben offen.
+A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
+20. M05 gezielte Dynamik 11.12.2026: Die Lastprofile wurden gezielt auf
+    0,25/0,75/1,5/0,75/0,25 A beziehungsweise 1/3/6/3/1 W geändert. Untersucht
+    wurden nur 10 µs/470 µF, 100 µs/470 µF, 100 µs/1000 µF und 1 ms/470 µF.
+    100 µs/470 µF erreicht die erwartete Priorisierung; 1 ms/470 µF erfüllt bei
+    der 6-W-Stufe das ±1-%-Kriterium nicht. Der Quellenverlusttest bestätigt
+    0,5/0,25/0 A → 0/0,5/0,25 A → 0,5/0,25/0 A. CP verwendet eine
+    dokumentierte hypothetische 3,0-V-Leistungsbegrenzung; das alte Modell
+    bleibt als Referenz erhalten. Details: `M05-LEISTUNGSADDITION-SIMULATION-R6.md`.
+
+21. Die funktionale M05-Anforderung ist explizit: gleichzeitige Addition aller
+    drei Quellen, Priorität USB-Daten > USB-Strom > Batterie, möglichst
+    konfigurierbar und mit abschaltbarer Batterieunterstützung. USB-Eingänge:
+    5 V/3 A Hardwaredimensionierung ohne USB-PD; zentrale Versorgung 3,3 V/2 A
+    plus Reserve. Zwei 10-kΩ-NTCs (optional vier), Sensorfehlerabschaltung,
+    Quellenmessung und hardwareverriegelte Sicherheitsabschaltung bleiben offen.
+    Batteriehalter zählt zur BOM, Batterien/Powerbank nicht; Bluetooth bleibt
+    bei Batteriebetrieb verfügbar.
+
+22. M05-Einspeisepfad-Recherche 11.12.2026: Der LT3033 ist der beste
+    Ein-Chip-Arbeitskandidat für CV + programmierbares CC + Rückstromschutz.
+    1,5 A und 3 A sind im Datenblatt direkt belegt; 100/500/900 mA sind nur
+    aus der Herstellerformel für R_ILIM abgeleitet und müssen gemessen werden.
+    Ein effizienterer TPS62133 + MAX17613A-Verbund deckt 0,15–3 A im
+    kontinuierlichen Limitmodus ab, aber nicht 100 mA; 4,6 V am Bus bei 5 V
+    Eingang bleibt wegen Spannungsabfall und Kabelreserve offen. Keine
+    Bauteilauswahl oder Fertigungsfreigabe ist getroffen. Details:
+    `M05-EINSPEISEPFAD-RECHERCHE-R6.md`.
+
+23. M05 linearer USB-Testpfad 11.12.2026: Das eigenständige Projekt
+    `m05-linear-feed-test/` untersucht einen konkreten diskreten Kandidaten
+    mit zwei back-to-back-P-MOSFETs, 20-mΩ-Kelvin-Shunt, INA181, endlichen
+    CV-/CC-Regelschleifen, Dioden-Zusammenführung und unabhängiger
+    Rückstrom-/Enable-Abschaltung. Die ngspice-Netlist ist angelegt, aber auf
+    dem Erstellungsrechner mangels installiertem ngspice nicht ausgeführt.
+    Hersteller-Makromodelle, MOSFET-DC-SOA, thermische Grenzen, echte
+    Rückstrommessung, Livepreise und JLCPCB-Bestückbarkeit bleiben offen.
+    Der Kandidat ist keine endgültige Auswahl und nicht in M14 integriert.

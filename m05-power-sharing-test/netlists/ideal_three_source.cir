@@ -1,0 +1,25 @@
+* M05 Phase 1: idealisierte gestaffelte Quellen, ngspice syntax
+* Nicht mit Herstellermodellen verwechseln. Laststromquelle wird per .step variiert.
+.title M05 ideal three-source sharing
+.param VLOAD=0.5
+.param V1=4.6 V2=4.3 V3=4.0
+.param R1=0.6 R2=0.6 R3=0.6
+.param ILIM=0.5
+* G-source orientation 0 -> bus injects positive current into the bus.
+G1 0 bus value={max(0,min(ILIM,(V1-V(bus))/R1))}
+G2 0 bus value={max(0,min(ILIM,(V2-V(bus))/R2))}
+G3 0 bus value={max(0,min(ILIM,(V3-V(bus))/R3))}
+Iload bus 0 DC {VLOAD}
+Rbleed bus 0 1G
+.op
+.nodeset v(bus)=4.5
+.control
+foreach x 0.1 0.4 0.5 0.75 1.0 1.2 1.5 1.6
+  alterparam VLOAD=$x
+  reset
+  op
+  print v(bus) @g1[i] @g2[i] @g3[i]
+end
+quit
+.endc
+.end

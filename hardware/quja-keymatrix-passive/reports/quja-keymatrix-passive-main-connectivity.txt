@@ -1,0 +1,5 @@
+region=main physical_net_groups=30 keys=20 fp_parity=ok
+reference_count=42 pin_assignments=96 root_uuid=00ae2e0f-582b-5941-a1f7-57df9fc3b9ed
+copper_layers=2 zones=0 copper_crossings=0 cable_links=0 nearest_copper_to_corridor_mm=0.6600
+tracks_and_vias=423 back_paste_pads=100
+isolated_copper=0 via_in_paste=0 contour=ok status=ok

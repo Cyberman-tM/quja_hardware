@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\chris\Documents\ChatGPT\quja Keyboard\hardware\quja-keymatrix-passive\verification\strip\quja-keymatrix-passive-strip.kicad_sch</source>
+    <date>2026-12-05T23:55:00</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>quja' Passive Matrix - Detached 5x1</title>
+        <company/>
+        <rev>A1</rev>
+        <date/>
+        <source>quja-keymatrix-passive-strip.kicad_sch</source>
+        <comment number="1" value="ROW -&gt; MX switch -&gt; diode -&gt; COL"/>
+        <comment number="2" value="No power or ground pins on the passive matrix"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="D21">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31c9da9e-433b-5ff6-b5cb-a5a1411892f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D22">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>02753c89-d568-58ef-ad29-80c30573ca78</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D23">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>da15ebf5-26e0-5cd5-a41f-9114a242f7f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D24">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84c55113-8da5-5cfa-863f-8997c430bc08</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D25">
+      <value>1N4148W</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        <field name="Footprint">Diode_SMD:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>912afe7b-4c07-5c86-8255-377ae883c945</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>FPC-05F-6PH20</value>
+      <footprint>Connector_quja:XUNPU_FPC-05F-6PH20_1x06_P0.50mm</footprint>
+      <fields>
+        <field name="Footprint">Connector_quja:XUNPU_FPC-05F-6PH20_1x06_P0.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x06" description="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1dc9569e-ccb0-5764-8836-552053c44372</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW21">
+      <value>CPG151101S11-16</value>
+      <footprint>marbastlib-mx:SW_MX_HS_CPG151101S11_1u</footprint>
+      <fields>
+        <field name="Footprint">marbastlib-mx:SW_MX_HS_CPG151101S11_1u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="marbastlib-mx" part="MX_SW_HS_CPG151101S11" description="Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>493fa163-70fd-5be6-b3f8-460d0b298b56</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW22">
+      <value>CPG151101S11-16</value>
+      <footprint>marbastlib-mx:SW_MX_HS_CPG151101S11_1u</footprint>
+      <fields>
+        <field name="Footprint">marbastlib-mx:SW_MX_HS_CPG151101S11_1u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="marbastlib-mx" part="MX_SW_HS_CPG151101S11" description="Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d2e450d-99b2-5478-90d7-7b677dbb6ac7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW23">
+      <value>CPG151101S11-16</value>
+      <footprint>marbastlib-mx:SW_MX_HS_CPG151101S11_1u</footprint>
+      <fields>
+        <field name="Footprint">marbastlib-mx:SW_MX_HS_CPG151101S11_1u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="marbastlib-mx" part="MX_SW_HS_CPG151101S11" description="Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38990854-afb3-5c5b-ac1a-76c58884ee35</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW24">
+      <value>CPG151101S11-16</value>
+      <footprint>marbastlib-mx:SW_MX_HS_CPG151101S11_1u</footprint>
+      <fields>
+        <field name="Footprint">marbastlib-mx:SW_MX_HS_CPG151101S11_1u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="marbastlib-mx" part="MX_SW_HS_CPG151101S11" description="Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd10e636-44d0-5f21-981b-44023de7b47a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW25">
+      <value>CPG151101S11-16</value>
+      <footprint>marbastlib-mx:SW_MX_HS_CPG151101S11_1u</footprint>
+      <fields>
+        <field name="Footprint">marbastlib-mx:SW_MX_HS_CPG151101S11_1u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="marbastlib-mx" part="MX_SW_HS_CPG151101S11" description="Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol"/>
+      <property name="Sheetname" value="quja-keymatrix-passive-strip"/>
+      <property name="Sheetfile" value="quja-keymatrix-passive-strip.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2954720-ed29-5a1d-ae95-f51d92ba3786</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector_Generic" part="Conn_01x06">
+      <description>Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x06</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="marbastlib-mx" part="MX_SW_HS_CPG151101S11">
+      <description>Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">MX_SW_HS_CPG151101S11</field>
+        <field name="Footprint">marbastlib-mx:SW_MX_HS_CPG151101S11_1u</field>
+        <field name="Datasheet"/>
+        <field name="Description">Kailh CPG151101S11 MX-compatible hot-swap switch socket symbol</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector_Generic">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="marbastlib-mx">
+      <uri>${KIPRJMOD}/libraries/marbastlib-local.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/SW_D21" class="Default">
+      <node ref="D21" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW21" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="2" name="/SW_D22" class="Default">
+      <node ref="D22" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW22" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="3" name="/SW_D23" class="Default">
+      <node ref="D23" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW23" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="4" name="/SW_D24" class="Default">
+      <node ref="D24" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW24" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="5" name="/SW_D25" class="Default">
+      <node ref="D25" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW25" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="6" name="/X_COL4" class="Default">
+      <node ref="D21" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D22" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D23" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D24" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D25" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="7" name="/X_ROW0" class="Default">
+      <node ref="J3" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
+      <node ref="SW21" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="8" name="/X_ROW1" class="Default">
+      <node ref="J3" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
+      <node ref="SW22" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="9" name="/X_ROW2" class="Default">
+      <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
+      <node ref="SW23" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="10" name="/X_ROW3" class="Default">
+      <node ref="J3" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
+      <node ref="SW24" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="11" name="/X_ROW4" class="Default">
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="SW25" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

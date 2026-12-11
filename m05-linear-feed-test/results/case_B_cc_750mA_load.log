@@ -1,0 +1,79 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 corrected linear USB CV CC feed
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                           5
+vcc                                          5
+src                                    3.05804
+mid                                     2.9724
+gate1                                0.0216873
+gate2                                0.0181806
+out2                                   2.88672
+out                                    2.87668
+bus                                    2.87668
+load                                   2.87668
+cs                                    0.501776
+eis_int1                              0.501776
+vset                                       4.3
+cvraw                                   142332
+ecv_raw_int1                            142332
+cv                                    0.963423
+ilim                                       0.5
+ccraw                                 -177.581
+ecc_raw_int1                          -177.581
+cc                                     2.14956
+en                                           5
+enok                                         1
+revok                                        1
+off                                          5
+ext                                          0
+b_off#branch                            -5e-05
+b_revok#branch                               0
+b_enok#branch                                0
+becc_raw#branch                              0
+becv_raw#branch                              0
+beis#branch                                  0
+ecc_raw#branch                        0.179731
+ecv_raw#branch                        -142.331
+eis#branch                                   0
+vext_src#branch                    2.87668e-09
+ven#branch                                   0
+vilim#branch                                 0
+vset_src#branch                              0
+vload#branch                          0.501776
+vsense#branch                         0.501776
+vcc#branch                          -8.887e-12
+vusb#branch                           -19.4196
+
+
+No. of Data Rows : 10014
+
+  Measurements for Transient Analysis
+
+vbus_40             =  2.87668e+00
+iload_40            =  5.01776e-01
+isource_40          =  5.01776e-01
+vgate1_40           =  2.16873e-02
+vgate2_40           =  1.81806e-02
+vmid_40             =  2.97240e+00
+vbus_80             =  2.87668e+00
+iload_80            =  5.01776e-01
+isource_80          =  5.01776e-01
+iusb_80             =  -1.94196e+01
+iext_80             =  2.87668e-09
+vgate1_80           =  2.16873e-02
+vgate2_80           =  1.81806e-02
+vmid_80             =  2.97240e+00
+
+ngspice-47 done

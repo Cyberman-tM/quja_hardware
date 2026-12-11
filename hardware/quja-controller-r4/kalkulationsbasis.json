@@ -1,0 +1,1724 @@
+[
+ {
+  "id": "C19725033",
+  "beschreibung": "BQ25185DLHR · LiFePO₄-Lader/Power Path",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 11,
+  "preise": [
+   [
+    1,
+    1.6445
+   ],
+   [
+    10,
+    1.3677
+   ],
+   [
+    30,
+    1.2154
+   ],
+   [
+    100,
+    1.0434
+   ],
+   [
+    500,
+    0.9664
+   ],
+   [
+    1000,
+    0.932
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C2845237",
+  "beschreibung": "TPS63802DLAR · SYS auf 3V3",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 11,
+  "preise": [
+   [
+    1,
+    0.9599
+   ],
+   [
+    10,
+    0.8108
+   ],
+   [
+    30,
+    0.7044
+   ],
+   [
+    100,
+    0.6175
+   ],
+   [
+    500,
+    0.5897
+   ],
+   [
+    1000,
+    0.5733
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C2913202",
+  "beschreibung": "ESP32-S3-WROOM-1-N16R8 · ESP32-S3 N16R8",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 41,
+  "preise": [
+   [
+    1,
+    5.4543
+   ],
+   [
+    10,
+    4.786
+   ],
+   [
+    30,
+    4.2619
+   ],
+   [
+    100,
+    3.8066
+   ],
+   [
+    650,
+    3.6411
+   ],
+   [
+    1300,
+    3.5723
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C633333",
+  "beschreibung": "USB2512B-AEZG · USB2512B; zwei Downstream-Ports",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 37,
+  "preise": [
+   [
+    1,
+    3.135
+   ],
+   [
+    10,
+    2.6813
+   ],
+   [
+    30,
+    2.398
+   ],
+   [
+    100,
+    2.1064
+   ],
+   [
+    490,
+    1.9754
+   ],
+   [
+    980,
+    1.918
+   ]
+  ],
+  "grund": "Hub samt DS-Pfaden entfällt"
+ },
+ {
+  "id": "C132554",
+  "beschreibung": "TUSB320LAIRWBR · CC nur UFP",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 12,
+  "preise": [
+   [
+    1,
+    1.4545
+   ],
+   [
+    10,
+    1.2531
+   ],
+   [
+    30,
+    1.1417
+   ],
+   [
+    100,
+    1.0156
+   ],
+   [
+    500,
+    0.8567
+   ],
+   [
+    1000,
+    0.8305
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C111738",
+  "beschreibung": "TPS2553DBVR-1 · Dock/NFC mit getrennt dimensionierten Stromgrenzen",
+  "alt": 2,
+  "neu": 2,
+  "stellen": 6,
+  "preise": [
+   [
+    1,
+    0.4472
+   ],
+   [
+    10,
+    0.3571
+   ],
+   [
+    30,
+    0.3178
+   ],
+   [
+    100,
+    0.2703
+   ],
+   [
+    500,
+    0.249
+   ],
+   [
+    1000,
+    0.1999
+   ]
+  ],
+  "grund": "Je ein latched 3V3-Schalter für NFC und Karten"
+ },
+ {
+  "id": "C165948",
+  "beschreibung": "TYPE-C-31-M-12 · USB-C Eingang",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 16,
+  "preise": [
+   [
+    1,
+    0.1871
+   ],
+   [
+    50,
+    0.1478
+   ],
+   [
+    150,
+    0.1285
+   ],
+   [
+    1000,
+    0.1042
+   ],
+   [
+    2000,
+    0.0995
+   ],
+   [
+    5000,
+    0.0967
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C456016",
+  "beschreibung": "AF 10.0 QT-ZB6.8 · geschützte interne Dock-Kabelbuchse; verriegeln",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 6,
+  "preise": [
+   [
+    1,
+    0.0639
+   ],
+   [
+    100,
+    0.0513
+   ],
+   [
+    300,
+    0.0443
+   ],
+   [
+    1000,
+    0.0395
+   ],
+   [
+    5000,
+    0.0358
+   ],
+   [
+    10000,
+    0.0338
+   ]
+  ],
+  "grund": "USB-Dockkabel entfällt"
+ },
+ {
+  "id": "C114218",
+  "beschreibung": "DM3AT-SF-PEJM5 · interne microSD",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 12,
+  "preise": [
+   [
+    1,
+    1.3906
+   ],
+   [
+    10,
+    1.1646
+   ],
+   [
+    30,
+    1.0418
+   ],
+   [
+    100,
+    0.9025
+   ],
+   [
+    500,
+    0.7961
+   ],
+   [
+    1500,
+    0.7682
+   ]
+  ],
+  "grund": "Vier Sockel ausschließlich in der Cartridge"
+ },
+ {
+  "id": "C7809",
+  "beschreibung": "SN74LVC07APWR · Open Drain 16 Spalten",
+  "alt": 3,
+  "neu": 0,
+  "stellen": 14,
+  "preise": [
+   [
+    1,
+    0.4112
+   ],
+   [
+    10,
+    0.3194
+   ],
+   [
+    30,
+    0.2801
+   ],
+   [
+    100,
+    0.231
+   ],
+   [
+    500,
+    0.2097
+   ],
+   [
+    1000,
+    0.1966
+   ]
+  ],
+  "grund": "Spalten über TCA9535"
+ },
+ {
+  "id": "C273642",
+  "beschreibung": "SN74HC595PWR · HC595 Matrix",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 16,
+  "preise": [
+   [
+    1,
+    0.1232
+   ],
+   [
+    50,
+    0.0973
+   ],
+   [
+    150,
+    0.0841
+   ],
+   [
+    500,
+    0.0731
+   ],
+   [
+    2000,
+    0.0692
+   ],
+   [
+    4000,
+    0.0665
+   ]
+  ],
+  "grund": "Spalten über TCA9535"
+ },
+ {
+  "id": "C131941",
+  "beschreibung": "TPS22918DBVR · SD, Licht, Logikdomäne/Sequenz",
+  "alt": 3,
+  "neu": 1,
+  "stellen": 6,
+  "preise": [
+   [
+    1,
+    0.3409
+   ],
+   [
+    50,
+    0.2507
+   ],
+   [
+    150,
+    0.2066
+   ],
+   [
+    500,
+    0.1514
+   ],
+   [
+    3000,
+    0.1406
+   ],
+   [
+    6000,
+    0.1342
+   ]
+  ],
+  "grund": "Nur gemeinsame Lichtfreigabe"
+ },
+ {
+  "id": "C2856798",
+  "beschreibung": "FPC-05F-10PH20 · A1-Matrix FFC",
+  "alt": 3,
+  "neu": 3,
+  "stellen": 12,
+  "preise": [
+   [
+    1,
+    0.1155
+   ],
+   [
+    50,
+    0.0931
+   ],
+   [
+    150,
+    0.0818
+   ],
+   [
+    500,
+    0.0734
+   ],
+   [
+    2000,
+    0.0665
+   ],
+   [
+    4000,
+    0.0633
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C2870148",
+  "beschreibung": "TPS259472LRPWR · Eingangs-eFuse; Niedrigstrom separat",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 11,
+  "preise": [
+   [
+    1,
+    1.6462
+   ],
+   [
+    50,
+    1.353
+   ],
+   [
+    150,
+    1.1925
+   ],
+   [
+    500,
+    1.0106
+   ],
+   [
+    2500,
+    0.9304
+   ],
+   [
+    5000,
+    0.8927
+   ]
+  ],
+  "grund": "Feste Klemmvariante durch einstellbare OVLO-Abschaltvariante C3662793 ersetzt"
+ },
+ {
+  "id": "C2868382",
+  "beschreibung": "TLV6700DDCR · Fenster für Zelltemperatur/Spannung",
+  "alt": 2,
+  "neu": 2,
+  "stellen": 6,
+  "preise": [
+   [
+    1,
+    1.9344
+   ],
+   [
+    10,
+    1.7395
+   ],
+   [
+    30,
+    1.6199
+   ],
+   [
+    100,
+    1.4955
+   ],
+   [
+    500,
+    1.4398
+   ],
+   [
+    1000,
+    1.4152
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C7519",
+  "beschreibung": "USBLC6-2SC6 · HS-ESD am Eingang und Dock",
+  "alt": 2,
+  "neu": 1,
+  "stellen": 6,
+  "preise": [
+   [
+    1,
+    0.1735
+   ],
+   [
+    50,
+    0.1365
+   ],
+   [
+    150,
+    0.1183
+   ],
+   [
+    500,
+    0.1023
+   ],
+   [
+    3000,
+    0.0978
+   ],
+   [
+    6000,
+    0.095
+   ]
+  ],
+  "grund": "Nur USB D± am Eingang"
+ },
+ {
+  "id": "C148077",
+  "beschreibung": "AW9523BTQR · GPIO/Licht",
+  "alt": 2,
+  "neu": 2,
+  "stellen": 25,
+  "preise": [
+   [
+    1,
+    0.327
+   ],
+   [
+    50,
+    0.2474
+   ],
+   [
+    150,
+    0.2086
+   ],
+   [
+    500,
+    0.1827
+   ],
+   [
+    2500,
+    0.1731
+   ],
+   [
+    6000,
+    0.1674
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C2827321",
+  "beschreibung": "S4-3528RGBTA-A · RGB gemeinsame Anode",
+  "alt": 7,
+  "neu": 7,
+  "stellen": 4,
+  "preise": [
+   [
+    1,
+    0.0287
+   ],
+   [
+    200,
+    0.0225
+   ],
+   [
+    600,
+    0.019
+   ],
+   [
+    2000,
+    0.0166
+   ],
+   [
+    10000,
+    0.0148
+   ],
+   [
+    20000,
+    0.0138
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C160352",
+  "beschreibung": "B2B-PH-SM4-TB(LF)(SN) · choH/Num",
+  "alt": 2,
+  "neu": 2,
+  "stellen": 4,
+  "preise": [
+   [
+    1,
+    0.2061
+   ],
+   [
+    50,
+    0.1646
+   ],
+   [
+    150,
+    0.147
+   ],
+   [
+    1000,
+    0.1247
+   ],
+   [
+    2000,
+    0.1149
+   ],
+   [
+    5000,
+    0.109
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C160353",
+  "beschreibung": "B3B-PH-SM4-TB(LF)(SN) · Akku+NTC; Kontakte qualifizieren",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 5,
+  "preise": [
+   [
+    1,
+    0.2518
+   ],
+   [
+    50,
+    0.2056
+   ],
+   [
+    150,
+    0.1858
+   ],
+   [
+    1000,
+    0.1547
+   ],
+   [
+    2000,
+    0.1437
+   ],
+   [
+    5000,
+    0.137
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C160354",
+  "beschreibung": "B4B-PH-SM4-TB(LF)(SN) · NFC-Kabel",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 6,
+  "preise": [
+   [
+    1,
+    0.28
+   ],
+   [
+    50,
+    0.21
+   ],
+   [
+    150,
+    0.1758
+   ],
+   [
+    1000,
+    0.1453
+   ],
+   [
+    2000,
+    0.137
+   ],
+   [
+    5000,
+    0.1319
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C41430893",
+  "beschreibung": "CPG151101S11-16 · Gerätetaster-Sockel",
+  "alt": 3,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   [
+    1,
+    0.0449
+   ],
+   [
+    100,
+    0.0369
+   ],
+   [
+    300,
+    0.0328
+   ],
+   [
+    3000,
+    0.0279
+   ],
+   [
+    6000,
+    0.0266
+   ],
+   [
+    9000,
+    0.0259
+   ]
+  ],
+  "grund": "Gerätetasten als Taster"
+ },
+ {
+  "id": "C81598",
+  "beschreibung": "1N4148W · Gerätetaster-Dioden",
+  "alt": 3,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   [
+    1,
+    0.0123
+   ],
+   [
+    500,
+    0.0097
+   ],
+   [
+    3000,
+    0.0075
+   ],
+   [
+    6000,
+    0.0066
+   ],
+   [
+    24000,
+    0.0062
+   ],
+   [
+    51000,
+    0.006
+   ]
+  ],
+  "grund": "Drei Gerätetasten liegen außerhalb der Scanmatrix"
+ },
+ {
+  "id": "C105188",
+  "beschreibung": "TLV3201AIDBVR · schneller Abschaltkomparator",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 5,
+  "preise": [
+   [
+    1,
+    0.8665
+   ],
+   [
+    10,
+    0.7519
+   ],
+   [
+    30,
+    0.6438
+   ],
+   [
+    100,
+    0.5635
+   ],
+   [
+    500,
+    0.5307
+   ],
+   [
+    1000,
+    0.5144
+   ]
+  ],
+  "grund": "Gleiche Funktion"
+ },
+ {
+  "id": "C404027",
+  "beschreibung": "TLV75533PDBVR · USB-3V3 Hub/Hilfslogik",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 5,
+  "preise": [
+   [
+    1,
+    0.1219
+   ],
+   [
+    50,
+    0.096
+   ],
+   [
+    150,
+    0.0828
+   ],
+   [
+    500,
+    0.0718
+   ],
+   [
+    3000,
+    0.068
+   ],
+   [
+    6000,
+    0.0654
+   ]
+  ],
+  "grund": "TLV75533 · nur CC/Schutz/Standby an 3,3 V, unabhängig vom App-Schalter"
+ },
+ {
+  "id": "C25804",
+  "beschreibung": "0603WAF1002T5E · 10 kΩ Pull-ups/Standardlogik",
+  "alt": 18,
+  "neu": 20,
+  "stellen": 2,
+  "preise": [
+   [
+    1,
+    0.0017
+   ],
+   [
+    1000,
+    0.0013
+   ],
+   [
+    5000,
+    0.0012
+   ],
+   [
+    10000,
+    0.0011
+   ],
+   [
+    50000,
+    0.001
+   ],
+   [
+    50200,
+    0.001
+   ]
+  ],
+  "grund": "Pull-ups für Eingänge und Freigaben"
+ },
+ {
+  "id": "C14663",
+  "beschreibung": "CC0603KRX7R9BB104 · 100 nF X7R Abblockung",
+  "alt": 30,
+  "neu": 20,
+  "stellen": 2,
+  "preise": [
+   [
+    1,
+    0.0051
+   ],
+   [
+    1000,
+    0.0039
+   ],
+   [
+    4000,
+    0.0033
+   ],
+   [
+    8000,
+    0.0029
+   ],
+   [
+    48000,
+    0.0025
+   ],
+   [
+    100000,
+    0.0023
+   ]
+  ],
+  "grund": "Entkopplung der verbleibenden ICs"
+ },
+ {
+  "id": "R3-S00",
+  "beschreibung": "24-MHz-Quarz, USB-Hub",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 4,
+  "preise": [
+   0.12,
+   0.45
+  ],
+  "grund": "Hub entfällt"
+ },
+ {
+  "id": "R3-S01",
+  "beschreibung": "C0G Quarzlast, paarweise gleich",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.01,
+   0.04
+  ],
+  "grund": "Hubquarz entfällt"
+ },
+ {
+  "id": "R3-S02",
+  "beschreibung": "24C02 mit A0, zwei Profilimages, ein selektierter 0x50",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 8,
+  "preise": [
+   0.08,
+   0.3
+  ],
+  "grund": "Hubprofile entfallen"
+ },
+ {
+  "id": "R3-S03",
+  "beschreibung": "USB-Hub RBIAS 12 kΩ/1%",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Hub entfällt"
+ },
+ {
+  "id": "R3-S04",
+  "beschreibung": "Schaltreglerspule SYS, z. B. 0,47 µH nach TI und Isat",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.22,
+   0.7
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S05",
+  "beschreibung": "Effektive 10 µF X7R an VIN/SYS/BAT und Reglern",
+  "alt": 9,
+  "neu": 6,
+  "stellen": 2,
+  "preise": [
+   0.03,
+   0.12
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S06",
+  "beschreibung": "22 µF X7R für Lastsprünge hinter Softstart",
+  "alt": 5,
+  "neu": 3,
+  "stellen": 2,
+  "preise": [
+   0.05,
+   0.22
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S07",
+  "beschreibung": "1 µF X7R für Hub, LDO, Reset",
+  "alt": 8,
+  "neu": 5,
+  "stellen": 2,
+  "preise": [
+   0.01,
+   0.04
+  ],
+  "grund": "1 µF im Schutz-/Reglerzweig"
+ },
+ {
+  "id": "R3-S08",
+  "beschreibung": "Keramik-Kleinwert für Filter/Hysterese, zu bemessen",
+  "alt": 4,
+  "neu": 4,
+  "stellen": 2,
+  "preise": [
+   0.004,
+   0.03
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S09",
+  "beschreibung": "5,1 kΩ 1% VSET/ILIM",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S10",
+  "beschreibung": "866 Ω 1% ISET",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S11",
+  "beschreibung": "47 Ω Schutz/Matrix/Kabel",
+  "alt": 22,
+  "neu": 21,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "5 Reihen, 15 Spalten und Reserve für Signaldämpfung"
+ },
+ {
+  "id": "R3-S12",
+  "beschreibung": "Farbkanal-Widerstand nach Vf; Start 220 Ω",
+  "alt": 21,
+  "neu": 21,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S13",
+  "beschreibung": "choH/Num Strombegrenzung pro Ader ca. 165 Ω",
+  "alt": 4,
+  "neu": 4,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.03
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S14",
+  "beschreibung": "I²C Pull-up, z. B. 4,7 kΩ",
+  "alt": 4,
+  "neu": 6,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S15",
+  "beschreibung": "100 kΩ EN/Pulldown",
+  "alt": 10,
+  "neu": 10,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S16",
+  "beschreibung": "Hochspannungsfeste CC-ESD/OV-Stufe für beide CC",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 8,
+  "preise": [
+   0.25,
+   1.25
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S17",
+  "beschreibung": "VBUS TVS/Transientenschutz, mit OVP koordinieren",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.09,
+   0.4
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S18",
+  "beschreibung": "Doppel-MOSFET rückwärts sperrend Eingang/ESP/Pack/Dock",
+  "alt": 4,
+  "neu": 2,
+  "stellen": 6,
+  "preise": [
+   0.12,
+   0.55
+  ],
+  "grund": "Pack-Verpolschutz und rücksperrender Startpfad"
+ },
+ {
+  "id": "R3-S19",
+  "beschreibung": "Präzisions-Strommessverstärker High-Side",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 6,
+  "preise": [
+   0.35,
+   1.4
+  ],
+  "grund": "Begrenzung im Lastschalter"
+ },
+ {
+  "id": "R3-S20",
+  "beschreibung": "Shunt Kelvin 50 mΩ 1%, thermisch auslegen",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 4,
+  "preise": [
+   0.06,
+   0.28
+  ],
+  "grund": "Kein Strommonitor"
+ },
+ {
+  "id": "R3-S21",
+  "beschreibung": "Referenz für Strombudget und unabhängige 3V3-Überwachung, getrennte ICs",
+  "alt": 2,
+  "neu": 1,
+  "stellen": 3,
+  "preise": [
+   0.12,
+   0.5
+  ],
+  "grund": "Eine unabhängige Referenz für 3V3-OV"
+ },
+ {
+  "id": "R3-S22",
+  "beschreibung": "Analogschalter Schwellwertwahl Fail-low",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 10,
+  "preise": [
+   0.12,
+   0.65
+  ],
+  "grund": "Widerstandsfreigabe mit einfachen FETs"
+ },
+ {
+  "id": "R3-S23",
+  "beschreibung": "Grenzwertteiler für 89 mA, Präzisionswert",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.01,
+   0.06
+  ],
+  "grund": "Programmierwiderstand am integrierten Schalter"
+ },
+ {
+  "id": "R3-S24",
+  "beschreibung": "Grenzwertteiler für 300 mA, Präzisionswert",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.01,
+   0.06
+  ],
+  "grund": "Programmierwiderstand am integrierten Schalter"
+ },
+ {
+  "id": "R3-S25",
+  "beschreibung": "Grenzwertteiler für 1,30 A, Präzisionswert",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.01,
+   0.06
+  ],
+  "grund": "Gemeinsame hohe Stufe"
+ },
+ {
+  "id": "R3-S26",
+  "beschreibung": "Grenzwertteiler für 1,85 A, Präzisionswert",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.01,
+   0.06
+  ],
+  "grund": "3 A hat gleiche Obergrenze wie 1,5 A"
+ },
+ {
+  "id": "R3-S27",
+  "beschreibung": "Timer/Reset/Hardware-Watchdog für ESP und sichere Freigaben",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 8,
+  "preise": [
+   0.22,
+   0.95
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S28",
+  "beschreibung": "Hardware-Latch/Fehlerverriegelung/Startversuch",
+  "alt": 2,
+  "neu": 1,
+  "stellen": 8,
+  "preise": [
+   0.08,
+   0.4
+  ],
+  "grund": "Ein Fehlerspeicher; Neustart durch bewusste Freigabe"
+ },
+ {
+  "id": "R3-S29",
+  "beschreibung": "Mehrfachgatter für Portfreigabe, Reset, Lade-CE",
+  "alt": 3,
+  "neu": 2,
+  "stellen": 14,
+  "preise": [
+   0.08,
+   0.4
+  ],
+  "grund": "Budget und Pilot/Watchdog/CE"
+ },
+ {
+  "id": "R3-S30",
+  "beschreibung": "Stromregler/Pass-FET linear, SOA und Abschaltung",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 6,
+  "preise": [
+   0.15,
+   0.75
+  ],
+  "grund": "Integrierte Begrenzung"
+ },
+ {
+  "id": "R3-S31",
+  "beschreibung": "Zweikanal-Komparator Rail-Good/Cap-UVLO/Vorladung",
+  "alt": 2,
+  "neu": 1,
+  "stellen": 8,
+  "preise": [
+   0.12,
+   0.65
+  ],
+  "grund": "UVLO/EN und Pufferfreigabe"
+ },
+ {
+  "id": "R3-S32",
+  "beschreibung": "Elko-Puffer gesamt 13,6 mF, je 6.800 µF ≥6,3 V",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.65,
+   2.0
+  ],
+  "grund": "Größe erst nach Bootmessung; separate Musterreserve unten"
+ },
+ {
+  "id": "R3-S33",
+  "beschreibung": "Vorladestrom-/ESP-Zweig-Sensewiderstand",
+  "alt": 2,
+  "neu": 0,
+  "stellen": 2,
+  "preise": [
+   0.02,
+   0.15
+  ],
+  "grund": "Integrierte Begrenzung"
+ },
+ {
+  "id": "R3-S34",
+  "beschreibung": "Abschalt-Entladewiderstand 1 kΩ",
+  "alt": 2,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.005,
+   0.03
+  ],
+  "grund": "Geschaltete Restentladung"
+ },
+ {
+  "id": "R3-S35",
+  "beschreibung": "Packpfad-/Leitungssicherung, Abschaltvermögen abgleichen",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.1,
+   0.55
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S36",
+  "beschreibung": "10-kΩ-NTC Packauflage/Board, eigener Sensor je Stelle",
+  "alt": 2,
+  "neu": 2,
+  "stellen": 2,
+  "preise": [
+   0.03,
+   0.2
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S37",
+  "beschreibung": "Unabhängiger rückstellender Board-Temperaturschalter",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 5,
+  "preise": [
+   0.25,
+   1.1
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S38",
+  "beschreibung": "Ioff-Busisolator NFC bzw. Trennung Status/LED bei Reset",
+  "alt": 2,
+  "neu": 1,
+  "stellen": 8,
+  "preise": [
+   0.2,
+   0.8
+  ],
+  "grund": "Ioff-NFC-Busisolator"
+ },
+ {
+  "id": "R3-S39",
+  "beschreibung": "ESD an langen Matrix-/SD-/Serviceleitungen, Mehrfacharray",
+  "alt": 5,
+  "neu": 5,
+  "stellen": 6,
+  "preise": [
+   0.06,
+   0.35
+  ],
+  "grund": "ESD Arrays Matrix/SPI/Service"
+ },
+ {
+  "id": "R3-S40",
+  "beschreibung": "Stecker für optionalen Leckagesensor (Sensor extern)",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 4,
+  "preise": [
+   0.1,
+   0.28
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S41",
+  "beschreibung": "Ein/Aus-Schalter für Enable, kein Schalten der Ladeleitung",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 4,
+  "preise": [
+   0.15,
+   0.75
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S42",
+  "beschreibung": "BOOT, RESET und direkte physische Bestätigung, gleiche Drucktaster",
+  "alt": 3,
+  "neu": 5,
+  "stellen": 4,
+  "preise": [
+   0.05,
+   0.2
+  ],
+  "grund": "Config, BT, Profile, BOOT und RESET"
+ },
+ {
+  "id": "R3-S43",
+  "beschreibung": "TUSB320LAI VBUS_DET 887 kΩ/1% nach TI",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.02
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S44",
+  "beschreibung": "Dock-Anwesenheitsschalter, mechanische Lage offen",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 3,
+  "preise": [
+   0.12,
+   0.55
+  ],
+  "grund": "Zweipolige Pilotcodierung im Sockel"
+ },
+ {
+  "id": "R3-S45",
+  "beschreibung": "Steckbare Dock-Statusleitung, falls kein Host-Helfer; budgetiert",
+  "alt": 1,
+  "neu": 0,
+  "stellen": 4,
+  "preise": [
+   0.1,
+   0.3
+  ],
+  "grund": "Keine USB-Bridge; lokales Medienereignis"
+ },
+ {
+  "id": "R3-S46",
+  "beschreibung": "ILIM-Widerstand Dock",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.006,
+   0.04
+  ],
+  "grund": "Kartenstromlimit an 3V3"
+ },
+ {
+  "id": "R3-S47",
+  "beschreibung": "ILIM-Widerstand NFC",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.006,
+   0.04
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S48",
+  "beschreibung": "OVP/UV/NTC Teiler weitere Werte, Wert A",
+  "alt": 3,
+  "neu": 3,
+  "stellen": 2,
+  "preise": [
+   0.006,
+   0.04
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S49",
+  "beschreibung": "OVP/UV/NTC Teiler weitere Werte, Wert B",
+  "alt": 3,
+  "neu": 3,
+  "stellen": 2,
+  "preise": [
+   0.006,
+   0.04
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S50",
+  "beschreibung": "OVP/UV/NTC Teiler weitere Werte, Wert C",
+  "alt": 3,
+  "neu": 3,
+  "stellen": 2,
+  "preise": [
+   0.006,
+   0.04
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S51",
+  "beschreibung": "OVP/UV/NTC Teiler weitere Werte, Wert D",
+  "alt": 3,
+  "neu": 3,
+  "stellen": 2,
+  "preise": [
+   0.006,
+   0.04
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "R3-S52",
+  "beschreibung": "Statusleuchten-Ausgangsfreigabe bidirektional choH/Num",
+  "alt": 1,
+  "neu": 1,
+  "stellen": 8,
+  "preise": [
+   0.12,
+   0.5
+  ],
+  "grund": "Weiterverwendet / Stückzahl angepasst"
+ },
+ {
+  "id": "C130204",
+  "beschreibung": "TCA9535PWR · Matrix, 0x20",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 24,
+  "preise": [
+   0.9,
+   1.6
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "USB-ILIM",
+  "beschreibung": "TPS22950 (WCSP, Grundtyp) · USB-Gesamtlimit",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 6,
+  "preise": [
+   0.45,
+   1.25
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "R-BOOT",
+  "beschreibung": "14 kΩ ca. · Startlimit, qualifizieren",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.03
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "R-CONFIG",
+  "beschreibung": "Parallelwiderstand für konfigurierten USB-Zustand",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.03
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "R-CC",
+  "beschreibung": "Parallelwiderstand für 1,5-/3-A-Klasse",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.03
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "MOS-CTRL",
+  "beschreibung": "Kleinsignal-Doppel-MOS für Limitwahl/Entladung",
+  "alt": 0,
+  "neu": 2,
+  "stellen": 6,
+  "preise": [
+   0.04,
+   0.2
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "SPI-OE",
+  "beschreibung": "SN74LVC125A mit Ioff · 7 SPI-Leitungen, gesperrt bei Dock-Aus",
+  "alt": 0,
+  "neu": 2,
+  "stellen": 14,
+  "preise": [
+   0.12,
+   0.4
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "SPI-R",
+  "beschreibung": "33 Ω Startwert · Serienabschluss SPI inkl. CS",
+  "alt": 0,
+  "neu": 7,
+  "stellen": 2,
+  "preise": [
+   0.003,
+   0.025
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "PILOT",
+  "beschreibung": "Fensterkomparator für kodierten voreilend öffnenden Pilot",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 6,
+  "preise": [
+   0.25,
+   1.3
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "DOCK-IF",
+  "beschreibung": "verriegelte mehrpolige interne Dockverbindung, ESP-Seite",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 17,
+  "preise": [
+   0.25,
+   1.35
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "CAP",
+  "beschreibung": "Versuchsreserve für einen Low-ESR-Elko nach Messung",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 2,
+  "preise": [
+   0.15,
+   1.5
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "CAP-LIMIT",
+  "beschreibung": "integrierte Vorlade-/Überbrückungsstufe, mit Fehlerabschaltung dimensionieren",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 6,
+  "preise": [
+   0.2,
+   0.95
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "VBUS-DET",
+  "beschreibung": "stromsparender VBUS-Detektor, resetfester Ausgang",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 5,
+  "preise": [
+   0.1,
+   0.5
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ },
+ {
+  "id": "C3662793",
+  "beschreibung": "TPS259470LRPWR · echte VBUS-Rückstromsperre und einstellbare OV-Abschaltung",
+  "alt": 0,
+  "neu": 1,
+  "stellen": 11,
+  "preise": [
+   1.5,
+   12.13
+  ],
+  "grund": "Neu in R4; Preisrahmen"
+ }
+]

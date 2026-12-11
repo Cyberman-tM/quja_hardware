@@ -1,0 +1,25 @@
+# quja' · Sicherheits- und Prüfplan R6
+
+Stand: 11.12.2026. Noch kein Erfüllungsnachweis. Jeder Test braucht Strombegrenzung, Messpunkte,
+definierte Abbruchkriterien und eine dokumentierte Hardware-/Firmwaretrennung.
+
+| Prüfbereich | Testfälle | Bestehensbedingung |
+|---|---|---|
+| Scan-MCU | Reset, Boot, alle 14 Spalten/5 Reihen, mehrere Tasten, Busverlust | keine Gegentreiber/Fehlscans; veraltete Zustände verworfen, all keys released |
+| LED-Treiber | 7 logische Kanäle, fünf gemeinsam geschaltete Pyramiden-LEDs, OE/Reset, Bicolor-Polarität, blaue/weiße LEDs bei 3,3 V | Treiber erst nach sicherer Initialisierung aktiv; Kanal-/Gesamtstrom eingehalten; gemeinsame Helligkeitsregelung und Pyramidenleitung bei Abwesenheit hardwareseitig gesperrt |
+| USB/PowerPath | jede Quelle einzeln, alle sieben Kombinationen, Quelle entfernen, Hub/Suspend, 5-V-Kabelabfall | keine Rückspeisung, begrenzter Inrush, Stromteilung und definierter Quellenwechsel |
+| M05 dynamische Addition | CC 0,25/0,75/1,5/0,75/0,25 A; CP 1/3/6/3/1 W; vier begrenzte Parameterkombinationen | Bus-Min/Max je Übergang, alle drei Ströme, ±1-%-Einschwingen, Unterversorgung/Schwingen und Nullstromtoleranz dokumentiert |
+| M05 Quellenverlust/Wiederkehr | 0,75 A; Daten-USB aus und wieder ein; 100 µs/470 µF | 0,5/0,25/0 A → 0/0,5/0,25 A → 0,5/0,25/0 A; Batterie wird nach Wiederkehr entlastet |
+| AA-Sicherheit | Alkaline, NiMH, ungleich geladen, gemischte Chemie, offene/umgepolte Zelle, 16,8 V und optional 24 V | keine gefährliche Erwärmung, OV/UV/NTC und Latch hardwareseitig sicher; Einzelzellmessung nicht stillschweigend voraussetzen |
+| Lithium-Fehlbestückung | einzelne/mehrere 14500, bis 16,8 V; optional 24 V | kein Brand, keine zerstörerische SOA, sichere Abschaltung |
+| Powerbank | geringe Last, Abschaltung, Wake-up, Kabelabzug | Tastaturzustand klar; kein periodisches gefährliches Einschalten |
+| SD-Pyramide/Dock | vier Orientierungen, Eigengewicht, acht Netze, zwei liegende Karten, schräges Ein-/Aussetzen | keine Signalrückspeisung; Hardwarefreigabe unabhängig von Firmware und Kartenfunktion |
+| NFC | Type 2/4, NDEF read/write/verify, UID/CC/APDU, Dock-Metall | alle verbindlichen NFC-Funktionen mit Zielmodul |
+| Audio/Warnung | Quelle komplett/teilweise verlieren, Lastspitze, Verstärker aus, bewusster OFF, schneller Quellenwechsel | M07-Warnung nur bei echter Gesamtversorgungslücke, 0,5–1 s hörbar, kein ESP32/MAX98357A nötig, Puffer lädt kontrolliert nach |
+| Reset/Recovery | Brownout, WDT, Flash-/SD-Schreibvorgang, Bootstraps | kein Datenverlust durch unkontrollierte Freigabe, Recovery erhalten |
+| M12 Bedienelemente | ON–OFF–RECOVERY, DPDT/DP3T-Mittelkontakt, WLAN im Batteriebetrieb, BT kurz/3 s/10 s, exklusive Zeitfenster, Steckerverwechslung einschließlich M06 | hardwareseitige Abschaltung und USB-only-Recovery; keine WLAN-/BT-Aktivität in Recovery bzw. Batterie; Bedienzeiten eindeutig; keine Verwechslung oder Kontaktunterbrechung |
+| Dockfreigabe/Haube | Anwesenheitsschalter, Prellen, Schalt-/Rückschaltpunkt, Hardware-Latch, Haubenöffnung, Kartenabstand | Abschaltung trotz abgestürzter Firmware; keine erneute Freigabe durch Prellen; Karten und Haube zugänglich |
+| Dockkontakte | Federkraft, Kontaktwiderstand, Oxidation, Verschmutzung, Alterung, Leitkleber, vier Orientierungen | Kontaktierung und SPI bei Zielgewicht und Toleranzen nachgewiesen |
+| NFC/Mechanik | Kontaktkörper, Grundplatine, SD-Sockel, Gewichte, vollständig montierte Pyramide | Type 2/4A/4B, NDEF read/write/verify und APDU ohne unzulässige RF-Dämpfung |
+| SD-Schnittstelle | beide Karten, unterschiedliche Kartentypen, 10/20/40 MHz, überraschende Entnahme während Lesen/Schreiben | definierter Fehlerzustand; keine unkoordinierten Dateisystemzugriffe oder automatische Formatierung |
+| Spitzen-LED | Haubenmontage, zwei Federkontakte, Leitungen, Schraubverbindung | sichere Kontaktierung ohne Kurzschluss oder mechanische Beschädigung |

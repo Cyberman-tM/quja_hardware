@@ -1,0 +1,128 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 constant power
+
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.533835e+00
+@g1[i] = 1.102757e-01
+@g2[i] = 0.000000e+00
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.465649e+00
+@g1[i] = 2.239186e-01
+@g2[i] = 0.000000e+00
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.322375e+00
+@g1[i] = 4.627086e-01
+@g2[i] = 0.000000e+00
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.168154e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 2.197427e-01
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 4.000003e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 4.999948e-01
+@g3[i] = 0.000000e+00
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 3.813306e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 3.111572e-01
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = 3.710762e+00
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 4.820628e-01
+Reset re-loads cirNote: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+cuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = -5.99850e+12
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 5.000000e-01
+Reset re-loads circuit M05 constant power
+
+Circuit: M05 constant power
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(bus) = -6.99850e+12
+@g1[i] = 5.000000e-01
+@g2[i] = 5.000000e-01
+@g3[i] = 5.000000e-01
+ngspice-47 done

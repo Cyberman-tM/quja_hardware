@@ -1,0 +1,20 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 dynamic parameterized 0.02 ohm
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+
+No. of Data Rows : 10038
+
+  Measurements for Transient Analysis
+
+bus_min             =  4.29999e+00 at=  2.92714e-07
+bus_max             =  4.60000e+00 at=  1.00000e-01
+
+ngspice-47 done

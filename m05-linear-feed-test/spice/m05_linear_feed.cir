@@ -1,0 +1,89 @@
+* M05 single USB linear CV/CC feed path, corrected first-function model
+* Parameters are replaced by the runner for exactly three first checks.
+.title M05 corrected linear USB CV CC feed
+.param VIN=5 VLOSS=5 VSET=4.3 ILIM=0.5 Cbus=470u RLOADVAL=17.2
+VUSB in 0 PWL(0 {VIN} 50m {VIN} 50.01m {VLOSS} 100m {VLOSS})
+VCC vcc 0 5
+RIN in src 0.10
+CIN in 0 10u
+* Common-drain back-to-back P-MOSFETs. No low-ohmic Kelvin bypass exists.
+* The body diodes point away from the common drain, blocking reverse current.
+M_QP1 mid gate1 src src PMOD W=100u L=1u
+M_QP2 mid gate2 out2 out2 PMOD W=100u L=1u
+RSHUNT out2 out 0.020
+VSENSE out bus 0
+VLOAD bus load 0
+RLOAD load 0 {RLOADVAL}
+CBUS bus 0 {Cbus}
+COUT bus 0 10u
+* Kelvin sense: INA181A2 is 50 V/V, positive for source-to-load current.
+EIS cs 0 VALUE={50*(V(out2)-V(out))}
+VSET_SRC vset 0 {VSET}
+* Finite-gain CV error amplifier; positive output means output is too low.
+ECV_RAW cvraw 0 VALUE={1e5*(V(vset)-V(bus))}
+R_CV cvraw cv 1k
+C_CV cv 0 1.591u
+D_CV_HI cv vcc DCLAMP
+D_CV_LO 0 cv DCLAMP
+* CC error amplifier; positive output means current is below the limit.
+VILIM ilim 0 {ILIM}
+ECC_RAW ccraw 0 VALUE={1e5*(V(ilim)-V(cs))}
+R_CC ccraw cc 1k
+C_CC cc 0 1.591u
+D_CC_HI cc vcc DCLAMP
+D_CC_LO 0 cc DCLAMP
+* CV pulls gate down when more output is required; CC pulls it to source
+* when current exceeds ILIM. This is the P-MOS override missing before.
+QCV1 gate1 cv 0 QNMOD
+QCV2 gate2 cv 0 QNMOD
+R_CV_BASE cv 0 100k
+QCC1 gate1 cc src QPMOD
+QCC2 gate2 cc out2 QPMOD
+RPU1 gate1 src 47k
+RPU2 gate2 out2 47k
+C_GATE1 gate1 src 2n
+C_GATE2 gate2 out2 2n
+R_MID_BLEED mid 0 1Meg
+D_GS1 gate1 src DGS
+D_GS2 gate2 out2 DGS
+* Independent reverse/enable comparator: bus > protected input + 50 mV,
+* or undefined/low enable, forces QOFF on.
+VEN en 0 5
+B_ENOK enok 0 V={0.5*(1+tanh(100*(V(en)-1)))}
+B_REVOK revok 0 V={0.5*(1+tanh(100*(V(src)+0.05-V(bus))))}
+B_OFF off 0 V={5*V(enok)*V(revok)}
+* QOFF is a P-MOSFET that connects gate directly to source when off=low.
+M_QOFF1 gate1 off src src PMOD
+M_QOFF2 gate2 off out2 out2 PMOD
+R_OFF off 0 100k
+* External bus for case C; REXT is deliberately finite.
+VEXT_SRC ext 0 {VEXT}
+REXT ext bus {REXT}
+.tran 10u 100m 0 10u
+.measure tran VBUS_40 FIND V(bus) AT=40m
+.measure tran ILOAD_40 FIND I(VLOAD) AT=40m
+.measure tran ISOURCE_40 FIND I(VSENSE) AT=40m
+.measure tran VGate1_40 FIND V(gate1) AT=40m
+.measure tran VGate2_40 FIND V(gate2) AT=40m
+.measure tran VMID_40 FIND V(mid) AT=40m
+.measure tran VBUS_80 FIND V(bus) AT=80m
+.measure tran ILOAD_80 FIND I(VLOAD) AT=80m
+.measure tran ISOURCE_80 FIND I(VSENSE) AT=80m
+.measure tran IUSB_80 FIND I(VUSB) AT=80m
+.measure tran IEXT_80 FIND I(VEXT_SRC) AT=80m
+.measure tran VGate1_80 FIND V(gate1) AT=80m
+.measure tran VGate2_80 FIND V(gate2) AT=80m
+.measure tran VMID_80 FIND V(mid) AT=80m
+.control
+run
+wrdata m05_case.csv time v(in) v(src) v(mid) v(out2) v(bus) v(gate1) v(gate2) v(cs) i(VLOAD) i(VSENSE) i(VUSB) i(VEXT_SRC)
+quit
+.endc
+* Plausible first-order development models; replace with validated vendor models.
+.model PMOD PMOS(VTO=-1.0 KP=2.0 RS=0.08 RD=0.08 CGSO=900p CGDO=600p CBD=300p CBS=300p IS=1e-14)
+.model QNMOD NPN(BF=100 VAF=50 IS=1e-14 CJE=20p CJC=10p TF=1n TR=10n)
+.model QPMOD PNP(BF=100 VAF=50 IS=1e-14 CJE=20p CJC=10p TF=1n TR=10n)
+.model DCLAMP D(IS=1e-12 N=1.8 RS=2 BV=6 IBV=1u)
+.model DGS D(IS=1e-12 N=1.2 RS=1 BV=6 IBV=1u)
+.end
+

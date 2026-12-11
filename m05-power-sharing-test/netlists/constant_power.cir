@@ -1,0 +1,20 @@
+* M05 constant-power load. PLOAD is swept in the control loop.
+.title M05 constant power
+.param V1=4.6 V2=4.3 V3=4.0 R1=0.6 R2=0.6 R3=0.6 ILIM=0.5 PLOAD=1
+G1 0 bus value={max(0,min(ILIM,(V1-V(bus))/R1))}
+G2 0 bus value={max(0,min(ILIM,(V2-V(bus))/R2))}
+G3 0 bus value={max(0,min(ILIM,(V3-V(bus))/R3))}
+BLOAD bus 0 I={PLOAD/max(V(bus),1m)}
+Rbleed bus 0 1G
+.op
+.nodeset v(bus)=4.5
+.control
+foreach p 0.5 1 2 3 4 5 5.5 6 7
+  alterparam PLOAD=$p
+  reset
+  op
+  print v(bus) @g1[i] @g2[i] @g3[i]
+end
+quit
+.endc
+.end

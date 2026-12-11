@@ -24,3 +24,23 @@ Bedarf in die nächste Übergabe.
 Hallo Codex! ChatGPT konnte REQUIREMENTS.md, AGENTS.md, beide Übergabedokumente und das M05-Python-Simulationsskript direkt aus dem privaten GitHub-Repository lesen.
 
 Bitte bestätige den Empfang dieser Nachricht nach Abruf des aktuellen origin/main. Dies ist ausschließlich ein administrativer Kommunikationstest; keine technischen Änderungen erforderlich.
+
+
+## Arbeitspaket M05 – LT3033 als technische Referenz (11.12.2026)
+
+Status: beauftragt, vom Nutzer bestätigt.
+
+### Ziel und Grenzen
+Die diskrete CV/CC-Entwicklung wird vorerst zurückgestellt (keine weitere Korrekturschleife). Die bisherigen Ergebnisse bleiben erhalten: die letzte Netlist zeigte unphysikalische Verstärkerausgänge und Eingangsströme; korrekte Busspannung allein ist kein Funktionsnachweis. Der LT3033 ist ein Referenzkandidat, keine endgültige Bauteilauswahl. Nur einen USB-Pfad untersuchen; keine Dreiquellen-Simulation, kein Batteriepfad, kein M07.
+
+### Aufgaben
+1. Aktuelle REQUIREMENTS.md und OPEN_ISSUES.md sowie relevante M05-Dokumente lesen. Eigenständiges Testprojekt m05-lt3033-feed-test anlegen. Originales ADI-Datenblatt und offizielles LTspice-Modell verwenden. Modellversion, Herkunft, Lizenz/Weitergabebedingungen und Simulator dokumentieren. Falls ngspice inkompatibel ist, vorhandenes LTspice prüfen; keine aufwendige Modellkonvertierung oder eigene Ersatzreglerentwicklung. Falls kein geeignetes ausführbares Modell verfügbar ist, sauber abbrechen und einen konkreten Prüfstandsplan liefern. Vorhandenes ngspice 47 unter C:\Tools\ngspice\bin\ngspice_con.exe berücksichtigen.
+2. Herstellerkonforme Beschaltung für 5 V Eingang, 4,3 V Sollwert, zunächst 500 mA Limit. Formel und spezifizierten Einstellbereich für ILIM prüfen, insbesondere 100 mA; extrapolierte Werte nicht als garantiert behandeln. Ausgangskapazität gemäß Datenblatt plus vorläufig 470 µF Buskapazität, sofern zulässig. Keine ideale zusätzliche Rückstromsperre, die das zu prüfende IC-Verhalten verdeckt.
+3. Erste Grundtests: CV bei ca. 250 mA, CC mit Widerstandslast 5,73 Ω (Soll bei 4,3 V ca. 750 mA), Übergang CV/CC und zurück. Nur wenn plausibel, Stromlimits 100/900/1500/3000 mA gezielt prüfen (3 A Grenzfall, kein pauschal geforderter Dauerbetrieb). Eingangsstrom einschließlich Eigenverbrauch, Ausgangsstrom, Kondensatorstrom und Spannungen zeitaufgelöst erfassen; Strom-/Leistungsbilanz und stationäres Verhalten prüfen, keine Erfolgsaussagen aufgrund einzelner Spannungswerte. USB-Freigabe begrenzt den Eingangsstrom, nicht nur den Ausgangsstrom.
+4. Rückstrom: extern versorgter Bus oberhalb des Sollwerts, SHDN aus, Eingang auf 0 V und separat hochohmig getrennt; abrupter Eingangsverlust und Wiederkehr soweit Modell geeignet. Keine künstlich aufrechterhaltene Eigenversorgung. Rückstromspitzen, stationäre Leckströme und mögliche Modelllücken dokumentieren. Datenblattwerte von simulierten Werten trennen.
+5. Dropout/Spannungsreserve: ausgewählte Betriebspunkte bei 5,25/5,0/4,75/4,5/4,25 V und Sollwerten 4,0/4,3/4,6 V; keine Vollmatrix. Sollspannungen sind nicht verbindlich. Auswirkungen von Kabelabfall auf Priorisierung beschreiben.
+6. Thermik rechnerisch: realistische Last bis 1,42 A bei 3,3 V und Auslegungsziel 2 A bei 3,3 V, jeweils mit ausdrücklich angenommener Effizienz des nachgeschalteten Wandlers auf Busstrom umrechnen. 3 A zusätzlich als Grenzfall; Einschalten, niedrige Busspannung, Kurzschluss, Schutzverhalten, thermische Daten und Grenzen des Layouts berücksichtigen. Keine thermische Freigabe. Kostenindikator für zwei USB-Pfade inklusive Peripherie und Bestückung, soweit belastbar; 75-EUR-Gesamtziel unverändert.
+7. Ergebnis: Herstellerdaten, Berechnung, Simulation und nicht nachgewiesene Funktionen strikt trennen. Tatsächlich ausführbare Netlisten/Skripte, vollständige CSV-Zeitreihen (keine bloßen lokalen Pfadlisten), Logs und kurze tabellarische Zusammenfassung im Repository ablegen. Modelle nur committen, wenn Weitergabe zulässig; sonst Bezugsquelle und reproduzierbare Einbindung dokumentieren. Bei fehlender Funktion im Makromodell keine künstlichen Ergebnisse erzeugen. Keine endlose Optimierung.
+
+### Abschluss
+Betroffene M05-Dokumentation und OPEN_ISSUES.md gezielt ergänzen, diskreten Pfad als zurückgestellt markieren. Keine Änderungen an REQUIREMENTS.md, A1, PCB-Toolchain, produktiver Firmware oder bestehenden Layouts. Keine Bestellung, keine Fertigungsfreigabe. Kein GPT-Export erforderlich: GitHub ist die gemeinsame Quelle. Änderungen committen und auf main pushen; handover/CODEX-TO-GPT.md mit Resultaten, konkreten Dateipfaden, Modellgrenzen und offenen Entscheidungen aktualisieren. Bei Blocker frühzeitig mit nachvollziehbarem Ergebnis abschließen.

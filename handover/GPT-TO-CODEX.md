@@ -44,3 +44,15 @@ Die diskrete CV/CC-Entwicklung wird vorerst zurückgestellt (keine weitere Korre
 
 ### Abschluss
 Betroffene M05-Dokumentation und OPEN_ISSUES.md gezielt ergänzen, diskreten Pfad als zurückgestellt markieren. Keine Änderungen an REQUIREMENTS.md, A1, PCB-Toolchain, produktiver Firmware oder bestehenden Layouts. Keine Bestellung, keine Fertigungsfreigabe. Kein GPT-Export erforderlich: GitHub ist die gemeinsame Quelle. Änderungen committen und auf main pushen; handover/CODEX-TO-GPT.md mit Resultaten, konkreten Dateipfaden, Modellgrenzen und offenen Entscheidungen aktualisieren. Bei Blocker frühzeitig mit nachvollziehbarem Ergebnis abschließen.
+
+
+## Fortsetzung M05 LT3033 – LTspice installiert
+
+Der Nutzer bestätigt, dass LTspice inzwischen installiert ist. Den bestehenden LT3033-Auftrag fortsetzen, nicht neu beginnen.
+
+- LTspice-Installation und Bibliothek lokal suchen, auch außerhalb von PATH (Program Files und lokale ADI-Bibliotheken). Bei Bedarf reguläre Bibliotheksaktualisierung und offizielles LT3033-Beispiel verwenden. Modell/Symbol und Pinbelegung anhand der Herstellerdateien verifizieren. LTspice nativ nutzen; keine ngspice-Konvertierung nötig.
+- Zuerst CV 250 mA, CC 500 mA an 5,73 Ohm und Rückstrom bei extern versorgtem Bus prüfen. Nur bei plausiblen Ergebnissen die übrigen gezielten Tests des ursprünglichen Auftrags durchführen. Zeitreihen, Strombilanz, tatsächliche Reglerströme und stationäre Stabilität prüfen; keine bloßen Endspannungen als Erfolg werten.
+- Vorhandenes Berechnungsskript lokal korrigieren: nicht erreichbare Sollspannungen als Dropout/nicht erreichbar kennzeichnen statt negativer Verlustleistung; GND-Strom berücksichtigen, soweit Herstellerdaten belastbar; 3,3 V × 1,42 A bzw. 2 A mit expliziter Wandlerwirkungsgradannahme auf Busstrom umrechnen.
+- Hersteller-Makromodellgrenzen (insbesondere ILIM, Reverse Current, SHDN, Thermik) dokumentieren. Keine eigenen Ersatzmodelle. Bei fehlendem Modell oder nicht abgebildeter Funktion gezielt abbrechen bzw. Prüfstandsbedarf ausweisen.
+- Ergebnisse, tatsächlich ausgeführte Schaltungen, Logs und vollständige numerische Zeitreihen im bestehenden Testprojekt ablegen. Proprietäre Modelle nur bei bestätigter Weitergabeerlaubnis committen. OPEN_ISSUES und M05-Dokumentation gezielt ergänzen. Keine Änderung der Anforderungen, A1, Firmware, Toolchain oder Layouts.
+- Auf main committen/pushen und handover/CODEX-TO-GPT.md aktualisieren. Kein GPT-Export erforderlich.

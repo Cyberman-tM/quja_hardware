@@ -220,3 +220,21 @@ dokumentiert. Übergabe: `m05-linear-feed-test/` und
 - [ADI LT8613 Datenblatt](https://www.analog.com/media/en/technical-documentation/data-sheets/LT8613.pdf)
 - [TI LM74700-Q1 Datenblatt](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf)
 - [LCSC LM74700QDBVRQ1 C2941042](https://www.lcsc.com/product-detail/ORing-Controllers_TI-LM74700QDBVRQ1_C2941042.html)
+
+## Ergänzung 11.12.2026 – LT3033-Referenztest
+
+Das eigenständige Projekt `m05-lt3033-feed-test/` wurde angelegt. Es enthält
+die Herstellerkonfiguration für 5 V Eingang, 4,3 V Sollwert, zunächst 500 mA,
+10 µF Mindestkapazität und zusätzliche 470 µF Buskapazität sowie die geplanten
+CV/CC-, Rückstrom-, Spannungsreserve- und Thermiktests.
+
+ADI weist ein offizielles LTspice-Modell aus. Auf dem Prüfhost ist LTspice
+nicht installiert; das offizielle DC2362A-Archiv war in dieser Runde nicht
+zuverlässig abrufbar. Ein autorisiertes, mit ngspice 47 ausführbares Modell
+war damit nicht verfügbar. Es wurde weder ein Ersatzmodell erstellt noch
+eine Modellkonvertierung durchgeführt. Die Simulation ist daher sauber
+blockiert; es gibt keine LT3033-Simulationsergebnisse oder Erfolgsaussagen.
+Modellherkunft, Lizenzvorbehalt und der konkrete Laborplan stehen in
+`m05-lt3033-feed-test/docs/model-provenance.md` und `docs/bench-plan.md`.
+Die ausgeführte CSV enthält ausschließlich R_ILIM- und Verlustleistungs-
+Berechnungen und ist kein Nachweis realer Regelung.

@@ -32,3 +32,22 @@ betroffene Pfade und offene Fragen.
 Die Kommunikationstest-Nachricht aus `handover/GPT-TO-CODEX.md` wurde nach dem
 Abruf von `origin/main` empfangen und bestätigt. Es wurden keine technischen
 Projektdateien geändert.
+
+## Übergabe M05 LT3033 – 11.12.2026
+
+- `origin/main` wurde abgerufen und der lokale saubere `main` per Fast-Forward
+  auf `87a3f8d` gebracht.
+- Das Arbeitspaket ist in `m05-lt3033-feed-test/` umgesetzt: README,
+  ngspice-47-Testtemplate, Modellstatus, Prüfstandsplan, PowerShell- und
+  Python-Berechnungsskripte sowie `results/analysis.csv` mit 80 berechneten
+  ILIM-/Verlustleistungszeilen.
+- Die Analyse verwendet die ADI-Quellen Produktseite, Datenblatt Rev. A und
+  DC2362A-Archiv. Das offizielle LTspice-Modell war auf dem Prüfhost nicht
+  verfügbar; LTspice fehlt und die Weitergabebedingungen wurden nicht
+  bestätigt. Deshalb keine Modellkopie, keine Konvertierung und keine
+  Simulationsergebnisse.
+- `M05-EINSPEISEPFAD-RECHERCHE-R6.md` und `OPEN_ISSUES.md` wurden gezielt
+  ergänzt. `REQUIREMENTS.md`, A1, PCB-Toolchain, Firmware und Layouts blieben
+  unverändert.
+- Restfragen: autorisierte Modellbereitstellung, ngspice-Kompatibilität und
+  Bestätigung der LT3033-Pinreihenfolge; danach Prüfstandsplan ausführen.

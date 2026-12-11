@@ -211,3 +211,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Hersteller-Makromodelle, MOSFET-DC-SOA, thermische Grenzen, echte
     Rückstrommessung, Livepreise und JLCPCB-Bestückbarkeit bleiben offen.
     Der Kandidat ist keine endgültige Auswahl und nicht in M14 integriert.
+
+24. M05 LT3033-Referenztest 11.12.2026: `m05-lt3033-feed-test/` ist angelegt
+    und enthält Herstellerkonfiguration, ausführbares ngspice-Testgerüst,
+    Berechnungs-CSV und Prüfstandsplan. Das offizielle ADI-LTspice-Modell war
+    auf dem Prüfhost nicht verfügbar; LTspice ist nicht installiert und das
+    Modell wurde wegen ungeklärter Weitergabebedingungen nicht committed.
+    Keine Simulation wurde vorgetäuscht. Offen bleiben Modellbereitstellung,
+    ngspice-Kompatibilität, Pinreihenfolge, CV/CC-Messung, Rückstromtest,
+    Spannungsreserve, Thermik und Kostenprüfung.

@@ -1,0 +1,23 @@
+* LT3033 single USB feed test template; requires an authorized external model.
+* Pin order must be confirmed from the supplied model before execution.
+.param VIN=5 VSET=4.3 ILIM=0.5 RLOAD=17.2
+VUSB IN 0 {VIN}
+CIN IN 0 10u
+RSET ADJ 0 10k
+* VOUT = 0.2*(1+RFB/RSET), RFB=205k gives about 4.3 V.
+RFB OUT ADJ 205k
+RILIM ILIM 0 1.04k
+COUT OUT 0 10u
+CBUS OUT 0 470u
+RLOAD1 OUT 0 {RLOAD}
+VSHDN SHDN 0 5
+* Replace __MODEL__ with a local authorized model path before running.
+.include __MODEL__
+XU1 IN ADJ OUT SHDN ILIM LT3033
+.tran 10u 100m 0 10u
+.control
+run
+wrdata lt3033_feed.csv time v(IN) v(OUT) i(VUSB) i(RLOAD1)
+quit
+.endc
+.end

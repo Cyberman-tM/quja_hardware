@@ -201,6 +201,13 @@ sind noch nicht verifiziert. Es wurde deshalb keine endgültige Bauteilauswahl
 dokumentiert. Übergabe: `m05-linear-feed-test/` und
 `M05-LINEAR-FEED-CHATGPT-UEBERGABE.zip`.
 
+K1/W2 hat die vorhandenen ersten Läufe nachträglich als unphysikalisch und
+damit als Funktionsnachweis ungültig gekennzeichnet. Die Originaldaten bleiben
+erhalten; eine separat versionierte korrigierte Funktionsmodell-Variante mit
+Plausibilitätschecks liegt unter
+`m05-linear-feed-test/corrected-function-model/`. Keine Variante ist damit als
+reale Bauteil-, Thermik- oder Fertigungsqualifikation nachgewiesen.
+
 ## Quellen
 
 - [ADI LT3033 Produktseite](https://www.analog.com/en/products/lt3033.html)

@@ -202,15 +202,24 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Bauteilauswahl oder Fertigungsfreigabe ist getroffen. Details:
     `M05-EINSPEISEPFAD-RECHERCHE-R6.md`.
 
-23. M05 linearer USB-Testpfad 11.12.2026: Das eigenständige Projekt
+23. M05 linearer USB-Testpfad 12.12.2026: Das eigenständige Projekt
     `m05-linear-feed-test/` untersucht einen konkreten diskreten Kandidaten
     mit zwei back-to-back-P-MOSFETs, 20-mΩ-Kelvin-Shunt, INA181, endlichen
     CV-/CC-Regelschleifen, Dioden-Zusammenführung und unabhängiger
-    Rückstrom-/Enable-Abschaltung. Die ngspice-Netlist ist angelegt, aber auf
-    dem Erstellungsrechner mangels installiertem ngspice nicht ausgeführt.
-    Hersteller-Makromodelle, MOSFET-DC-SOA, thermische Grenzen, echte
-    Rückstrommessung, Livepreise und JLCPCB-Bestückbarkeit bleiben offen.
-    Der Kandidat ist keine endgültige Auswahl und nicht in M14 integriert.
+    Rückstrom-/Enable-Abschaltung. Die ursprünglichen drei ngspice-Läufe sind
+    reproduziert, aber wegen unphysikalischer Ersatzmodellströme als ungültiger
+    Funktionsnachweis gekennzeichnet: Fall A enthält etwa 12,57 A
+    Hilfsversorgungsstrom, Fall B etwa 19,42 A USB-Strom und einen etwa 142-kV-
+    `ECV_RAW`-Ausgang; Fall C weist die unabhängige Abschaltung in den
+    Originalmesspunkten nicht belastbar nach. Originalnetlist, Rohdaten und
+    Logs bleiben unverändert. Eine separat versionierte, ausdrücklich als
+    Funktionsmodell gekennzeichnete Korrekturvariante mit bestandenen CV-,
+    CC-Limit- und Reverse-Plausibilitätschecks liegt unter
+    `m05-linear-feed-test/corrected-function-model/`; sie ist kein
+    Hersteller- oder Hardware-Nachweis. Hersteller-Makromodelle, MOSFET-DC-
+    SOA, thermische Grenzen, echte Rückstrommessung, Livepreise und
+    JLCPCB-Bestückbarkeit bleiben offen. Der Kandidat ist keine endgültige
+    Auswahl und nicht in M14 integriert.
 
 24. M05 LT3033-Referenztest 11.12.2026: `m05-lt3033-feed-test/` ist angelegt
     und enthält Herstellerkonfiguration, ausführbares ngspice-Testgerüst,

@@ -1,0 +1,81 @@
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Note: Source stepping completed
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 corrected finite CV CC reverse function model
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                           5
+src                                      4.975
+ext                                          0
+bus                                        4.3
+load                                       4.3
+bus_c                                      4.3
+bus_cout                                   4.3
+en                                           5
+enok                                         1
+revok                                        1
+cs                                        0.25
+cvraw                                  4.3e-09
+ccraw                                      0.5
+cv                                         2.5
+cc                                       2.625
+b_cc#branch                                  0
+b_cv#branch                                  0
+b_cc_raw#branch                              0
+b_cv_raw#branch                              0
+b_cs#branch                                  0
+b_revok#branch                               0
+b_enok#branch                                0
+ven#branch                                   0
+vcout#branch                       5.55112e-17
+vcbus#branch                                 0
+vload#branch                              0.25
+vext_src#branch                        4.3e-09
+vusb#branch                              -0.25
+
+
+No. of Data Rows : 10014
+
+  Measurements for Transient Analysis
+
+vbus_40             =  4.30000e+00
+iload_40            =  2.50000e-01
+icbus_40            =  4.06999e-13
+icout_40            =  3.92902e-12
+iusb_40             =  -2.50000e-01
+iext_40             =  4.30000e-09
+vcs_40              =  2.50000e-01
+vcvraw_40           =  4.30535e-09
+vccraw_40           =  5.00000e-01
+vcv_40              =  2.50000e+00
+vcc_40              =  2.62500e+00
+vrevok_40           =  1.00000e+00
+vbus_80             =  4.30000e+00
+iload_80            =  2.50000e-01
+icbus_80            =  -7.10543e-13
+icout_80            =  5.03064e-12
+iusb_80             =  -2.50000e-01
+iext_80             =  4.30000e-09
+vcs_80              =  2.50000e-01
+vcvraw_80           =  4.30535e-09
+vccraw_80           =  5.00000e-01
+vcv_80              =  2.50000e+00
+vcc_80              =  2.62500e+00
+vrevok_80           =  1.00000e+00
+
+ngspice-47 done

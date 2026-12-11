@@ -1,5 +1,10 @@
 # Netlist- und Modellnotizen
 
+**K1/W2-Hinweis:** Die ursprünglichen Logs dieses Modells sind wegen
+unphysikalischer Ersatzmodellströme kein gültiger Funktionsnachweis. Diese
+Notizen beschreiben den unveränderten historischen Kandidaten; die korrigierte
+Funktionsmodell-Variante liegt unter `../corrected-function-model/`.
+
 Die Netlist verwendet endliche Einpol-Regelverstärker und einen einfachen
 P-MOSFET-Kanal als Entwicklungsersatz. Der Verstärker hat `A0=1e5` und eine
 dominante Polstelle von etwa 100 Hz (`1 kΩ · 1,591 µF`), also ungefähr 10 MHz

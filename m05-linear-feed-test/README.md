@@ -36,6 +36,13 @@ Funktionsprüfungen wurden mit dem dokumentierten Ersatzmodell ausgeführt.
 ersten Funktionsprüfungen aus. Logs, Rohzeitreihen und die zusammengefassten
 Messwerte liegen in `results/`.
 
+Die ursprünglichen drei Läufe sind nach K1/W2 wegen unphysikalischer
+Ersatzmodellströme ungültig als Funktionsnachweis. Originalnetlist, Rohdaten
+und Logs bleiben unverändert. Eine separat versionierte, bilanzierte
+Funktionsmodell-Variante mit CV-, CC- und Reverse-Plausibilitätschecks liegt in
+`corrected-function-model/`; auch sie ist kein Hersteller- oder Hardware-
+Nachweis.
+
 ## Übergabe
 
 Die technische Übergabe wird als `M05-LINEAR-FEED-CHATGPT-UEBERGABE.zip`

@@ -1,5 +1,15 @@
 # Bewertung und Übergabestatus
 
+## K1/W2-Korrekturstatus – 12.12.2026
+
+Die ursprünglichen drei Funktionsprüfungen und ihre zusammengefasste Bewertung
+sind wegen unphysikalischer Ersatzmodellströme **ungültig als Funktionsnachweis**.
+Die Originalnetlist, Rohdaten und Logs bleiben unverändert erhalten. Eine
+separate korrigierte, ausdrücklich als Funktionsmodell gekennzeichnete Variante
+liegt unter `../corrected-function-model/`; deren Plausibilitätschecks bestanden
+CV, CC-Limit und unabhängige Reverse-Sperre. Auch diese Variante ist kein
+Hersteller- oder Hardware-Nachweis.
+
 ## Technischer Stand
 
 Der Aufbau ist als gezielter Untersuchungskandidat plausibel: CV und CC
@@ -36,18 +46,16 @@ behandelt. Das ist noch keine Freigabe.
   Kabelabfall erreichbar sind.
 - Keine Produktionslayout-, Sicherheits- oder Fertigungsfreigabe.
 
-## Ergebnis der ersten drei Prüfungen
+## Ergebnis der ursprünglichen drei Prüfungen – nachträglich ungültig
 
-Fall A erreicht 4,301 V bei 250,1 mA und bestätigt den CV-Arbeitspunkt.
-Fall B erreicht 2,877 V bei 501,8 mA und bestätigt die CC-Begrenzung.
-Fall C hält einen extern gespeisten 4,772-V-Bus bei etwa 4,7e-12 A
-Eingangsstrom; die externe Quelle liefert 277,5 mA. Die Gate-Spannungen und
-Rohdaten stehen in `results/first_function_checks.md` und den drei Logs.
-
-Die Eingangsströme in Fall A zeigen im langen Transienten noch ein
-Einschwing-/Modellartefakt und werden nicht als Effizienz- oder Thermiknachweis
-verwendet. Die drei geforderten Grundfunktionen sind im Arbeitspunkt erreicht;
-weitere Optimierung ist außerhalb dieser Korrekturrunde.
+Die Logs zeigen weiterhin Fall A mit 4,301 V/250,1 mA, Fall B mit 2,877 V und
+501,8 mA sowie Fall C mit 4,772 V externem Bus. Diese Endwerte sind jedoch kein
+Funktionsnachweis: Fall A enthält 12,57 A Hilfsversorgungsstrom und widersprüchliche
+Quellstrommessungen; Fall B enthält 19,42 A USB-Strom, `ECV_RAW` von etwa 142 kV
+und vollständig geöffnete/gesättigte Steuerzweige; Fall C prüft die unabhängige
+Abschaltung in den Originalmesspunkten nicht belastbar. Die Rohdaten stehen in
+`results/first_function_checks.md` und den drei Logs und bleiben zur
+Nachvollziehbarkeit unverändert.
 
 ## Nächste konkrete Prüfung
 

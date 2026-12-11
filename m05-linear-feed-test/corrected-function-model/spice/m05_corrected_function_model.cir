@@ -1,0 +1,64 @@
+* K1/W2 corrected finite function model; not a vendor model or hardware proof.
+* The only power-transfer element is BREG from the finite USB source node to BUS.
+* Its current is bounded by demand, ILIM, and forward voltage headroom.
+.title M05 corrected finite CV CC reverse function model
+.param VIN=5 VLOSS=5 VEXT=0 REXT=1G VSET=4.3 ILIM=0.5 Cbus=470u RLOADVAL=17.2 RPATH=0.25 GCV=2 GCC=2
+VUSB in 0 PWL(0 {VIN} 50m {VIN} 50.01m {VLOSS} 100m {VLOSS})
+RIN in src 0.10
+CIN in 0 10u
+VEXT_SRC ext 0 {VEXT}
+REXT ext bus {REXT}
+VLOAD bus load 0
+RLOAD load 0 {RLOADVAL}
+VCBUS bus bus_c 0
+CBUS bus_c 0 {Cbus}
+VCOUT bus bus_cout 0
+COUT bus_cout 0 10u
+
+* Bounded enable and independent reverse/enable protection signals.
+VEN en 0 5
+B_ENOK enok 0 V={0.5*(1+tanh(100*(V(en)-1)))}
+B_REVOK revok 0 V={0.5*(1+tanh(100*(V(src)+0.05-V(bus))))}
+
+* Diagnostics are finite bounded controller signals, not ideal power sources.
+B_CS cs 0 V={V(bus)/RLOADVAL}
+B_CV_RAW cvraw 0 V={GCV*(VSET-V(bus))}
+B_CC_RAW ccraw 0 V={GCC*(ILIM-V(cs))}
+B_CV cv 0 V={max(0,min(5,2.5+0.25*V(cvraw)))}
+B_CC cc 0 V={max(0,min(5,2.5+0.25*V(ccraw)))}
+
+* Finite functional pass element. The current is supplied only from SRC.
+* Demand is current needed for CV; it is bounded by ILIM and forward headroom.
+* RPATH represents pass-element loss/headroom. No independent energy source exists.
+BREG src bus I={V(enok)*V(revok)*min(ILIM,max(0,min(V(bus)/RLOADVAL+GCV*(VSET-V(bus)),max(0,(V(src)-V(bus))/RPATH))))}
+
+.tran 10u 100m 0 10u
+.measure tran VBUS_40 FIND V(bus) AT=40m
+.measure tran ILOAD_40 FIND I(VLOAD) AT=40m
+.measure tran ICBUS_40 FIND I(VCBUS) AT=40m
+.measure tran ICOUT_40 FIND I(VCOUT) AT=40m
+.measure tran IUSB_40 FIND I(VUSB) AT=40m
+.measure tran IEXT_40 FIND I(VEXT_SRC) AT=40m
+.measure tran VCS_40 FIND V(cs) AT=40m
+.measure tran VCVRAW_40 FIND V(cvraw) AT=40m
+.measure tran VCCRAW_40 FIND V(ccraw) AT=40m
+.measure tran VCV_40 FIND V(cv) AT=40m
+.measure tran VCC_40 FIND V(cc) AT=40m
+.measure tran VREVOK_40 FIND V(revok) AT=40m
+.measure tran VBUS_80 FIND V(bus) AT=80m
+.measure tran ILOAD_80 FIND I(VLOAD) AT=80m
+.measure tran ICBUS_80 FIND I(VCBUS) AT=80m
+.measure tran ICOUT_80 FIND I(VCOUT) AT=80m
+.measure tran IUSB_80 FIND I(VUSB) AT=80m
+.measure tran IEXT_80 FIND I(VEXT_SRC) AT=80m
+.measure tran VCS_80 FIND V(cs) AT=80m
+.measure tran VCVRAW_80 FIND V(cvraw) AT=80m
+.measure tran VCCRAW_80 FIND V(ccraw) AT=80m
+.measure tran VCV_80 FIND V(cv) AT=80m
+.measure tran VCC_80 FIND V(cc) AT=80m
+.measure tran VREVOK_80 FIND V(revok) AT=80m
+.control
+run
+wrdata m05_corrected.csv time v(in) v(src) v(ext) v(bus) v(cs) v(cvraw) v(ccraw) v(cv) v(cc) v(enok) v(revok) i(VLOAD) i(VCBUS) i(VCOUT) i(VUSB) i(VEXT_SRC)
+quit
+.endc

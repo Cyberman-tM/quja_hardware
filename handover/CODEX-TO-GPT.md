@@ -142,3 +142,41 @@ aus.
 - Es erfolgte keine technische Abarbeitung, Zusammenfassung als Ersatz für die
   Originale oder eigenmächtige Bewertung der Claude-Befunde. Der GPT-Export wurde
   auftragsgemäß nicht erneut erstellt.
+
+## K1/W2 – M05-Linearpfad korrigiert – 12.12.2026
+
+- Der lokale `main` wurde von `cf0aa07` per Fast-Forward auf den aktuellen
+  `origin/main`-Stand `1a8c565` aktualisiert. K1/W2 hat Vorrang vor den
+  zurückgestellten LT3033-Fortsetzungsarbeiten.
+- Die Claude-K1-Befunde wurden anhand der unveränderten Originaldateien
+  reproduziert: Fall A zeigt etwa 12,57 A Hilfsversorgungsstrom und
+  widersprüchliche Quellstrommessungen; Fall B etwa 19,42 A USB-Strom bei
+  0,50 A Last sowie einen etwa 142-kV-`ECV_RAW`-Ausgang; Fall C weist die
+  unabhängige Abschaltung in den Originalmesspunkten nicht belastbar nach.
+- `m05-linear-feed-test/docs/assessment.md`,
+  `results/first_function_checks.md`, `results/README.md`,
+  `m05-linear-feed-test/README.md`, `docs/netlist-notes.md`,
+  `OPEN_ISSUES.md` Nr. 23 und `M05-EINSPEISEPFAD-RECHERCHE-R6.md` kennzeichnen
+  die ursprünglichen Ergebnisse jetzt als ungültigen Funktionsnachweis. Die
+  Originalnetlist, Rohdaten und Logs wurden nicht verändert.
+- Die separat versionierte Korrektur liegt unter
+  `m05-linear-feed-test/corrected-function-model/`. Das ausdrücklich als
+  Funktionsmodell gekennzeichnete Modell verwendet einen bilanzierten
+  `BREG`-Passpfad vom endlichen USB-Quellknoten zum Bus, begrenzt Strom durch
+  Bedarf/ILIM/Spannungsreserve und sperrt bei Quellenverlust unabhängig über
+  `revok`. Es ist kein Hersteller-SPICE-Modell und kein Hardware-Nachweis.
+- Drei Läufe wurden mit ngspice 47 ausgeführt und per PowerShell geprüft:
+  CV 4,300 V bei 250 mA, CC 2,8665 V bei 500 mA und Reverse-Test 4,77225 V
+  externem Bus bei 0 A USB-Strom sowie `revok=0`. Die Plausibilitätschecks
+  bestanden; Messungen über `I(BREG)` wurden verworfen, weil ngspice diesen
+  B-Quellenzweig nicht als Messfunktion unterstützt. Eingangsströme stammen
+  aus `-I(VUSB)`. Der CV-Lauf benötigte erfolgreiches Source-Stepping nach
+  GMIN-Warnungen; diese numerische Modellgrenze ist dokumentiert.
+- `m05-linear-feed-test/corrected-function-model/DEPENDENCY-REPORT.md` enthält
+  die gezielte Abhängigkeitsprüfung. REQUIREMENTS, A1, Layouts, Firmware und
+  die übrige Architektur wurden nicht geändert. R13/R14/W15 und übrige
+  Reviewbefunde bleiben unbewertet.
+- K1/W2 ist in `reviews/CLAUDE-REVIEW-R6-STATUS.md` als „Übernehmen“ mit
+  abgeschlossenem Dokumentations-/Modellschritt eingetragen. Offen bleiben
+  Hersteller-Makromodelle, reale Rückstrommessung, DC-SOA, Thermik, Toleranzen,
+  Stabilität und jede Hardwarequalifikation.

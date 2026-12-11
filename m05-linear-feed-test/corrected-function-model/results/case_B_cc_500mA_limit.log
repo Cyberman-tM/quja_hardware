@@ -1,0 +1,75 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: M05 corrected finite CV CC reverse function model
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                           5
+src                                       4.95
+ext                                          0
+bus                                     2.8665
+load                                    2.8665
+bus_c                                   2.8665
+bus_cout                                2.8665
+en                                           5
+enok                                         1
+revok                                        1
+cs                                         0.5
+cvraw                                    2.867
+ccraw                                5.733e-09
+cv                                     3.21675
+cc                                         2.5
+b_cc#branch                                  0
+b_cv#branch                                  0
+b_cc_raw#branch                              0
+b_cv_raw#branch                              0
+b_cs#branch                                  0
+b_revok#branch                               0
+b_enok#branch                                0
+ven#branch                                   0
+vcout#branch                                 0
+vcbus#branch                                 0
+vload#branch                               0.5
+vext_src#branch                     2.8665e-09
+vusb#branch                               -0.5
+
+
+No. of Data Rows : 10014
+
+  Measurements for Transient Analysis
+
+vbus_40             =  2.86650e+00
+iload_40            =  5.00000e-01
+icbus_40            =  2.72621e-12
+icout_40            =  -2.72621e-12
+iusb_40             =  -5.00000e-01
+iext_40             =  2.86650e-09
+vcs_40              =  5.00000e-01
+vcvraw_40           =  2.86700e+00
+vccraw_40           =  5.73300e-09
+vcv_40              =  3.21675e+00
+vcc_40              =  2.50000e+00
+vrevok_40           =  1.00000e+00
+vbus_80             =  2.86650e+00
+iload_80            =  5.00000e-01
+icbus_80            =  3.06954e-13
+icout_80            =  -3.06954e-13
+iusb_80             =  -5.00000e-01
+iext_80             =  2.86650e-09
+vcs_80              =  5.00000e-01
+vcvraw_80           =  2.86700e+00
+vccraw_80           =  5.73300e-09
+vcv_80              =  3.21675e+00
+vcc_80              =  2.50000e+00
+vrevok_80           =  1.00000e+00
+
+ngspice-47 done

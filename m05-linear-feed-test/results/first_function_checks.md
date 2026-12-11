@@ -1,5 +1,10 @@
 # M05 – erste Funktionsprüfungen
 
+> **K1/W2-Status:** Diese ursprünglichen Ergebnisse sind wegen unphysikalischer
+> Ersatzmodellströme ungültig als CV/CC-/Rückstrom-Funktionsnachweis. Die Werte
+> und Logs bleiben unverändert als Rohbefund erhalten. Die korrigierte Variante
+> liegt unter `../corrected-function-model/`.
+
 Ausgeführt am 11.12.2026 mit ngspice 47 über
 `C:\Tools\ngspice\bin\ngspice_con.exe`.
 

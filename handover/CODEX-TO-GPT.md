@@ -71,3 +71,21 @@ Projektdateien geändert.
   `M05-EINSPEISEPFAD-RECHERCHE-R6.md`, `OPEN_ISSUES.md`.
 - Offene Fragen: interaktive LTspice-Ausführung oder funktionierender
   Batchhost, danach vollständige Zeitreihen und die drei Grundtests.
+
+## Fortsetzung manueller LTspice-Test – 11.12.2026
+
+- `origin/main` wurde abgerufen und der lokale saubere `main` auf `183bfa6`
+  fast-forwarded.
+- Das unveränderte ADI-Herstellerbeispiel lief manuell erfolgreich mit
+  LTspice 26.2.1; der zusammengefasste Log liegt in
+  `m05-lt3033-feed-test/results/manufacturer_example.log`.
+- Ein erneuter korrekt quotierter Batchlauf in einem temporären Pfad ohne
+  Leerzeichen/Apostroph lieferte weiterhin keine auswertbare neue Log-/Raw-
+  Datei. Die Batch-Schleife wurde deshalb beendet.
+- `m05-lt3033-feed-test/spice/lt3033_native_tests.cir` ist als interaktive
+  native LTspice-Netlist für CV 250 mA, CC mit 5,73 Ω und Rückstrom angelegt.
+  PWRGD ist über einen Widerstand vom Ausgang beschaltet; es gibt keine ideale
+  Zusatz-Rückstromsperre. `docs/manual-run.md` enthält die Messfolge.
+- Eigene Simulationsergebnisse und Zeitreihen fehlen weiterhin bewusst.
+  Offene Fragen: drei manuellen Testfälle ausführen, CSV/Raw/Log sichern,
+  Strombilanz und stationäres Verhalten bewerten.

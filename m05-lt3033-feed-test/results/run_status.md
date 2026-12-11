@@ -5,4 +5,9 @@
   des Hosts war nicht ausführbar.
 - `run_native_smoke.ps1`: Modell und LTspice gefunden; Batch-Aufruf lieferte
   trotz Wartezeit weder `log` noch `raw` und wurde daher abgebrochen.
-- Keine Simulations-CSV, kein Simulations-Log und keine technische Freigabe.
+- Das unveränderte Herstellerbeispiel lief manuell erfolgreich; der
+  zusammengefasste Log steht unter `manufacturer_example.log`.
+- Die eigene CV/CC/Rückstromnetlist und manuelle Ausführung stehen in
+  `../spice/lt3033_native_tests.cir` und `../docs/manual-run.md`.
+- Keine eigenen Simulations-CSV, keine eigenen Zeitreihen und keine
+  technische Freigabe.

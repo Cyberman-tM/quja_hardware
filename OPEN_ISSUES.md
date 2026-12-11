@@ -227,3 +227,11 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Raw-Zeitreihe. Interaktive Ausführung oder ein funktionierender Batchhost
     bleibt erforderlich. Die Berechnung wurde um Dropout-Kennzeichnung,
     typischen GND-Strom und explizite 85-%-Wandlerannahme ergänzt.
+
+26. M05 LT3033 manueller Test 11.12.2026: Das unveränderte Herstellerbeispiel
+    lief manuell mit LTspice 26.2.1 erfolgreich; Modell und Installation sind
+    grundsätzlich funktionsfähig. Der korrekt quotierte Batchlauf bleibt in
+    dieser Umgebung ohne auswertbare neue Log-/Raw-Datei. Deshalb wurden keine
+    eigenen CV/CC-/Rückstromwerte behauptet. Die ausführbare interaktive
+    Netlist und Anleitung liegen unter `m05-lt3033-feed-test/`; offen bleiben
+    deren drei Messläufe, vollständige Zeitreihen und die technische Bewertung.

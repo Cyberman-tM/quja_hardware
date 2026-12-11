@@ -1,0 +1,10 @@
+LTspice 26.2.1 for Windows
+Circuit: C:\Users\chris\AppData\Local\LTspice\examples\Applications\LT3033.net
+solver = Normal
+Direct Newton iteration succeeded in finding operating point.
+Files loaded:
+C:\Users\chris\AppData\Local\LTspice\lib\sub\LT3033.sub
+Total elapsed time: 0.028 seconds.
+
+This is the unchanged manufacturer operating-point example only; it is not a
+CV/CC or reverse-current result for the M05 test path.

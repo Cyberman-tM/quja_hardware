@@ -21,6 +21,9 @@ simulierten Erfolgsergebnisse erzeugt.
   bei explizit gesetztem `LT3033_MODEL_PATH`.
 - `scripts/run_native_smoke.ps1`: bindet die lokale ADI-Datei ein und prüft
   den nativen LTspice-Batchpfad.
+- `spice/lt3033_native_tests.cir`: ausführbare interaktive CV-/CC-/Rückstrom-
+  Testnetlist mit den drei Grundfällen.
+- `docs/manual-run.md`: kurze Anleitung und Messkriterien.
 - `scripts/write_analysis.py`: erzeugt die reproduzierbare Rechen-CSV für
   ILIM-Widerstände und Bus-/Verlustannahmen.
 - `docs/model-provenance.md`: Herkunft, Modellstatus und Weitergabestatus.
@@ -35,5 +38,5 @@ python scripts/write_analysis.py
 ```
 
 Der native Smoke-Test endet derzeit ohne Ergebnisdateien; das Modell wird
-nicht committed. Die Ausführung muss anschließend interaktiv in LTspice oder
-auf einem Host mit funktionierendem Batchpfad wiederholt werden.
+nicht committed. Die drei Testfälle müssen deshalb interaktiv gemäß
+`docs/manual-run.md` ausgeführt werden.

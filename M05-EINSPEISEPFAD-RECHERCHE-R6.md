@@ -250,3 +250,14 @@ Zeitreihen unnachgewiesen. Die Berechnung wurde korrigiert: Dropoutfälle
 werden als nicht erreichbar markiert, negative Verlustleistungen entfallen,
 typischer GND-Strom wird ausgewiesen und 3,3-V-Lasten werden mit expliziter
 85-%-Wandlerannahme auf den 4,3-V-Bus umgerechnet.
+
+## Fortsetzung 11.12.2026 – manueller LTspice-Test
+
+Das unveränderte ADI-Herstellerbeispiel lief manuell mit LTspice 26.2.1,
+Direct Newton iteration und 0,028 s Laufzeit; das Modell wurde aus der
+lokalen `LT3033.sub` geladen. Ein frischer korrekt quotierter Batch-Aufruf
+des Beispiels erzeugte in dieser Umgebung dagegen keine auswertbaren neuen
+Dateien. Die eigene Netlist wurde deshalb als interaktiv ausführbare
+`m05-lt3033-feed-test/spice/lt3033_native_tests.cir` mit CV-, CC- und
+Rückstromfall angelegt. Eigene Simulationsergebnisse liegen weiterhin nicht
+vor; Anleitung und Messkriterien stehen in `docs/manual-run.md`.

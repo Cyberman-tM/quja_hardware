@@ -1,0 +1,33 @@
+* TI TPS62933P original unencrypted manufacturer model smoke test.
+* No replacement model and no circuit from the quja rule-cell design.
+.title TI TPS62933P manufacturer model, 5 V to nominal 3.3 V, 300 mA
+.options ngbehavior=ps
+.include vendor_extract/TPS62933P_PSPICE_TRANS/TPS62933P_TRANS.lib
+
+V_IN VIN 0 PULSE(0 5 0 1u 1u 100 200)
+V_EN EN 0 5
+R_EN EN 0 1Meg
+C_IN VIN 0 10u
+R_BST BST SW 100m
+C_BST BST SW 100n
+R_RT RT 0 22.2k
+C_SS SS 0 10n
+L_OUT SW VOUT 6.8u
+C_OUT VOUT 0 22u
+R_LOAD VOUT 0 11
+R_FBT VOUT FB 31.6k
+R_FBB FB 0 10k
+R_PG VPG 0 100k
+V_PG VPG 0 5
+XU1 BST EN FB 0 PG RT SW VIN TPS62933P_TRANS
+
+.tran 100n 5m 0 100n
+.measure tran VOUT_FINAL FIND V(VOUT) AT=4.5m
+.measure tran ILOAD_FINAL FIND I(R_LOAD) AT=4.5m
+.measure tran VIN_FINAL FIND V(VIN) AT=4.5m
+.control
+run
+wrdata tps62933p_ngspice_smoke.csv time v(VIN) v(EN) v(FB) v(SW) v(VOUT) v(PG) i(V_IN) i(R_LOAD)
+quit
+.endc
+.end

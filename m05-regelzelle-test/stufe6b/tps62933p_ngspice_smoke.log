@@ -1,0 +1,45 @@
+warning, model type mismatch in line
+    s_u9_s5 3 4 1 2 _u9_s5
+warning, model type mismatch in line
+    s_u9_s7 3 4 1 2 _u9_s7
+warning, model type mismatch in line
+    s_u9_s4 3 4 1 2 _u9_s4
+warning, model type mismatch in line
+    s_u9_s6 3 4 1 2 _u9_s6
+warning, model type mismatch in line
+    s_u7_s7 3 4 1 2 _u7_s7
+warning, model type mismatch in line
+    s_u7_s6 3 4 1 2 _u7_s6
+warning, model type mismatch in line
+    s_u7_s4 3 4 1 2 _u7_s4
+warning, model type mismatch in line
+    s_u7_s5 3 4 1 2 _u7_s5
+warning, model type mismatch in line
+    s_s19 3 4 1 2 _s19
+warning, model type mismatch in line
+    s_u1_s4 3 4 1 2 _u1_s4
+warning, model type mismatch in line
+    s_u4_s5 3 4 1 2 _u4_s5
+warning, model type mismatch in line
+    s_u4_s4 3 4 1 2 _u4_s4
+warning, model type mismatch in line
+    s_u4_s6 3 4 1 2 _u4_s6
+warning, model type mismatch in line
+    s_u8_s5 3 4 1 2 _u8_s5
+warning, model type mismatch in line
+    s_u8_s4 3 4 1 2 _u8_s4
+warning, model type mismatch in line
+    s_u8_s6 3 4 1 2 _u8_s6
+warning, model type mismatch in line
+    s_s1 meas 0 reset2 0 s1
+Error: no such function 'if' at line 625
+from file
+  .\vendor_extract/TPS62933P_PSPICE_TRANS/TPS62933P_TRANS.lib
+
+ERROR: fatal error in ngspice, exit(1)
+
+Note: No compatibility mode selected!
+
+
+Circuit: TI TPS62933P manufacturer model, 5 V to nominal 3.3 V, 300 mA
+

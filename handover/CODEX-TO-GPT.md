@@ -292,3 +292,19 @@ aus.
   [TI-PSpice-for-TI-Seite](https://www.ti.com/tool/PSPICE-FOR-TI) über
   **Request** mit myTI anfordern, Installer/Access Key ausführen und PSpice
   for TI einmal starten. Danach kann der Herstellerlauf fortgesetzt werden.
+
+## M05 – Stufe 6b: Ersatzregler mit frei nutzbarem Herstellermodell – 12.12.2026
+
+- Der lokale Stand wurde auf `origin/main` / `67eadde` aktualisiert.
+- Ergebnis **BLOCKIERT**: Das frei zugängliche originale TPS62933P-Modell
+  (`SLUM818`, unverschlüsselt) lädt in ngspice 47, bricht aber an einer
+  originalen PSpice-`IF`-Funktion ab. Zwei substanzielle Modellversuche
+  einschließlich `ngbehavior=ps` wurden ohne erfolgreichen Transientenlauf
+  beendet.
+- TPS62130 (`SLVM436C`) und TPS563300 (`SLUM820`) wurden als weitere
+  technisch plausible Kandidaten mit unverschlüsselten TI-Modellen
+  identifiziert, aber wegen des globalen Versuchslimits nicht ausgeführt.
+- Bericht und Smoke-Deck/Log liegen unter
+  `M05-REGELZELLE-STUFE6B-STATUS-R6.md` und
+  `m05-regelzelle-test/stufe6b/`. Kein neuer Regelzellenschaltplan, keine
+  Ersatzmodelle, keine Registrierung und keine proprietäre Software.

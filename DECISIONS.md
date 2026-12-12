@@ -121,3 +121,16 @@ Review-Statusdatei.
   soll mit üblichen Ladegeräten/Powerbanks funktionieren. 500-mA-Berechtigung
   und PSD-Anwendbarkeit bleiben port-/gerätebezogene Prüfungen.
 - Nachweis: `REQUIREMENTS.md`, `M05-REGELZELLE-ENTWURF-R6.md`.
+
+## D-R6-011 – TPS62933 als M05-Arbeitskandidat verworfen
+
+- Datum/Stand: 2026-12-12, M05 Stufe 6b
+- Betroffene Module: M05
+- Status: **Vorgeschlagen/Arbeitsentscheidung**, keine endgültige Reglerwahl.
+- Begründung: Der erforderliche Modelllauf des TPS62933 ist an eine
+  proprietäre PSpice-Umgebung gebunden. Die Nutzerentscheidung verwirft den
+  bisherigen Arbeitskandidaten deshalb für den weiteren Untersuchungsweg.
+- Nachweis: `M05-REGELZELLE-STUFE6A-STATUS-R6.md`,
+  `M05-REGELZELLE-STUFE6B-STATUS-R6.md`.
+- Einwände: Elektrische Untauglichkeit ist nicht festgestellt; ein Ersatz-
+  regler mit tatsächlich ngspice-kompatiblem Herstellerartefakt bleibt offen.

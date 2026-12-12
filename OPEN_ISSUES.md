@@ -314,3 +314,13 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     anfordern, installieren und einmal starten; danach kann der isolierte
     Herstellerlauf fortgesetzt werden. Details:
     `M05-REGELZELLE-STUFE6A-STATUS-R6.md`.
+
+34. M05 Stufe 6b 12.12.2026: TPS62933P wurde als erster Ersatzkandidat mit
+    frei zugänglichem unverschlüsseltem TI-Modell geprüft. ngspice 47 bricht
+    im originalen TI-Modell an einer PSpice-`IF`-Funktion ab; die zulässige
+    Kompatibilitätsoption ändert daran nichts. TPS62130 und TPS563300 wurden
+    nur als weitere Kandidaten mit unverschlüsselten TI-Modellen identifiziert,
+    aber wegen des globalen Limits von zwei substantiellen Modellversuchen
+    nicht ausgeführt. Kein geeigneter Kandidat nachgewiesen; keine
+    Reglerauswahl, kein Schaltplan und keine Architekturänderung.
+    Details: `M05-REGELZELLE-STUFE6B-STATUS-R6.md`.

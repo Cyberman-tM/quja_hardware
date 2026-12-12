@@ -19,6 +19,7 @@ Aktive Einstiege:
 - [M04-LED-RECHERCHE-R6.md](M04-LED-RECHERCHE-R6.md) – LED-Arbeitsstand und Qualifikation
 - [M06-AUDIO-RECHERCHE-R6.md](M06-AUDIO-RECHERCHE-R6.md) – Audio-Arbeitsstand und Qualifikation
 - [M12-BEDIENELEMENTE-RECHERCHE-R6.md](M12-BEDIENELEMENTE-RECHERCHE-R6.md) – bestätigte Bedienelemente, Kandidaten und Qualifikation
+- [M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md](M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md) – vorläufiges Versorgungsspannungsbudget und direkte Addition, Stufe 1
 - [nfc-test-rp2040/README.md](nfc-test-rp2040/README.md) – separates M08-NFC-Testprojekt
 - [hardware/quja-keymatrix-passive/README.md](hardware/quja-keymatrix-passive/README.md) – unveränderte A1-Arbeitsdateien
 - [pcb-toolchain/README.md](pcb-toolchain/README.md) – aktive PCB-Toolchain

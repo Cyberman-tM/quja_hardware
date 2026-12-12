@@ -180,3 +180,27 @@ aus.
   abgeschlossenem Dokumentations-/Modellschritt eingetragen. Offen bleiben
   Hersteller-Makromodelle, reale Rückstrommessung, DC-SOA, Thermik, Toleranzen,
   Stabilität und jede Hardwarequalifikation.
+
+## M05 – Versorgungsspannungsbudget Stufe 1 – 12.12.2026
+
+- Der lokale `main` wurde per Fast-Forward von `57ef103` auf `130c940`
+  aktualisiert; der neue Auftrag betrifft ausschließlich die Machbarkeitsprüfung
+  der direkten Addition auf der Verbraucherschiene.
+- `M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md` erfasst Verbraucher, Schienen,
+  Statusarten, Betriebsmodi, Quellen und die drei Vergleichskonzepte: zentrale
+  3,3-V-Regelung, illustrative 3,45/3,30/3,15-V-Addition und Mischvariante mit
+  lokaler Nachregelung.
+- Vorläufiges Ergebnis: Die festgelegten digitalen IC-Kandidaten liegen
+  nominell in der Schnittmenge. Der ESP32-S3 ist der kritische Grenzfall: bei
+  3,15 V ±2 % bleiben nur 87 mV bis 3,0 V, bei 3,45 V ±2 % nur 81 mV bis 3,6 V.
+  Leitungsabfall, Ripple, Temperatur, Lastsprung und Rückstromsperre sind darin
+  noch nicht nachgewiesen. microSD, M07, konkrete NFC-Module, M10-Schutz und
+  M13/M14 verhindern eine Freigabe.
+- `OPEN_ISSUES.md` Punkt 27 und `reviews/CLAUDE-REVIEW-R6-STATUS.md` wurden
+  gezielt ergänzt. Die direkte Addition bleibt als „Untersuchen“ markiert, nicht
+  als bestätigte Architektur.
+- Keine Simulation, keine neue Gesamt-BOM, keine Reglerauswahl, keine Änderung
+  von REQUIREMENTS, Architektur, Hardware oder Firmware. Kein GPT-Export.
+- Offene Folgepunkte: konkrete microSD-Karten, NFC-Modulrevision/VANT,
+  M07-Treiber/Piezo, M10-Load-Switch, M14-Versorgung/GPIO, Worst-Case-
+  Toleranz-/Ripple-/Kontaktabfallbudget und reale Lastprofile.

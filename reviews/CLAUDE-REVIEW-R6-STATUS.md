@@ -13,6 +13,7 @@ nicht als R6-Reviewquelle behandelt.
 | Kategorie | Befund | Status | Begründung/Nächster Schritt |
 |---|---|---|---|
 | Übernehmen | K1/W2 – unphysikalische M05-Linearpfad-Ergebnisse und widersprüchliche Ergebnisstatus | Übernommen, Bearbeitung abgeschlossen | Originalbefunde reproduziert und unverändert erhalten; Korrekturvariante, Plausibilitätschecks und Abhängigkeitsbericht liegen unter `m05-linear-feed-test/corrected-function-model/`. Hardware-/Herstellernachweis bleibt offen. |
+| Untersuchen | Direkte Leistungsaddition auf der Verbraucherschiene, Versorgungsspannungsbudget (M05 Stufe 1) | In Bearbeitung/Arbeitsbericht erstellt | `M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md` vergleicht zentrale Regelung, illustrative Staffelung und Mischvariante. Keine bestätigte Architektur; Folgeprüfung mit konkreten Modulen und Worst-Case-Daten erforderlich. |
 | Noch nicht bewertet | Claude-Gesamtreview und einzelne technische Befunde | Noch nicht bewertet | Die Originalquellen liegen jetzt vor. Die gemeinsame Bewertung mit dem Nutzer steht noch aus. |
 | Noch nicht bewertet | Erwiderung auf ChatGPTs Stellungnahme | Noch nicht bewertet | Als Stellungnahme vollständig abgelegt; keine daraus abgeleitete technische Entscheidung. |
 

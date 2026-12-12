@@ -244,3 +244,13 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     eigenen CV/CC-/Rückstromwerte behauptet. Die ausführbare interaktive
     Netlist und Anleitung liegen unter `m05-lt3033-feed-test/`; offen bleiben
     deren drei Messläufe, vollständige Zeitreihen und die technische Bewertung.
+
+27. M05 Versorgungsspannungsbudget 12.12.2026: `M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md`
+    erfasst die vorgesehenen Verbraucher, Statusarten und Versorgungskandidaten
+    und vergleicht zentrale 3,3-V-Regelung, illustrative direkte Addition
+    3,45/3,30/3,15 V und eine Mischvariante mit lokaler Nachregelung. Die
+    digitale IC-Schnittmenge ist nominell plausibel; der ESP32-S3 bleibt mit nur
+    87 mV Unterspannungs- beziehungsweise 81 mV Überspannungsmarge bei ±2 % der
+    kritische Grenzfall. microSD-Karten, M07, konkrete NFC-Module, M10-Schutz
+    und M13/M14 sind nicht ausreichend festgelegt. Keine Architekturentscheidung,
+    Simulation, Reglerauswahl oder BOM-Änderung.

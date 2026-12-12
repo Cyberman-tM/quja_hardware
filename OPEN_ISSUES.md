@@ -295,3 +295,13 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     äußere PFM-Schleifenstabilität, 40-mV-Totzone, Rückstrom/Prebias der
     LM74702-Ausgangssperre, OVP-/EN-Timing, konkrete LCSC/JLC-Lagerpreise und
     alle Hardwaretests. Dies ist keine Funktions- oder Architekturfreigabe.
+
+32. M05 Einzelzelle Stufe 5 12.12.2026: Die Reviewkorrekturen K1–K6 und
+    R1/R4/R5/R7–R13 wurden in `m05-regelzelle-test/NETLIST.md` eingearbeitet.
+    Die drei Grundtests unter `m05-regelzelle-test/simulation/` bestehen im
+    separat gekennzeichneten ngspice-Funktionsmodell. Die Hersteller-
+    Makromodelle sind geprüft, aber in ngspice nicht belastbar ausführbar;
+    deshalb ist das Ergebnis kein Hersteller- oder Hardware-Nachweis.
+    PFM-Schleifenstabilität, Prebias/Inrush, USB-C-Freigabe/Suspend,
+    Ausgangssperre unter realen Toleranzen, Thermik/SOA, OVP-Latch und reale
+    Messungen bleiben offen. Keine Architekturentscheidung oder Freigabe.

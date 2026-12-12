@@ -11,6 +11,9 @@ die endgültige Architektur bleiben offen.
   nicht als freigegebenes KiCad-/Produktionslayout.
 - `NETLIST.md`: Pin-/Netzliste und konkrete Bestückungswerte.
 - `MODEL-CHECK.md`: TI-Modellbeschaffung, Hashes, Pinmapping und Grenzen.
+- `simulation/`: ausführbares ngspice-Funktionsmodell und die drei
+  Einzelzellen-Grundtests. Es ist kein Hersteller-Makromodell und kein
+  Hardware-Nachweis.
 
-Die Dimensionierung und die getrennte technische Bewertung stehen in
+Die korrigierte Dimensionierung und die getrennte technische Bewertung stehen in
 `../M05-REGELZELLE-ENTWURF-R6.md`.

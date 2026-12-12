@@ -4,11 +4,12 @@
 
 `USB_VBUS` → `U1 TPS259472ARPWR` (OUT=`VBUS_PROT`) → `RSH1 20 mΩ`
 Kelvin-Sense (`SHUNT_IN`, `SHUNT_OUT`) → `U2 TPS62933` VIN → L1 →
-`BUCK_OUT_PRE` → `U6 LM74702-Q1` + Q1 N-MOSFET → `CELL_BUS_OUT`.
+`BUCK_OUT_PRE` → `U6 TPS259472ARPWR` (Ausgangssperre) → `CELL_BUS_OUT`.
 
-`U2 FB` wird **hinter** der Ausgangssperre an `CELL_BUS_OUT` sensed. Dadurch
-wird der Verbraucherbus geregelt; die Sperre und das Verhalten bei fehlendem
-VIN sind trotzdem separat zu qualifizieren.
+Der primäre `U2 FB`-Abgriff liegt **vor** der Ausgangssperre an
+`BUCK_OUT_PRE`; `CELL_BUS_OUT` ist ein zusätzlicher Diagnosesense. Dadurch
+bleibt die Buck-Schleife bei gesperrtem Ausgangselement geschlossen. U6 und
+die Rückstromfunktion bleiben separat zu qualifizieren.
 
 ## Messung und Sollwert
 
@@ -23,21 +24,24 @@ VIN sind trotzdem separat zu qualifizieren.
 ## Äußerer Fehlerverstärker / FB-Injektion
 
 `U4A TLV9002`: + = `I_SENSE`, − = `VSET`; `RERR=10,0 kΩ` von − nach VSET,
-`RFB=100 kΩ` von OUT nach −, `CINT=100 nF` parallel zu RFB. `RINJ=1,00 MΩ`
+`RFB=100 kΩ` von OUT nach −, `CINT=100 nF` parallel zu RFB. `RINJ=22,0 kΩ`
 und `D_FB=BAT54H` von `EA_OUT` nach `U2 FB` injizieren positiven Strom.
 Der DC-Pfad ist damit definiert; die Schaltung ist ein begrenzter PI-/Lag-
-Ansatz, dessen Schleifenstabilität noch nicht nachgewiesen ist.
+Ansatz mit festem FB-Teiler (`R_FBT=31,6 kΩ`, `R_FBB=10,0 kΩ`), dessen
+Schleifenstabilität noch nicht nachgewiesen ist.
 
 `RCL=10 kΩ` liegt zwischen EA_OUT und dem Clamp-Knoten. `DCL_L` klemmt gegen
 GND, `DCL_H` gegen `VA_3V3`; die Dioden begrenzen den Integrator praktisch,
-ersetzen aber keine Regelungsqualifikation. `R_AW=100 kΩ` parallel zu CINT
-entlädt den Integrator bei abgeschaltetem/gesättigtem Pfad.
+ersetzen aber keine Regelungsqualifikation. Der bisherige `R_AW`-Parallelpfad
+wird entfernt; der endliche Clamp begrenzt `EA_OUT` auf etwa 0,65…2,9 V und
+wird bei `EN_SAFE=LOW` auf den unteren Zustand gezogen.
 
 ## Versorgung, Freigabe und OVP
 
 - `U5 TLV70333DBVR`: `VBUS_PROT` → `VA_3V3`, je 1 µF an IN/OUT.
 - `U4B` puffert die 2,5-V-Referenz `U7 LM4040D25IDBZT`.
-- `U8 TLV3012BIDBVR` überwacht `CELL_BUS_OUT`: 191 kΩ oben / 100 kΩ unten
+- `U8 TLV3011BIDBVR` (Open-Drain) überwacht `CELL_BUS_OUT`: 191 kΩ oben /
+  100 kΩ unten
   ergeben nominal `1,242·(1+191/100)=3,61 V`; 1 MΩ Rückkopplung ist eine
   kleine Hysterese. Open-Drain `OVP_KILL` zieht `EN_SAFE` und U2 EN über
   100 kΩ-Pull-ups auf LOW. Schwelle und Hysterese müssen mit Datenblatt-

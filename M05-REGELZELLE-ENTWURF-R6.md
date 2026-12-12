@@ -1,13 +1,13 @@
 # M05 – konkreter Einzelzellen-Schaltungsentwurf R6
 
-Stand: 12.12.2026. Dieses Arbeitspaket entwirft genau **eine** USB-
+Stand: 12.12.2026, ergänzt um Stufe 5. Dieses Arbeitspaket entwirft genau **eine** USB-
 Daten-Regelzelle. Es ist eine technische Vorprüfung mit dimensionierter
 Schaltskizze und vorläufiger BOM, keine Architekturentscheidung, kein
 Funktionsnachweis, keine Fertigungsfreigabe und keine Bestellung.
 
 ## Ergebnis in einem Satz
 
-Ein plausibler Arbeitsentwurf ist `TPS25947 → 20 mΩ Kelvin → TPS62933 PFM`
+Ein korrigierter Arbeitsentwurf ist `TPS25947 → 20 mΩ Kelvin → TPS62933 PFM`
 mit `INA186A1`-Eingangsstrommessung und einer begrenzten positiven FB-
 Injektion. Die Stromregelung ist analytisch dimensioniert, aber wegen
 USB-Handshake, PFM-Rückstrom/Prebias, äußerer Schleifenstabilität und der
@@ -135,11 +135,12 @@ stichtagsbezogene Warenkorbprüfung mit freigegebenen Footprints.
 ## Hersteller-Modelle
 
 `m05-regelzelle-test/MODEL-CHECK.md` dokumentiert die tatsächlich beschafften
-TI-Artefakte. TPS62933 ist ein verschlüsseltes PSpice-Transientenmodell;
-INA186A1 liegt als TI/TINA-designiertes Modell vor. Pinmapping ist dokumentiert,
-aber Simulator-Kompatibilität außerhalb der Herstellerumgebung nicht
-nachgewiesen. Es wurde kein Modell ausgeführt und keine Ersatzsimulation
-verwendet. Der geforderte Funktionsnachweis der Zelle ist ausdrücklich offen.
+TI-Artefakte, ihre Datenblattprüfung und die Modellgrenzen. Die Modelle wurden
+nicht als ngspice-Herstellerlauf ausgegeben: TPS62933 ist PSpice-verschlüsselt,
+INA186A1 TI/TINA-designiert. Die Stufe-5-Grundtests verwenden deshalb ein
+separates, endliches Funktionsmodell und sind kein Hersteller- oder
+Hardware-Nachweis. Ergebnisse und Bilanzchecks stehen in
+`m05-regelzelle-test/simulation/results/`.
 
 ## Offene Blocker und Abbruchpunkt
 
@@ -148,8 +149,8 @@ verwendet. Der geforderte Funktionsnachweis der Zelle ist ausdrücklich offen.
    Sicherheitsabschaltung dürfen nicht vermischt werden.
 2. Regelung: äußere Schleifenstabilität mit PFM-Bursts, Kabel-/Quellen-
    impedanz, Totzone bei 40 mV, OPV-Hub und Anti-Windup.
-3. Rückstrom: `LM74702-Q1` mit outputseitigem FB-Sense, Bus vorgehalten,
-   VIN fehlend, EN aus, Prebias und abgetrennter Last.
+3. Rückstrom: der Arbeitskandidat `TPS25947` mit vorgeordnetem FB-Sense,
+   Bus vorgehalten, VIN fehlend, EN aus, Prebias und abgetrennter Last.
 4. OVP-/EN-Timing, Hiccup/Reset und kein endloses Wiederanlaufen.
 5. USB-VBUS-Arbeitsbereich 4,0–5,5 V als Qualifikationsbereich; 3,67 V ist
    kein unbestätigt garantierter Full-Speed-Arbeitswert.
@@ -159,12 +160,23 @@ TPS7A16-Pfad, 25,2 V plus Transienten, NTC/Latch/Zellschutz und passende
 FET-Spannung müssen separat untersucht werden. Keine zweite Zelle und keine
 Gesamtarchitekturentscheidung wurden erstellt.
 
+## Stufe 5 – Ergebnis der Reviewkorrekturen und Grundtests
+
+Die Korrekturen K1–K6 sowie R1/R4/R5/R7–R13 wurden in der Netz-/Pinliste
+eingearbeitet. Die drei Grundfälle CV 250 mA, CC 500 mA an 5,733 Ω und
+extern gehaltener Bus mit Eingangsverlust liefen mit ngspice 47; die
+automatischen Plausibilitätschecks für stationäre Spannung/Strom,
+Kapazitätsstrom, Leistungsbilanz und unabhängige Rückstromsperre bestanden.
+Das Modell bildet weder PFM-Schaltvorgänge noch die TI-Regelschleife,
+Thermik, MOSFET-SOA, USB-C-Protokoll oder reale Prebias-/Inrush-Effekte ab.
+Damit ist ein korrigierter Funktionsentwurf demonstriert, keine Freigabe.
+
 ## Verbindlicher Abschluss dieses Pakets
 
-Keine Simulation der eigenen Zelle, keine Bestellung, kein Produktionslayout,
-keine Firmware-/A1-/Gehäuseänderung und kein GPT-Export. Nach Commit und Push
-endet dieses Arbeitspaket zur gemeinsamen Bewertung. Eine Einzelzellen-
-Funktionssimulation folgt erst nach Bewertung der offenen Blocker.
+Keine Bestellung, kein Produktionslayout, keine Firmware-/A1-/Gehäuseänderung
+und kein GPT-Export. Die Funktionssimulation bleibt auf die dokumentierten
+Grundfälle und das gekennzeichnete Modell begrenzt; Erweiterungen benötigen
+eine neue Bewertung.
 
 Herstellerquellen: [TI TPS62933](https://www.ti.com/product/TPS62933),
 [TI INA186](https://www.ti.com/product/INA186), Datenblätter SLUSEA4D Rev. D

@@ -262,3 +262,25 @@ aus.
   als gewünschtes Entwicklungsziel, nicht als zwingende Anforderung, in
   `REQUIREMENTS.md` und `DECISIONS.md` festgehalten. Nach Commit/Push endet
   dieses Paket zur gemeinsamen Bewertung; Funktionssimulation erst danach.
+
+## M05 – Stufe 5 Reviewkorrekturen und erste Funktionssimulation – 12.12.2026
+
+- Der unabhängige Claude-Review `M05-REGELZELLE-CLAUDE-REVIEW-R6.md` wurde
+  unverändert unter `reviews/` archiviert (SHA-256:
+  `C4C8372726942EE4329F9175F703EC207E8308817FDD2718EFAFBBC73085E4FF`).
+- K1–K6 sowie R1/R4/R5/R7–R13 wurden lokal korrigiert: FB-Abgriff vor der
+  Ausgangssperre, begrenzter PI-Ansatz, fester FB-Teiler/RINJ, TLV3011B,
+  definierte Freigabe-Grundzustände, DDF-INA186 mit Pull-down und konkrete
+  Arbeitswerte. Der zweite TPS25947 bleibt ein Prüfkandidat, keine Auswahl.
+- Herstellerdatenblätter von TPS62933, TPS25947, INA186A1, TLV3011B, TLV703
+  und LM4040 wurden geprüft. Die TI-Makromodelle für TPS62933/INA186A1 sind
+  in ngspice nicht belastbar ausführbar; die Simulation verwendet daher ein
+  separat gekennzeichnetes endliches Funktionsmodell.
+- Drei ngspice-47-Grundtests bestanden: CV 4,300 V/250 mA, CC 2,8665 V/500 mA
+  an 5,733 Ω und externer Bus 4,77225 V bei 0 A USB-Strom mit aktiver
+  Rückstromsperre. Zeitreihen, Logs und Checks liegen in
+  `m05-regelzelle-test/simulation/results/`.
+- Grenzen: kein PFM-/Hersteller- oder Hardware-Nachweis, keine USB-C-
+  Protokoll-/Suspendfreigabe, keine Thermik/SOA-/Toleranzfreigabe, keine
+  Bestellung. M05-ERGEBNIS und OPEN_ISSUES sind gezielt ergänzt. Stop zur
+  gemeinsamen Bewertung.

@@ -57,8 +57,9 @@ Konzeptionelle Arbeitsreihenfolge: **M12 → M05/M07 → M13 → M14**.
    alternativ) und C (einfache Umschaltung) mit echter Stromteilung,
    Rückspeisesperre, OV/UV, Inrush, Thermik und Kabelabfall vergleichen.
 5. AA-Gesamtspannungsgrenzen, NTC, Batterie-Wandler und Fehlerfälle prüfen:
-   Mischchemie, ungleich entladen, einzelne Umpolung, 14500/16,8 V und optional
-   24 V. Keine Einzelzellüberwachung als stillschweigende Zusage.
+   Mischchemie, ungleich entladen, einzelne Umpolung, 14500 sowie sechs
+   4,2-V-Zellen/25,2 V. 24 V ist kein ausreichender oberer Testwert. Keine
+   Einzelzellüberwachung als stillschweigende Zusage.
 6. ON–OFF–RECOVERY-Hauptschalter, Kondensatorentladung, Recovery-Start,
    bewusstes Ausschalten und Warnsignalverhalten definieren.
 7. Eigenständige Ausfallwarnung mit kleinem Signalgeber und Puffer auswählen;
@@ -254,3 +255,23 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     kritische Grenzfall. microSD-Karten, M07, konkrete NFC-Module, M10-Schutz
     und M13/M14 sind nicht ausreichend festgelegt. Keine Architekturentscheidung,
     Simulation, Reglerauswahl oder BOM-Änderung.
+
+28. M05 sechs AA als vorläufige Planungsbasis 12.12.2026: `REQUIREMENTS.md`
+    verwendet sechs AA in Reihe für die elektrische Planung; mechanische
+    Anordnung, Halteraufteilung und Position bleiben offen. 6,0–9,6 V aus
+    1,0–1,6 V je Zelle sind nur illustrative Arbeitswerte. Sechs 4,2-V-Zellen
+    ergeben bei Fehlbestückung 25,2 V; Eingangsschutz, Wandler-SOA,
+    Spannungsreserve, Messpfade, bevorzugte Einzelzellüberwachung aller sechs
+    Zellen und NTC-Abdeckung sind neu zu qualifizieren. Die frühere 4S-Annahme
+    bleibt historisch und darf nicht als 6S-Nachweis fortgeschrieben werden.
+    Keine Halter-, Gehäuse-, Architektur-, Layout- oder Schutzfunktionsfreigabe.
+
+29. M05 CV/CC-Schaltregler Stufe 2 12.12.2026: `M05-CVCC-SCHALTREGLER-
+    RECHERCHE-R6.md` vergleicht MP2110, TPS62133/MAX17613A, LTC3789 und
+    Hochspannungs-Buck-Alternativen. MP2110 ist ein USB-Arbeitskandidat mit
+    programmierbarer Eingangsstrombegrenzung ab etwa 0,3 A; der
+    TPS62133/MAX17613A-Verbund bleibt ein CV/Continuous-CC-Kandidat ab
+    0,15 A. 100 mA, Prebias, Rückstrom und dynamische USB-Freigabe sind nicht
+    nachgewiesen. LTC3789 ist für den breiten 6S-Eingang technisch geeignet,
+    aber komplex und nicht als Auswahl bestätigt. Keine Architektur-, MPN-,
+    Staffelungs-, Layout- oder Fertigungsentscheidung.

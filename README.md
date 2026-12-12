@@ -20,6 +20,7 @@ Aktive Einstiege:
 - [M06-AUDIO-RECHERCHE-R6.md](M06-AUDIO-RECHERCHE-R6.md) – Audio-Arbeitsstand und Qualifikation
 - [M12-BEDIENELEMENTE-RECHERCHE-R6.md](M12-BEDIENELEMENTE-RECHERCHE-R6.md) – bestätigte Bedienelemente, Kandidaten und Qualifikation
 - [M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md](M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md) – vorläufiges Versorgungsspannungsbudget und direkte Addition, Stufe 1
+- [M05-CVCC-SCHALTREGLER-RECHERCHE-R6.md](M05-CVCC-SCHALTREGLER-RECHERCHE-R6.md) – begrenzte CV/CC-Schaltregler-Recherche, Stufe 2
 - [nfc-test-rp2040/README.md](nfc-test-rp2040/README.md) – separates M08-NFC-Testprojekt
 - [hardware/quja-keymatrix-passive/README.md](hardware/quja-keymatrix-passive/README.md) – unveränderte A1-Arbeitsdateien
 - [pcb-toolchain/README.md](pcb-toolchain/README.md) – aktive PCB-Toolchain

@@ -1,6 +1,6 @@
 # quja' · Strom- und Leistungsbudget R6
 
-Stand: 11.12.2026. Arbeitsbudget für die Dimensionierung, keine Messwerte. Herstellerwerte und
+Stand: 12.12.2026. Arbeitsbudget für die Dimensionierung, keine Messwerte. Herstellerwerte und
 realistische Spitzen werden getrennt geführt; die große Unsicherheit sind
 gleichzeitige SD-Anläufe, WLAN und Audio.
 
@@ -32,15 +32,21 @@ entkoppelter Puffer. Die 5-mF-Idealrechnung bei 3,3→2,7 V wird mit Toleranz,
 ESR und Temperaturreserve angesetzt; Lautstärke und reale Kapazität bleiben
 Messaufgaben.
 
-## Batteriegrenzen
+## Batteriegrenzen – vorläufige 6S-Planungsbasis
 
-Vier Alkaline-Zellen starten bei etwa 6 V Leerlauf und fallen unter Last
-kontinuierlich ab; vier NiMH-Zellen liegen voll typischerweise bei etwa 5,6 V
-und haben eine flachere Kurve um 4,8 V. Diese Bereiche sind Hersteller-/Last-
-abhängig. Ein 5-V-zu-3,3-V-Buck-Boost mit Batteriepfad muss deshalb bei
-ca. 4,0–6,4 V arbeiten. Die vorläufigen 4,6/4,4/4,0-V-Schwellen sind nur
-Prüfwerte, keine Freigabewerte. 14500-Fehlbestückung wird durch OVLO und
-Eingangs-SOA behandelt, nicht durch Firmware.
+Sechs AA-Zellen in Reihe sind die vorläufige elektrische Planungsbasis. Als
+Arbeitsbereich werden zunächst nur illustrativ 6,0–9,6 V aus 1,0–1,6 V je
+Zelle verwendet; Zellchemie, Last, Temperatur, Alterung und Leitungsabfall
+sind noch nicht qualifiziert. Diese Werte sind keine garantierten Last- oder
+Abschaltgrenzen und ersetzen keine Zell-/Packmessung.
+
+Die bisherige 4S-Annahme 4,0–6,4 V ist als historischer Arbeitsstand zu
+behandeln und nicht auf 6S zu übertragen. Sechs vollständig geladene
+4,2-V-Li-Ionen-Zellen ergäben 25,2 V. Eingangsschutz, Wandlergrenzwerte,
+SOA, Messpfad, Zellüberwachung und NTC-Abdeckung müssen daher mindestens bis
+zu diesem Fehlbestückungsfall neu qualifiziert werden; 24 V ist kein
+ausreichender oberer Testwert mehr. 14500-/Lithium-Fehlbestückung darf nicht
+allein durch Firmware behandelt werden.
 
 ## Lastmanagement
 

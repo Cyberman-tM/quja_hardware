@@ -97,3 +97,14 @@ Statuswerte: Offen, Vorgeschlagen, Bestätigt, Verworfen, Überholt.
 Claude- oder andere Reviewberichte werden hier nicht automatisch als
 Entscheidungen übernommen. Solche Befunde stehen zunächst in der jeweiligen
 Review-Statusdatei.
+
+## D-R6-009 – Sechs AA als vorläufige elektrische Planungsbasis
+
+- Datum/Stand: 2026-12-12, M05
+- Betroffene Module: M05, M07, M12–M14
+- Zielsetzung und Motivation: Mehr Energie- und Spannungsreserve im unveränderten AA-Format sowie eine mögliche Vereinfachung des Batterie-Wandlers untersuchen.
+- Alternativen: vier AA als bisherige Arbeitsbasis; konkrete Zell- oder Gehäuseanordnung.
+- Nachweise: `REQUIREMENTS.md`, `POWER-BUDGET-R6.md`, `M05-M07-ENERGIE-RECHERCHE-R6.md`
+- Einwände/Abweichungen: Mechanische Anordnung, Halteraufteilung, Zellchemie, Wandler- und Schutzschaltung bleiben offen. 6,0–9,6 V sind nur illustrative Arbeitswerte; Fehlbestückung mit sechs 4,2-V-Zellen ergibt 25,2 V.
+- Entscheidung und Begründung: **Vorgeschlagen** – sechs AA in Reihe dienen vorläufig als elektrische Planungsbasis; dies ist keine Architektur-, Gehäuse-, Layout- oder Fertigungsfreigabe.
+- Erneute Betrachtung: nach Gehäuseentwurf, Batterie-/Schutzprüfung und Wandlerqualifikation.

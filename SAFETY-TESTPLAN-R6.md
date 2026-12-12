@@ -10,8 +10,8 @@ definierte Abbruchkriterien und eine dokumentierte Hardware-/Firmwaretrennung.
 | USB/PowerPath | jede Quelle einzeln, alle sieben Kombinationen, Quelle entfernen, Hub/Suspend, 5-V-Kabelabfall | keine Rückspeisung, begrenzter Inrush, Stromteilung und definierter Quellenwechsel |
 | M05 dynamische Addition | CC 0,25/0,75/1,5/0,75/0,25 A; CP 1/3/6/3/1 W; vier begrenzte Parameterkombinationen | Bus-Min/Max je Übergang, alle drei Ströme, ±1-%-Einschwingen, Unterversorgung/Schwingen und Nullstromtoleranz dokumentiert |
 | M05 Quellenverlust/Wiederkehr | 0,75 A; Daten-USB aus und wieder ein; 100 µs/470 µF | 0,5/0,25/0 A → 0/0,5/0,25 A → 0,5/0,25/0 A; Batterie wird nach Wiederkehr entlastet |
-| AA-Sicherheit | Alkaline, NiMH, ungleich geladen, gemischte Chemie, offene/umgepolte Zelle, 16,8 V und optional 24 V | keine gefährliche Erwärmung, OV/UV/NTC und Latch hardwareseitig sicher; Einzelzellmessung nicht stillschweigend voraussetzen |
-| Lithium-Fehlbestückung | einzelne/mehrere 14500, bis 16,8 V; optional 24 V | kein Brand, keine zerstörerische SOA, sichere Abschaltung |
+| AA-Sicherheit | sechs Alkaline, NiMH, ungleich geladen, gemischte Chemie, offene/umgepolte Zelle, 6,0–9,6 V nur als Arbeitsbereich | keine gefährliche Erwärmung, OV/UV/NTC und Latch hardwareseitig sicher; bevorzugte Einzelzellmessung nicht stillschweigend als umgesetzt voraussetzen |
+| Lithium-Fehlbestückung | einzelne/mehrere 14500, sechs 4,2-V-Zellen bis mindestens 25,2 V; 24 V allein ist nicht ausreichend | kein Brand, keine zerstörerische SOA, sichere Abschaltung; Schutz- und Messpfad bis 25,2 V qualifiziert |
 | Powerbank | geringe Last, Abschaltung, Wake-up, Kabelabzug | Tastaturzustand klar; kein periodisches gefährliches Einschalten |
 | SD-Pyramide/Dock | vier Orientierungen, Eigengewicht, acht Netze, zwei liegende Karten, schräges Ein-/Aussetzen | keine Signalrückspeisung; Hardwarefreigabe unabhängig von Firmware und Kartenfunktion |
 | NFC | Type 2/4, NDEF read/write/verify, UID/CC/APDU, Dock-Metall | alle verbindlichen NFC-Funktionen mit Zielmodul |

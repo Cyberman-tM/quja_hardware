@@ -107,3 +107,29 @@ Basis 934ea159149c51824ee434e3b4e6eb862b16172e. Nutzer möchte fortfahren. Zuers
 - Pro Kandidat belegen: genaue MPN und Datenblattrevision/Seiten, VIN und Dropout/Duty-Cycle, Ausgangsbereich, kontinuierlicher CC-Betrieb (kein bloßes Peak-Limit/Hiccup/Foldback), Einstellbereich und Dynamik des Limits, Eingangsstrommessung/-limit einschließlich Eigenverbrauch und Inrush, gleichzeitige CV/CC- und Eingangsregelung, Verhalten bei fremdgespeistem Ausgang, ausgeschaltetem oder fehlendem Eingang, Rückstromsperre, Start mit prebiased output, Regelkreis-/Parallelbetriebsgrenzen, Enable, Ruhestrom, Wirkungsgrad/Verluste bei relevanten Lasten, externe Komponenten, Baugröße, indikative Kosten und Bestückbarkeit. USB-Eingangsgrenze darf nicht durch Ausgangsstromlimit allein als garantiert gelten; falls Zusatzregelkreis nötig, konkret skizzieren. Kein Gleichsetzen von Schalter-Peakstrom und Ausgangs-CC. Batteriepfad auch als separaten Buck-Kandidaten betrachten, kein Zwang zur identischen MPN aller Pfade.
 - Kurze Vergleichsmatrix mit maximal ca. 5 aussichtsreichen Lösungen plus begründeten Ausschlüssen; keine Vollsimulation oder neue Gesamt-BOM. Wenn keine geeigneten Einzelchips, konkrete minimal komplexe Mehrchip-Alternativen; fehlende Herstellerbelege ausdrücklich offen. Vergleich der bisherigen LT3033-/TPS62133/MAX17613A-Ansätze soweit relevant, keine Wiederaufnahme der blockierten Simulation. Kosten je Pfad inkl. notwendiger Schutz-/Passivteile als Bandbreite, keine ungesicherten Preise als bestätigt.
 - Bericht M05-CVCC-SCHALTREGLER-RECHERCHE-R6.md, gezielte OPEN_ISSUES-Aktualisierung und CODEX-TO-GPT-Übergabe, Commit/Push gemäß AGENTS.md. Keine Änderung REQUIREMENTS, Architekturentscheidung, Bestellung, Layout, Firmware, A1 oder Gehäusefestlegung. Kein GPT-Export. Nach Recherche stoppen und gemeinsam bewerten.
+
+### Ergebnis Codex 12.12.2026
+
+- Der vorherige Auftrag „sechs AA als vorläufige elektrische Planungsbasis“
+  wurde vor dieser Recherche dokumentarisch abgeschlossen. `DECISIONS.md`,
+  `POWER-BUDGET-R6.md`, `M05-M07-ENERGIE-RECHERCHE-R6.md`, `ARCHITEKTUR-R6.md`,
+  `SAFETY-TESTPLAN-R6.md`, `BOM-KOSTEN-R6.md` und `OPEN_ISSUES.md` führen nun
+  6S als vorläufige elektrische Basis; 6,0–9,6 V sind illustrative
+  Arbeitswerte, 25,2 V der relevante Fehlbestückungsfall. Die mechanische
+  Anordnung, Halteraufteilung, Position, Wandler- und Schutzschaltung bleiben
+  offen. Frühere 4S-Werte sind als historisch gekennzeichnet.
+- Die begrenzte Recherche steht vollständig in
+  `M05-CVCC-SCHALTREGLER-RECHERCHE-R6.md`. Neuer USB-Arbeitskandidat ist MPS
+  MP2110 mit programmierbarer durchschnittlicher Eingangsstrombegrenzung im
+  Bereich etwa 0,3–3 A; der bestehende TPS62133/MAX17613A-Verbund bleibt der
+  besser dokumentierte CV/Continuous-CC-Kandidat ab 0,15 A. Beide lösen 100 mA
+  nicht ohne Zusatzbereich und benötigen Nachweise für Prebias, Rückstrom,
+  Kabelabfall und USB-Suspend/Pre-Enumeration. Für 6S ist LTC3789 breit genug,
+  aber als externe 4-Schalter-Architektur komplex; LM61480-Q1/LM70660 bleiben
+  nur Bausteine für eine externe CC-Schleife.
+- Die illustrative Staffel 3,15/3,30/3,45 V behält bei ±2 % nur 21 mV
+  garantierte Nachbarreserve; 3,20/3,30/3,40 V fällt bei ±2 % auf −30 mV.
+  Ripple, Lastsprung, Quellenwechsel und Pfadabfall sind nicht enthalten.
+- Es gab keine Simulation, keine Regler-/Architektur-/MPN-Auswahl, keine
+  Layout-, Firmware-, A1-, Gehäuse- oder Schutzfunktionsänderung und keinen
+  GPT-Export. Offene Nachweise und die Herstellerquellen stehen im Bericht.

@@ -60,7 +60,7 @@ positionen erstellt. Sie muss mindestens getrennt ausweisen:
 1. A1-Angebot und Hochrechnung für 30 Platinen;
 2. Scan-MCU/Controller und tatsächliche Bestückungspositionen;
 3. zwei aktive Karten, liegende Sockel, Dockkontakte und Schutz;
-4. drei Energiepfade einschließlich Batteriehalter, aber ohne Batterien;
+4. drei Energiepfade einschließlich Batteriehalter für sechs AA-Zellen, aber ohne Batterien; konkrete Halteraufteilung bleibt offen;
 5. LED-Treiber, Audio und unabhängige Ausfallwarnung;
 6. Kaufmechanik, Versand und österreichische Steuern.
 

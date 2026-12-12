@@ -12,7 +12,7 @@ gemeinsamer 5-V-Zwischenbus mit drei separat geschützten Pfaden:
 ```text
 USB-Daten 5 V ── eFuse/UVOV/ILIM/RCB ─┐
 USB-Power 5 V ── eFuse/UVOV/ILIM/RCB ──┼─ 5-V-Bus ── 3,3-V-Wandler ── Last
-4×AA ── OV/UV/NTC/Latch ── Buck-Boost ──┘
+6×AA ── OV/UV/NTC/Latch ── Batterie-Wandler ──┘
 ```
 
 Die USB-Pfade teilen den Bedarf durch Spannungs- und Strombegrenzungen; eine
@@ -45,15 +45,22 @@ architektur. C erfüllt die Priorität, aber nicht den Wunsch nach Addition.
 
 ## Batteriepfad und Messung
 
-Vier AA-Zellen werden als Gesamtpaket behandelt. Gemeinsame konservative
-Arbeitsgrenzen sind zunächst 4,0–6,4 V am Wandler; 4,6/4,4/4,0 V bleiben
-Prüfwerte. Pack-ADC, zwei isoliert montierte 10-kΩ-NTCs und hardwareseitige
-UV/OV-/Übertemperaturabschaltung werden vorgesehen.
+Sechs AA-Zellen in Reihe werden als vorläufige elektrische Planungsbasis
+behandelt. 6,0–9,6 V aus 1,0–1,6 V je Zelle sind nur illustrative
+Arbeitswerte; Pack- und Lastgrenzen, Chemie, Temperatur, Alterung und
+Leitungsabfall sind offen. Pack-ADC, zwei isoliert montierte 10-kΩ-NTCs und
+hardwareseitige UV/OV-/Übertemperaturabschaltung werden vorgesehen.
 
-Eine Einzelzellmessung mit fünf Abgriffen wird nicht als Serienfunktion
-zugesagt: Sie erhöht ADC-/Stecker-/Schutzaufwand und kann durch Messwiderstände
-Zellen unterschiedlich entladen. Umpolung und Mischbestückung sind separate
-Sicherheitsprüfungen. Die Batterieabschaltung muss unabhängig vom ESP32 latchen
+Die frühere 4S-Arbeitsgrenze 4,0–6,4 V bleibt als historischer Vergleich
+erhalten und wird nicht als 6S-Nachweis verwendet. Sechs 4,2-V-Li-Ionen-Zellen
+führen bei Fehlbestückung zu 25,2 V; Eingangsschutz, Wandler-SOA,
+Spannungsreserve, Messpfade, Zellüberwachung und NTC-Abdeckung sind bis zu
+diesem Fall zu prüfen. 24 V ist dafür kein ausreichender oberer Testwert.
+
+Eine Einzelzellmessung aller sechs Zellen ist laut aktueller Anforderung
+bevorzugt, aber noch nicht als Schaltung festgelegt; ADC-/Stecker-/Schutzaufwand
+und mögliche Messpfad-Entladung sind offen. Umpolung und Mischbestückung sind
+separate Sicherheitsprüfungen. Die Batterieabschaltung muss unabhängig vom ESP32 latchen
 und erst nach OFF→ON zurücksetzen; periodisches Wiedereinschalten ist verboten.
 
 Für jede Quelle werden Spannung, Strom und Power-good/Limit-Status erfasst.
@@ -99,7 +106,7 @@ Kondensator wird gegenüber einem Superkondensator bevorzugt.
 
 - 3-Pfad-Stromteilung mit 5-V-Kabelabfall, ILIM und allen sieben Quellenkombinationen; keine Rückspeisung.
 - TPS63070-Thermik und Regelstabilität bei SD-, WLAN- und Audio-Lastspitzen.
-- Batterie-OV/UV-SOA bei 16,8 V Fehlbestückung und optional 24 V; NTC-Kurzschluss/Unterbrechung; Latch ohne Firmware.
+- Batterie-OV/UV-SOA bei mindestens 25,2 V Fehlbestückung mit sechs 4,2-V-Zellen; 24 V ist kein ausreichender oberer Testwert; NTC-Kurzschluss/Unterbrechung; Latch ohne Firmware.
 - USB-C-CC, Hub, Suspend und Powerbank-Abschaltung.
 - M07-Warnschwelle, bewusster OFF, schneller Quellenwechsel, 0,5–1 s Hörbarkeit, Pufferleckstrom und Wiederaufladezeit.
 - JLCPCB Basic/Extended, reale Staffelpreise, Versand und österreichische USt.
@@ -114,6 +121,6 @@ Kondensator wird gegenüber einem Superkondensator bevorzugt.
 - [LCSC TPS63070 C109322](https://www.lcsc.com/category/1029.html)
 ## Ergänzende bestätigte Arbeitsanforderungen
 
-Die priorisierte Addition aller drei Quellen ist funktional verbindlich: USB-Daten vor USB-Strom vor Batterie; reine Umschaltung ist keine Erfüllung. Beide USB-Pfade werden für 5 V/3 A dimensioniert, tatsächlich aber nach USB-Freigabe und Hardware-ILIM betrieben. Die Batterieunterstützung soll abschaltbar und die Reduzierung adaptiv untersuchbar sein. Für den Batteriehalter sind zwei bedrahtete 10-kΩ-NTCs, optional vier, mit Abschaltung bei Übertemperatur und Sensordefekt vorgesehen. Einzelzellmessung aller vier Zellen ist bevorzugt, manuelle Chemiewahl ausgeschlossen.
+Die priorisierte Addition aller drei Quellen ist funktional verbindlich: USB-Daten vor USB-Strom vor Batterie; reine Umschaltung ist keine Erfüllung. Beide USB-Pfade werden für 5 V/3 A dimensioniert, tatsächlich aber nach USB-Freigabe und Hardware-ILIM betrieben. Die Batterieunterstützung soll abschaltbar und die Reduzierung adaptiv untersuchbar sein. Für den Batteriehalter sind zwei bedrahtete 10-kΩ-NTCs, optional vier, mit Abschaltung bei Übertemperatur und Sensordefekt vorgesehen. Einzelzellmessung aller sechs Zellen ist bevorzugt, manuelle Chemiewahl ausgeschlossen.
 
 Der M07-Kostenpunkt unterscheidet aktiven und passiven Piezo; bei passiver Ausführung wird ein möglicher Oszillator separat gezählt.

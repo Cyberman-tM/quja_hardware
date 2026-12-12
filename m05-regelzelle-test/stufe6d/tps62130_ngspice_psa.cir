@@ -1,0 +1,28 @@
+* Original TI TPS62130 manufacturer reference testbench.
+* The TI model is included unchanged; this is not the quja rule-cell design.
+.title TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+.include m05-regelzelle-test/stufe6d/tps62130_extract/TPS62130_PSPICE_TRANS/tps62130_trans.lib
+
+V_IN PVIN 0 PULSE(0 12 0 1u 1u 100u 200u)
+V_EN EN 0 PULSE(0 5 10u 1u 1u 100u 200u)
+C_IN PVIN 0 22u
+C_SS SS_TR 0 0.5n
+V_FSW FSW 0 0
+V_DEF DEF 0 0
+L_OUT SW VOUT 4.7u
+C_OUT VOUT 0 12.5u
+R_LOAD VOUT 0 1.1067
+R_FBT VOUT FB 31.6k
+R_FBB FB 0 10k
+V_PG VPG 0 5
+R_PG VPG PG 100k
+XU1 PVIN PVIN EN SS_TR DEF FSW 0 0 0 0 PG 0 FB VOUT SW SW SW TPS62130_TRANS
+
+.tran 20n 400u 0 20n
+.control
+run
+wrdata m05-regelzelle-test/stufe6d/tps62130_ngspice_psa.csv time v(PVIN) v(EN) v(FB) v(VOS) v(SW) v(VOUT) v(PG) i(V_IN) v(VOUT)/1.1067
+print v(VOUT) v(FB) v(VOS) v(VOUT)/1.1067
+quit
+.endc
+.end

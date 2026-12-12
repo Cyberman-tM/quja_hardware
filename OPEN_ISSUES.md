@@ -333,3 +333,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     bzw. singuläre ABM-Initialisierung bei `STEADY_STATE=1`. Keine weitere
     Modellumschreibung oder Modellvariante; Status BLOCKIERT. Details:
     `M05-REGELZELLE-STUFE6C-STATUS-R6.md`.
+
+36. M05 Stufe 6d 12.12.2026: TPS62130 und TPS563300 wurden jeweils genau
+    einmal mit ihren unveränderten TI-Modellen und `ngbehavior=psa` getestet.
+    TPS62130 beendet formal die Transientenanalyse, liefert aber wegen eines
+    fehlerhaften externen `VOS`-Messvektors keine auswertbare Rohdatei.
+    TPS563300 bricht bei 102 µs am internen `xu1.isample` mit zu kleinem
+    Zeitschritt ab. Kein Kandidat liefert damit einen vollständigen,
+    plausiblen Hersteller-Referenznachweis; keine weiteren TI-Regler oder
+    Wiederholungen. Details: `M05-REGELZELLE-STUFE6D-STATUS-R6.md`.

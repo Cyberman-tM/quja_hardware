@@ -1,0 +1,27 @@
+* Original TI TPS563300 manufacturer reference testbench.
+* The TI model is included unchanged; this is not the quja rule-cell design.
+.title TI TPS563300 manufacturer reference test, 24 V to 5 V at 3 A
+.include m05-regelzelle-test/stufe6d/tps563300_extract/TPS563300_PSPICE_TRANS/TPS563300_TRANS.lib
+
+V_IN VIN 0 PULSE(0 24 0 1u 1u 100u 200u)
+V_EN EN 0 PULSE(0 5 10u 1u 1u 100u 200u)
+C_IN VIN 0 22u
+C_BST BST SW 100n
+L_OUT SW VOUT 10u
+C_OUT VOUT 0 100u
+R_LOAD VOUT 0 1.6667
+R_FBT VOUT FB 52.3k
+R_FBB FB 0 10k
+V_NC0 NC0 0 0
+V_NC1 NC1 0 0
+
+XU1 BST EN FB 0 NC0 NC1 SW VIN TPS563300_TRANS
+
+.tran 20n 2.5m 0 20n
+.control
+run
+wrdata m05-regelzelle-test/stufe6d/tps563300_ngspice_psa.csv time v(VIN) v(EN) v(FB) v(SW) v(VOUT) i(V_IN) v(VOUT)/1.6667
+print v(VOUT) v(FB) v(VOUT)/1.6667
+quit
+.endc
+.end

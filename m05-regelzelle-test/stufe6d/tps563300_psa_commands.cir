@@ -1,0 +1,5 @@
+* Set compatibility before the deck and its original TI .include are sourced.
+set ngbehavior=psa
+source m05-regelzelle-test/stufe6d/tps563300_ngspice_psa.cir
+run
+quit

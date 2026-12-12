@@ -324,3 +324,21 @@ aus.
 - Status **BLOCKIERT**. Keine weiteren Modellläufe, keine Modelländerung,
   kein Ersatzmodell und keine Schaltungs-/Architekturänderung. Details:
   `M05-REGELZELLE-STUFE6C-STATUS-R6.md`.
+
+## M05 – Stufe 6d: zwei verbleibende Herstellermodelle testen – 12.12.2026
+
+- Lokaler Stand auf `origin/main` / `dea16df` aktualisiert. Pro Kandidat wurde
+  genau ein Lauf mit `set ngbehavior=psa` vor `source` ausgeführt.
+- TPS62130 (`SLVM436C`, SHA-256
+  `2E2E8ABE16D4EDFB3712487CC78BAF418510928E7358470B7C1517637EF5CACA`):
+  Transientenanalyse formal beendet (`20935` Datenpunkte), aber der externe
+  Messausdruck referenzierte fälschlich `v(VOS)` statt des verbundenen
+  Ausgangsknotens `VOUT`; dadurch keine Rohdatei und kein belastbarer Endwert.
+- TPS563300 (`SLUM820`, SHA-256
+  `CD9D51162229F425891B97C09A84AE218DF6089B687E2F21D5970195F559EDBF`):
+  Abbruch bei 102 µs wegen zu kleinem Zeitschritt am internen `xu1.isample`,
+  nach singulären ABM-/gmin-/source-stepping-Warnungen. Teilrohdatei vorhanden.
+- Gesamtstatus **BLOCKIERT**; kein auswertbarer Hersteller-Referenznachweis.
+  Keine Wiederholungen, keine weiteren Regler, keine Ersatzmodelle und keine
+  Schaltungs-/Architekturänderung. Details:
+  `M05-REGELZELLE-STUFE6D-STATUS-R6.md`.

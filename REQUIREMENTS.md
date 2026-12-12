@@ -28,9 +28,9 @@ Es gibt drei unabhängige Eingänge, ohne Ladefunktion und ohne Rückspeisung:
 
 1. äußerer USB-C-Daten- und Stromanschluss;
 2. separater USB-C-5-V-Versorgungseingang im Energie-/Powerbankfach;
-3. interner Batteriehalter für vier AA-Zellen.
+3. interne Aufnahme für vorerst sechs AA-Zellen in Reihenschaltung (elektrische Planungsbasis 6S). Mechanische Anordnung, Anzahl/Format der Halter und Position im Gehäuse bleiben bis zur Gehäuseentwicklung offen.
 
-Unterstützt werden Alkaline-AA, NiMH-AA und AA-Formate mit eigenem, geregeltem 1,5-V-Ausgang, sofern für den Serienbetrieb geeignet. Ungeschützte Lithium-Ionen- und 14500-Zellen sind nicht zulässig. Der Eingangsschutz muss vorhersehbare Fehlbestückungen, insbesondere bis 16,8 V aus vier Li-Ionen-Zellen, ohne gefährliche Auswirkungen beherrschen; 24 V bleibt ein zu untersuchendes Zusatzentwicklungsziel.
+Unterstützt werden Alkaline-AA, NiMH-AA und AA-Formate mit eigenem, geregeltem 1,5-V-Ausgang, sofern für den Serienbetrieb geeignet. Ungeschützte Lithium-Ionen- und 14500-Zellen sind nicht zulässig. Der Eingangsschutz muss vorhersehbare Fehlbestückungen, insbesondere bis mindestens 25,2 V aus sechs vollständig geladenen 4,2-V-Li-Ionen-Zellen, ohne gefährliche Auswirkungen beherrschen. Die bisherige 24-V-Zusatzprüfung liegt damit innerhalb des neuen Fehlbestückungsbereichs; erforderliche zusätzliche Spannungsreserve und Prüfgrenzen bleiben zu qualifizieren.
 
 Variante A (priorisierte Kombination PC-USB + Zusatz-USB + Batterie) ist funktional bevorzugt, aber nicht entschieden. Varianten B (zwei USB-Quellen, Batterie nur alternativ) und C (einfache automatische Umschaltung) bleiben Vergleichsvarianten. Gewöhnliche Dioden-ODER- oder MUX-Schaltungen dürfen nicht als Stromaddition ausgegeben werden, solange Stromteilung und Rückspeisung nicht nachgewiesen sind.
 
@@ -69,7 +69,7 @@ Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwares
 - Die priorisierte Leistungsaddition aller drei Quellen ist funktional verbindlich; eine reine Quellenumschaltung erfüllt die Anforderung nicht.
 - Priorität: USB-Daten vor USB-Strom vor Batterie; möglichst konfigurierbar, Batterieunterstützung möglichst deaktivierbar.
 - Beide USB-Eingänge werden hardwareseitig für 5 V/3 A dimensioniert, ohne USB-PD; tatsächliche Stromentnahme wird nach USB-Freigabe begrenzt. Zentrale Versorgung: 3,3 V/2 A Dauerstrom plus Transientenreserve.
-- Keine manuelle Auswahl der Batteriechemie. Einzelzellüberwachung aller vier AA-Zellen ist bevorzugt. Zwei bedrahtete 10-kΩ-NTCs, optional vier, mit hardwareseitiger Temperaturabschaltung und Sensordefekterkennung.
+- Keine manuelle Auswahl der Batteriechemie. Einzelzellüberwachung aller sechs AA-Zellen ist bevorzugt. Zwei bedrahtete 10-kΩ-NTCs, optional vier, mit hardwareseitiger Temperaturabschaltung und Sensordefekterkennung.
 - Adaptive Reduzierung der Batteriebelastung, Spannungs-/Strommessung aller drei Quellen und hardwareseitig verriegelte Sicherheitsabschaltung mit bewusstem Aus-/Wiedereinschalten sind erforderlich beziehungsweise zu qualifizieren.
 - Batteriehalter zählt zum 75-EUR-Kostenrahmen, Batterien und Powerbank nicht. Bluetooth bleibt im Batteriebetrieb verfügbar; Recovery erfolgt ausschließlich über USB.
 

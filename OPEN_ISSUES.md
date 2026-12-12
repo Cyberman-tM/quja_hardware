@@ -286,3 +286,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     USB-Freigabe/Suspend, Frontend-Rückstromschutz und 6S-SOA/Transienten.
     Keine Simulation, Bestellung, MPN-/Architekturfreigabe oder reale
     Lithium-Fehlbestückung.
+
+31. M05 Einzelzellenentwurf Stufe 4 12.12.2026: Der konkrete Entwurf liegt in
+    `M05-REGELZELLE-ENTWURF-R6.md` und `m05-regelzelle-test/`. Die Originale
+    von Claude und Zenode sind unverändert unter `reviews/` archiviert.
+    TPS62933/INA186A1-Herstellerartefakte wurden beschafft und klassifiziert,
+    aber nicht ausgeführt. Offen bleiben USB-C-Sink-/Suspend-Nachweis,
+    äußere PFM-Schleifenstabilität, 40-mV-Totzone, Rückstrom/Prebias der
+    LM74702-Ausgangssperre, OVP-/EN-Timing, konkrete LCSC/JLC-Lagerpreise und
+    alle Hardwaretests. Dies ist keine Funktions- oder Architekturfreigabe.

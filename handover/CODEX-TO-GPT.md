@@ -236,3 +236,29 @@ aus.
 - Keine Änderung an REQUIREMENTS, Layout, Firmware, A1, Gehäuse oder
   Architektur; keine Bestellung und kein GPT-Export. Nach diesem Bericht
   endet das Arbeitspaket zur gemeinsamen Bewertung.
+
+## M05 – Stufe 4 Einzelzellen-Schaltungsentwurf – 12.12.2026
+
+- `origin/main` wurde vor Beginn per Fast-Forward eingelesen. Der Arbeitsstand
+  enthält jetzt den konkreten Entwurf in `M05-REGELZELLE-ENTWURF-R6.md` und
+  das separate Projekt `m05-regelzelle-test/` mit SVG-Schaltplan, Netz-/Pinliste
+  und Modellcheck.
+- Die beiden bereitgestellten Originale wurden unverändert archiviert:
+  `reviews/M05-USB-SPEZIFIKATION-CLAUDE-R6.md` (SHA-256
+  `492B97C446D47D9AE667827FB54EDE0B3ED4A5EFE34E4B3F9A88BFE53CD9E162`) und
+  `reviews/M05-REGELZELLE-ZENODE-RECHERCHE-R6.md` (SHA-256
+  `57F68BE9A189C9CC0057391C4B2FEB9DC997F106863A36B0B775987CFA26B571`).
+- Entworfen ist eine USB-Datenzelle `TPS25947 → 20 mΩ → TPS62933 PFM` mit
+  `INA186A1`, positiver FB-Injektion, definiertem DC-Pfad, Clamp/Anti-Windup,
+  `TLV70333`-Analogversorgung, OVP-Kill und `LM74702-Q1`-Ausgangssperre.
+  Die USB-Sink-Schnittstelle bleibt offen; keine 100-mA-/500-mA-Freigabe wird
+  behauptet.
+- TI-Modelle für TPS62933/TPS62933P und INA186A1 wurden beschafft und
+  klassifiziert, jedoch nicht ausgeführt. Verfügbarkeit der MPNs/Modelle ist
+  belegt; aktuelle LCSC/JLC-Lager-/Preisstaffeln sind nicht belastbar bestätigt
+  und als offen ausgewiesen. Keine Simulation, Bestellung, Layout-, Firmware-,
+  A1- oder Architekturänderung.
+- Die bestätigte Einordnung „100-mA-USB-Tastaturbetrieb ohne Zusatzquelle“ ist
+  als gewünschtes Entwicklungsziel, nicht als zwingende Anforderung, in
+  `REQUIREMENTS.md` und `DECISIONS.md` festgehalten. Nach Commit/Push endet
+  dieses Paket zur gemeinsamen Bewertung; Funktionssimulation erst danach.

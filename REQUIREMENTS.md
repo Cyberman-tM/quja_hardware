@@ -38,6 +38,16 @@ Verbindlich sind je Eingang Strombegrenzung, Kurzschluss-/Überlastschutz, Rück
 
 USB-C-Stromankündigung, Vor-/Nach-Enumeration, Suspend, Hubs, Kabelabfall, Powerbank-Abschaltung und Quellenverlust während SD-Schreibvorgängen werden berücksichtigt. USB-PD wird nicht verwendet.
 
+Als gewünschtes Entwicklungsziel soll die Tastatur als reine USB-Tastatur mit
+der vom USB-Host erlaubten 100-mA-Defaultversorgung kontinuierlich anlaufen
+und arbeiten können, ohne eine zusätzliche Quelle vorauszusetzen. Dies ist
+keine zwingende Produktanforderung und rechtfertigt keine unverhältnismäßige
+Zusatzkomplexität. USB-konformer Start, Enumeration und Suspend bleiben
+verbindlich; ein USB-Power-only-Eingang soll an üblichen Ladegeräten und
+Powerbanks funktionieren. Eine pauschale 500-mA-Freigabe oder allgemeine
+USB-PSD-Anwendbarkeit wird nicht behauptet und ist port-/gerätebezogen zu
+klären.
+
 Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwareseitig freigeben/abschalten und den unabhängigen Recovery-Start wählen; er führt nicht den Laststrom. Schnelles OFF→RECOVERY muss auch bei geladenen Kondensatoren einen definierten Reset/Startmodus erzeugen. DPDT ist bevorzugt, geeignete DP3T-Schalter mit unbeschaltetem Mittelkontakt sind zulässig. Haupt- und WLAN-Schalter werden seitlich, der Bluetooth-Taster oben separat, kabelgebunden, lösbar und einzeln austauschbar montiert. Eigene 3D-gedruckte Halterungen und dekorative Kappen sind vorgesehen; zusätzliche Platinen sind nur bei technischem Bedarf zulässig. RECOVERY läuft ausschließlich über USB und deaktiviert Bluetooth und WLAN. WLAN bleibt im reinen Batteriebetrieb deaktiviert. Der Bluetooth-Taster wird exklusiv nach Betätigungsdauer ausgewertet: kurz schaltet Bluetooth, 3 Sekunden startet Pairing, 10 Sekunden löscht Kopplungen. Die rote Bluetooth-LED zeigt deaktiviert durch Aus, aktiv/nicht verbunden durch langsames Blinken, Pairing durch schnelles Blinken und verbunden durch Dauerlicht. Bevorzugte Kandidaten sind G-Switch SK-23D07-Familie, C2848891 als Referenzkandidat mit längerem Betätiger, SK12D07-Familie und Omron B3F-4055 (LCSC C84931). TE MHS22304/MHS12204 bleiben Rückfalloptionen. JST-PH ist bevorzugt; der Verwechslungsschutz umfasst auch M06. Endgültige Bauteilauswahl, Beschaltung und Qualifikation bleiben offen.
 
 ## Leistungsmanagement und Audio

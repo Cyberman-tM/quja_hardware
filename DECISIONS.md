@@ -108,3 +108,16 @@ Review-Statusdatei.
 - Einwände/Abweichungen: Mechanische Anordnung, Halteraufteilung, Zellchemie, Wandler- und Schutzschaltung bleiben offen. 6,0–9,6 V sind nur illustrative Arbeitswerte; Fehlbestückung mit sechs 4,2-V-Zellen ergibt 25,2 V.
 - Entscheidung und Begründung: **Vorgeschlagen** – sechs AA in Reihe dienen vorläufig als elektrische Planungsbasis; dies ist keine Architektur-, Gehäuse-, Layout- oder Fertigungsfreigabe.
 - Erneute Betrachtung: nach Gehäuseentwurf, Batterie-/Schutzprüfung und Wandlerqualifikation.
+
+## D-R6-010 – USB-100-mA-Betrieb als Entwicklungsziel
+
+- Datum/Stand: 2026-12-12, M05 Stufe 4
+- Betroffene Module: M05, M07, M14
+- Status: **Vorgeschlagenes Entwicklungsziel**, keine zwingende
+  Produktanforderung und keine Architekturfreigabe.
+- Einordnung: Reiner USB-Tastaturbetrieb soll möglichst mit der erlaubten
+  100-mA-Defaultversorgung ohne Zusatzquelle anlaufen und arbeiten. USB-
+  konformer Start, Enumeration und Suspend bleiben verbindlich; USB-Power-only
+  soll mit üblichen Ladegeräten/Powerbanks funktionieren. 500-mA-Berechtigung
+  und PSD-Anwendbarkeit bleiben port-/gerätebezogene Prüfungen.
+- Nachweis: `REQUIREMENTS.md`, `M05-REGELZELLE-ENTWURF-R6.md`.

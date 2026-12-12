@@ -275,3 +275,14 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     nachgewiesen. LTC3789 ist für den breiten 6S-Eingang technisch geeignet,
     aber komplex und nicht als Auswahl bestätigt. Keine Architektur-, MPN-,
     Staffelungs-, Layout- oder Fertigungsentscheidung.
+
+30. M05 Regelzelle nach Claude, technische Vorprüfung 12.12.2026:
+    `M05-REGELZELLE-VORPRUEFUNG-R6.md` und das unveränderte Original unter
+    `reviews/M05-LEISTUNGSADDITION-KONZEPTE-CLAUDE-R6.md`. Die positive
+    FB-Injektion ist analytisch polaritätskonsistent; INA186A1, TPS62933-PFM,
+    20-mΩ-Shunt und eine Fehlerverstärkerstruktur mit DC-Pfad sind prinzipiell
+    formulierbar. Nicht nachgewiesen bleiben PFM-Rückstrom bei fremdgehaltenem
+    Bus, äußere Schleifenstabilität, Kaltstart/Inrush, Analogversorgung,
+    USB-Freigabe/Suspend, Frontend-Rückstromschutz und 6S-SOA/Transienten.
+    Keine Simulation, Bestellung, MPN-/Architekturfreigabe oder reale
+    Lithium-Fehlbestückung.

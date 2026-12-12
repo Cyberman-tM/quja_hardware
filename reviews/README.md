@@ -12,4 +12,5 @@ Aktuelle R6-Dokumente:
 - [CLAUDE-REVIEW-R6.md](CLAUDE-REVIEW-R6.md) – ursprünglicher unabhängiger Reviewbericht, unverändert übernommen.
 - [CLAUDE-REVIEW-R6-RESPONSE.md](CLAUDE-REVIEW-R6-RESPONSE.md) – Erwiderung auf ChatGPTs Stellungnahme, unverändert übernommen.
 - [CLAUDE-REVIEW-R6-STATUS.md](CLAUDE-REVIEW-R6-STATUS.md) – Bearbeitungsstatus; keine Befunde werden dadurch technisch bewertet oder bestätigt.
+- [M05-LEISTUNGSADDITION-KONZEPTE-CLAUDE-R6.md](M05-LEISTUNGSADDITION-KONZEPTE-CLAUDE-R6.md) – unveränderte Claude-Konzeptstudie zur M05-Regelzelle; Konzeptstatus, keine Freigabe.
 

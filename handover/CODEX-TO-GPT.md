@@ -204,3 +204,35 @@ aus.
 - Offene Folgepunkte: konkrete microSD-Karten, NFC-Modulrevision/VANT,
   M07-Treiber/Piezo, M10-Load-Switch, M14-Versorgung/GPIO, Worst-Case-
   Toleranz-/Ripple-/Kontaktabfallbudget und reale Lastprofile.
+
+## M05 – Stufe 3 Regelzelle nach Claude – 12.12.2026
+
+- Der lokale Stand wurde per Fast-Forward auf `origin/main` aktualisiert.
+- Die von Claude bereitgestellte Originalstudie wurde unverändert unter
+  `reviews/M05-LEISTUNGSADDITION-KONZEPTE-CLAUDE-R6.md` archiviert. SHA-256:
+  `ACBC782C1664DB64739848AED85657E9BD579607F8107D4FF8951692FC7225D3`.
+  Herkunft, Konzeptstatus und die getrennte Vorprüfung sind in `reviews/README.md`
+  und `reviews/CLAUDE-REVIEW-R6-STATUS.md` verlinkt.
+- Der Vorprüfbericht liegt unter `M05-REGELZELLE-VORPRUEFUNG-R6.md`. Geprüft
+  wurden TPS62933 (PFM), INA186A1, 20-mΩ-Shunt, FB-Knotengleichung,
+  Injektionspolarität, definierter DC-Pfad des Fehlerverstärkers,
+  Sättigung/Anti-Windup, Kaltstart, Prebias, EN/VIN-Ausfall, Hiccup/OVP,
+  getrennte Eingangs-/Ausgangs-/Hilfsströme und ein begrenzter Einzelzellen-
+  Prüfplan. Die positive FB-Injektion ist analytisch konsistent; das ist kein
+  Regelungs-, Rückstrom-, USB- oder Hardware-Nachweis.
+- TI stellt TPS62933/TPS62933P-PSpice-Modelle und ein INA186A1-PSpice-Modell
+  bereit. Sie wurden in diesem Paket nicht heruntergeladen, konvertiert oder
+  ausgeführt; keine Simulation wurde durchgeführt. Rückstrom bei extern
+  gehaltenem Bus, äußere Schleifenstabilität, Analogversorgung/Inrush,
+  Frontend-Rückstromschutz, USB-Suspend/Freigabe und 6S-25,2-V-SOA bleiben
+  offen.
+- Stufe-2-Korrektur: Der Herstellerabgleich korrigiert die MPN-Aussage. Das
+  TI-Datenblatt führt TPS62130/TPS62130A als einstellbare Variante, TPS62132
+  als fest 3,3 V und TPS62133 als fest 5,0 V. Die frühere 3,3-V-Zuordnung zu
+  TPS62133 wird daher nicht als Herstellerbefund übernommen; der Bericht
+  `M05-CVCC-SCHALTREGLER-RECHERCHE-R6.md` ist entsprechend korrigiert. Die
+  konservativen Staffelreserven lauten nun 116,25/82,5/15 mV für 150 mV und
+  66,5/33/−34 mV für 100 mV bei ±0,5/1/2 %.
+- Keine Änderung an REQUIREMENTS, Layout, Firmware, A1, Gehäuse oder
+  Architektur; keine Bestellung und kein GPT-Export. Nach diesem Bericht
+  endet das Arbeitspaket zur gemeinsamen Bewertung.

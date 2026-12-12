@@ -16,6 +16,7 @@ nicht als R6-Reviewquelle behandelt.
 | Untersuchen | Direkte Leistungsaddition auf der Verbraucherschiene, Versorgungsspannungsbudget (M05 Stufe 1) | In Bearbeitung/Arbeitsbericht erstellt | `M05-VERSORGUNGSSPANNUNGSBUDGET-R6.md` vergleicht zentrale Regelung, illustrative Staffelung und Mischvariante. Keine bestätigte Architektur; Folgeprüfung mit konkreten Modulen und Worst-Case-Daten erforderlich. |
 | Noch nicht bewertet | Claude-Gesamtreview und einzelne technische Befunde | Noch nicht bewertet | Die Originalquellen liegen jetzt vor. Die gemeinsame Bewertung mit dem Nutzer steht noch aus. |
 | Noch nicht bewertet | Erwiderung auf ChatGPTs Stellungnahme | Noch nicht bewertet | Als Stellungnahme vollständig abgelegt; keine daraus abgeleitete technische Entscheidung. |
+| Untersuchen | Claude-Konzeptstudie zur M05-Regelzelle | Vorprüfung abgeschlossen, Nachweise offen | Original unverändert archiviert; `M05-REGELZELLE-VORPRUEFUNG-R6.md` prüft nur Polarität, Datenblattgrenzen, Messrechnung und Testplan. Keine Simulation oder Architekturfreigabe. |
 
 Die Kategorien für spätere Einträge sind: **Übernehmen**, **Untersuchen**,
 **Diskutieren**, **Zurückweisen**, **Bereits bekannt** und **Noch nicht

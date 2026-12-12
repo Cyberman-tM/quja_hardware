@@ -26,10 +26,11 @@ Die folgenden Sollwerte bleiben rein illustrativ:
 
 | Staffel | nominale Nachbarlücke | garantierte Lücke bei ±0,5 % | bei ±1 % | bei ±2 % |
 |---|---:|---:|---:|---:|
-| 3,15 / 3,30 / 3,45 V | 150 mV | 117,8 mV | 85,5 mV | 21,0 mV |
-| 3,20 / 3,30 / 3,40 V | 100 mV | 67,5 mV | 35,0 mV | −30,0 mV |
+| 3,15 / 3,30 / 3,45 V | 150 mV | 116,25 mV | 82,5 mV | 15,0 mV |
+| 3,20 / 3,30 / 3,40 V | 100 mV | 66,5 mV | 33,0 mV | −34,0 mV |
 
-Berechnung: `V_LOW · (1−t) − V_HIGH · (1+t)`. Eine negative Zahl bedeutet,
+Berechnung konservativ über beide Nachbarpaare: `V_high · (1−t) − V_low · (1+t)`,
+jeweils mit dem ungünstigeren Paar. Eine negative Zahl bedeutet,
 dass Bauteiltoleranzen allein die Prioritätsreihenfolge überdecken können;
 Ripple, Lastsprung, Quellenwechsel, Kabel-/Kontaktabfall und Rückstrompfad
 sind darin noch nicht enthalten. Bei einem 3,0–3,6-V-Versorgungsfenster des
@@ -46,9 +47,9 @@ Rückspeisung und die gemeinsame Lastregelung.
 | Kandidat / Pfad | Herstellerdaten und CV/CC-Befund | Rückstrom, Prebias, Eingangslimit | 6S-/USB-Eignung und Ausschlussrisiken |
 |---|---|---|---|
 | **MPS MP2110** – USB, Einzelchip | 3,3–5,4 V kontinuierlicher Eingang, 0,6–5 V einstellbarer Ausgang, bis 3 A; programmierbare durchschnittliche Eingangsstrombegrenzung 0,3–3 A. Datenblatt Rev. 1.11, S. 1, 3, 10. Das Datenblatt beschreibt bei ausgelöstem Eingangslimit ein Halten des Ausgangsstroms bis zur Thermikabschaltung; das ist der beste direkte USB-CV/CC-Arbeitskandidat, aber die 100-mA-Stufe liegt außerhalb. | Unabhängige Enable-Pins und OVP-Klemme sind belegt. Eine explizite, für den gemeinsamen Bus ausreichende Rückstromsperre bei ausgeschaltetem/fehlendem Eingang und ein vollständiger Prebias-Nachweis wurden in den geprüften Herstellerseiten nicht belegt; externe Rückstromsperre erforderlich, falls nicht im vollständigen Datenblatt nachgewiesen. | **USB-Kandidat**, nicht für die 6S-Batterie: kontinuierliche Eingangsspannung endet bei 5,4 V, 12 V nur transient. 5-V-zu-3,3/3,4-V-Betrieb muss mit Kabelabfall und 100-%-Duty-Cycle qualifiziert werden. QFN-14, externe Induktivität/Kondensatoren/RSET. |
-| **TPS62133RGTR + MAX17613AATP+T** – USB, Zweichip | Bestehender Arbeitskandidat. TPS62133: einstellbarer Buck, 3–17 V Eingang, 0,9–6 V Ausgang, 3-A-Klasse. MAX17613A: programmierbare 0,15–3-A-Grenze im Continuous-Modus, OV/UV, Enable und Rückstromsperre. Der Verbund trennt CV und CC; 100 mA bleibt außerhalb des MAX17613A-Bereichs. | MAX17613A ist für Continuous/Autoretry/Latchoff dokumentiert; die Auslegung muss prüfen, ob der Begrenzer hinter dem CV-Regler bei Prebias und Bus-Überspannung stabil bleibt. Der zuvor dokumentierte Einwand bleibt: bei 4,0/4,3 V Bus liegt die Mindestversorgung des MAX17613A problematisch nahe bzw. darunter. | **USB-Arbeitskandidat**, kein 6S-Direktpfad. 5-V-Eingang, 4,6-V-Bus und Kabelabfall sind nicht zugesagt. 100 mA braucht separaten Low-Range-Pfad oder eigene Sense-Schleife. |
+| **TPS62130A + MAX17613AATP+T** – USB, Zweichip | Korrigierter Herstellerabgleich: TPS62130/TPS62130A ist die einstellbare 3–17-V-/0,9–6-V-/3-A-Buckvariante; TPS62132 ist fest 3,3 V, TPS62133 fest 5,0 V. MAX17613A: programmierbare 0,15–3-A-Grenze im Continuous-Modus, OV/UV, Enable und Rückstromsperre. Der Verbund trennt CV und CC; 100 mA bleibt außerhalb des MAX17613A-Bereichs. | MAX17613A ist für Continuous/Autoretry/Latchoff dokumentiert; die Auslegung muss prüfen, ob der Begrenzer hinter dem CV-Regler bei Prebias und Bus-Überspannung stabil bleibt. Der zuvor dokumentierte Einwand bleibt: bei 4,0/4,3 V Bus liegt die Mindestversorgung des MAX17613A problematisch nahe bzw. darunter. | **USB-Arbeitskandidat**, kein 6S-Direktpfad. 5-V-Eingang, 4,6-V-Bus und Kabelabfall sind nicht zugesagt. 100 mA braucht separaten Low-Range-Pfad oder eigene Sense-Schleife. |
 | **LTC3789** mit externer Leistungshalbleiterstufe – 6S-Batterie bzw. breiter Eingang | 4–38 V Buck-Boost-Controller; externer Sense-Widerstand programmiert Eingangs- oder Ausgangsstromlimit. Datenblatt, Rev. C, S. 1 und 16. CV plus begrenzter Strom ist möglich, aber die Regelung und vier Schalter sind extern. | Hersteller dokumentiert „no reverse current during start-up“; Abschaltzustand, fremdgespeister Ausgang und Rückstrom im laufenden Betrieb müssen mit der konkreten MOSFET-/Treiberbeschaltung separat nachgewiesen werden. Kein integrierter USB-CC-Handshake. | **Batterie-/breiter Eingangs-Kandidat** und 25,2-V-Schutzpfad mit ausreichender Nennspannung, aber deutlich komplexer, größer und kosten-/layoutkritischer. Kein fertiger 3-A-USB-Pfad. |
-| **TPS62133 + externer Stromregler/Ideal-Diode** – USB | Effizienter CV-Buck plus getrennte Strommessung und Rückstromsperre. Der TPS62133-interne Schalterstromschutz ist kein frei programmierter kontinuierlicher Eingangs-CC-Regler. Ein Zusatzregler muss USB-Eingangsstrom, nicht nur Ausgangsstrom, erfassen. | MAX17613A bleibt dafür die bereits untersuchte Variante; eine Ideal-Diode allein begrenzt keinen Strom. Prebias, Ausgang oberhalb Sollwert und Abschalten bei fehlendem Eingang bleiben Prüfstandsfragen. | **Minimaler realistischer Verbund**, aber 100 mA, 4,6 V/3 A und Kabelabfall bleiben offen; keine neue Auswahl getroffen. |
+| **TPS62130A + externer Stromregler/Ideal-Diode** – USB | Effizienter einstellbarer CV-Buck plus getrennte Strommessung und Rückstromsperre. Die interne Schalterstrombegrenzung ist kein frei programmierter kontinuierlicher Eingangs-CC-Regler. Ein Zusatzregler muss USB-Eingangsstrom, nicht nur Ausgangsstrom, erfassen. | MAX17613A bleibt dafür die bereits untersuchte Variante; eine Ideal-Diode allein begrenzt keinen Strom. Prebias, Ausgang oberhalb Sollwert und Abschalten bei fehlendem Eingang bleiben Prüfstandsfragen. | **Minimaler realistischer Verbund**, aber 100 mA, 4,6 V/3 A und Kabelabfall bleiben offen; keine neue Auswahl getroffen. |
 | **LM61480-Q1 bzw. LM70660 mit externer CC-Schleife** – 6S-Batterie | Hochspannungs-Buckfamilien mit 36/42-V-Transientenfähigkeit und mehreren Ampere Ausgangsklasse; der Regler selbst bietet CV und Schalter-/Überstromschutz, aber keine projektbezogene kontinuierliche Eingangs-CC-Regelung. | Rückstrom, Prebias und externes CC-Regelverhalten hängen von der konkreten Topologie ab; die Datenblätter belegen nicht automatisch die geforderte Busfunktion. | **Nur Architekturbaustein**, kein fertiger CV/CC-Nachweis. Attraktiv als 6S-Buck, falls ein externer Sense-/CC-/Rückstromblock zulässig ist; wegen 25,2-V-Fehlbestückung ist die komplette SOA trotzdem zu prüfen. |
 
 ## Begründete Ausschlüsse und Einordnung
@@ -72,8 +73,9 @@ Rückspeisung und die gemeinsame Lastregelung.
 ## Vorläufiges Ergebnis
 
 Für die USB-Pfade ist der **MP2110** der kompakte neue Arbeitskandidat für
-programmierbare Eingangsstrombegrenzung ab etwa 0,3 A; der **TPS62133 +
-MAX17613A**-Verbund bleibt der besser dokumentierte, aber komplexere
+programmierbare Eingangsstrombegrenzung ab etwa 0,3 A; der **TPS62130A +
+MAX17613A**-Verbund bleibt der
+besser dokumentierte, aber komplexere
 CV/Continuous-CC-Kandidat ab 0,15 A. Beide benötigen einen Nachweis des
 Rückstrom- und Prebias-Verhaltens und lösen 100 mA nicht ohne Zusatzbereich.
 
@@ -109,7 +111,8 @@ belastbare Werte erhoben.
 
 - [MPS MP2110 Produktseite](https://www.monolithicpower.com/en/products/power-management/mp2110.html) – kontinuierlicher Eingang 3,3–5,4 V, 3 A, programmierbares Eingangslimit.
 - [MPS MP2110 Datenblatt Rev. 1.11](https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP2110/document_id/872) – S. 1, 3, 8, 10; CC-/Limit-/Enable-/OVP-Angaben.
-- [TI TPS62133 Datenblatt](https://www.ti.com/lit/ds/symlink/tps62133.pdf) – bestehender Kandidat, genaue Revision im vorhandenen `M05-EINSPEISEPFAD-RECHERCHE-R6.md`.
+- [TI TPS6213x Datenblatt Rev. F](https://www.ti.com/lit/ds/symlink/tps62133.pdf) – S. 3/5: TPS62130/TPS62130A einstellbar, TPS62133 fest 5,0 V; die konkrete Bestellvariante muss gegen die gewünschte Ausgangsspannung geprüft werden.
+- [TI TPS62130 Produktseite](https://www.ti.com/product/TPS62130) – einstellbare Variante und TPS62130EVM.
 - [ADI MAX17613A/B/C Datenblatt](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17613A-MAX17613C.pdf) – bestehender Continuous-Current-Limit-Kandidat; genaue Revision im vorhandenen M05-Bericht.
 - [ADI LTC3789 Datenblatt Rev. C](https://www.analog.com/media/en/technical-documentation/data-sheets/3789fc.pdf) – S. 1 und 16; 4–38 V, Eingangs-/Ausgangsstromlimit, Start-Rückstromverhalten.
 - [TI LM61480-Q1 Produktseite](https://www.ti.com/product/LM61480-Q1) – 3–36 V und 42-V-Transientenklasse; keine automatische CC-Freigabe ableiten.

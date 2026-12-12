@@ -284,3 +284,11 @@ aus.
   Protokoll-/Suspendfreigabe, keine Thermik/SOA-/Toleranzfreigabe, keine
   Bestellung. M05-ERGEBNIS und OPEN_ISSUES sind gezielt ergänzt. Stop zur
   gemeinsamen Bewertung.
+- M05 Stufe 6a: PSpice for TI ist lokal nicht installiert; der ausschließlich
+  geforderte verschlüsselte TPS62933-Herstellerlauf konnte nicht beginnen.
+  Es wurden kein ngspice-Lauf, kein TPS62933P, kein Ersatzmodell und keine
+  Schaltungsänderung verwendet. Der Status steht in
+  `M05-REGELZELLE-STUFE6A-STATUS-R6.md`. Nutzeraktion: auf der offiziellen
+  [TI-PSpice-for-TI-Seite](https://www.ti.com/tool/PSPICE-FOR-TI) über
+  **Request** mit myTI anfordern, Installer/Access Key ausführen und PSpice
+  for TI einmal starten. Danach kann der Herstellerlauf fortgesetzt werden.

@@ -305,3 +305,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     PFM-Schleifenstabilität, Prebias/Inrush, USB-C-Freigabe/Suspend,
     Ausgangssperre unter realen Toleranzen, Thermik/SOA, OVP-Latch und reale
     Messungen bleiben offen. Keine Architekturentscheidung oder Freigabe.
+
+33. M05 Stufe 6a 12.12.2026: Der ausschließlich geforderte TPS62933-
+    Herstellerlauf ist blockiert, weil PSpice for TI lokal nicht installiert
+    ist und das verschlüsselte `SLUM790`-Modell nicht in ngspice ausgeführt
+    werden darf. Keine Ersatzmodelle, kein TPS62933P und keine alternative
+    Reglersimulation verwendet. Nutzer muss PSpice for TI über TI/myTI
+    anfordern, installieren und einmal starten; danach kann der isolierte
+    Herstellerlauf fortgesetzt werden. Details:
+    `M05-REGELZELLE-STUFE6A-STATUS-R6.md`.

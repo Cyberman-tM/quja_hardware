@@ -1,0 +1,22 @@
+Warning: no graphics interface!
+ You may use command 'gnuplot'
+ if GnuPlot is installed.
+ngspice 1 -> ngspice 1 -> ngspice 2 -> Warning: singular matrix:  check nodes xu1.x_u11.e_abm2_int1 and b.xu1.x_u11.be_abm2#branch
+
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check nodes xu1.x_u10_u859.e_abm4_int1 and b.xu1.x_u10_u859.be_abm4#branch
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check nodes xu1.x_u10_u859.e_abm2_int1 and b.xu1.x_u10_u859.be_abm2#branch
+
+Warning: singular matrix:  check nodes xu1.x_u10_u859.e_abm2_int1 and b.xu1.x_u10_u859.be_abm2#branch
+
+Warning: singular matrix:  check nodes xu1.x_u10_u859.e_abm2_int1 and b.xu1.x_u10_u859.be_abm2#branch
+
+Warning: singular matrix:  check nodes xu1.x_u10_u859.e_abm2_int1 and b.xu1.x_u10_u859.be_abm2#branch
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started

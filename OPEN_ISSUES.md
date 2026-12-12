@@ -324,3 +324,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     nicht ausgeführt. Kein geeigneter Kandidat nachgewiesen; keine
     Reglerauswahl, kein Schaltplan und keine Architekturänderung.
     Details: `M05-REGELZELLE-STUFE6B-STATUS-R6.md`.
+
+35. M05 Stufe 6c 12.12.2026: `ngbehavior=psa` ist bei Vorquellen-Setzung
+    tatsächlich aktiv; direkte/verschachtelte PSpice-IF-Tests und die isolierte
+    `ternary_fcn`-Schicht bestehen. Das originale unveränderte TPS62933P-Modell
+    lädt danach, erreicht aber in zwei zulässigen Versuchen keinen vollständigen
+    ngspice-Transientenlauf: zu kleiner Zeitschritt am internen `xu1.isample`
+    bzw. singuläre ABM-Initialisierung bei `STEADY_STATE=1`. Keine weitere
+    Modellumschreibung oder Modellvariante; Status BLOCKIERT. Details:
+    `M05-REGELZELLE-STUFE6C-STATUS-R6.md`.

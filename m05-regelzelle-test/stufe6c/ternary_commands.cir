@@ -1,0 +1,6 @@
+* Command file for the documented ternary_fcn fallback test.
+set ngbehavior=psa
+source m05-regelzelle-test/stufe6c/if_compat_ternary.cir
+run
+print v(true) v(nest)
+quit

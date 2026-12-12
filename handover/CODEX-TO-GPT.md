@@ -308,3 +308,19 @@ aus.
   `M05-REGELZELLE-STUFE6B-STATUS-R6.md` und
   `m05-regelzelle-test/stufe6b/`. Kein neuer Regelzellenschaltplan, keine
   Ersatzmodelle, keine Registrierung und keine proprietäre Software.
+
+## M05 – Stufe 6c: isolierter PSpice-Syntaxkompatibilitätstest – 12.12.2026
+
+- `set ngbehavior=psa` wurde vor `source` gesetzt und im ngspice-47-Log als
+  `Compatibility modes selected: ps a` nachgewiesen. Direkte und verschachtelte
+  PSpice-IF-Ausdrücke sowie eine isolierte `ternary_fcn`-Funktionsschicht liefen
+  fehlerfrei.
+- Das unveränderte originale TPS62933P-Modell aus `SLUM818` (SHA-256
+  `35B9B0D36FE5E08FF413230C1CFAE13E8741E7DCCFC2806619D57F059582ABEC`) wurde
+  danach in zwei und nur zwei substantiellen Versuchen geladen. Beide Läufe
+  scheiterten ohne abgeschlossenen Transientenlauf: zuerst an zu kleinem
+  Zeitschritt am internen `xu1.isample`, danach trotz `STEADY_STATE=1` an
+  internen singulären ABM-Knoten.
+- Status **BLOCKIERT**. Keine weiteren Modellläufe, keine Modelländerung,
+  kein Ersatzmodell und keine Schaltungs-/Architekturänderung. Details:
+  `M05-REGELZELLE-STUFE6C-STATUS-R6.md`.

@@ -1,0 +1,28 @@
+* Second and final original TI TPS62933P manufacturer-model attempt.
+* Uses the model's documented STEADY_STATE parameter; model text is unchanged.
+.title TI TPS62933P manufacturer reference steady-state smoke test, 5 V to nominal 3.3 V
+.include m05-regelzelle-test/stufe6c/vendor_extract/TPS62933P_PSPICE_TRANS/TPS62933P_TRANS.lib
+.options method=gear reltol=1e-3 abstol=1e-12 vntol=1e-6
+
+V_IN VIN 0 5
+V_EN EN 0 5
+C_IN VIN 0 10u
+C_BST BST SW 100n
+R_RT RT 0 22.2k
+L_OUT SW VOUT 6.8u IC=0.3
+C_OUT VOUT 0 22u IC=3.3
+R_LOAD VOUT 0 11
+R_FBT VOUT FB 31.6k
+R_FBB FB 0 10k
+R_PG VPG 0 100k
+V_PG VPG 0 5
+XU1 BST EN FB 0 PG RT SW VIN TPS62933P_TRANS PARAMS: STEADY_STATE=1
+
+.tran 100n 1m 0 100n
+.control
+run
+wrdata m05-regelzelle-test/stufe6c/tps62933p_ngspice_psa_steady.csv time v(VIN) v(EN) v(FB) v(SW) v(VOUT) v(PG) i(V_IN) v(VOUT)/11
+print v(VOUT) v(FB) v(VOUT)/11
+quit
+.endc
+.end

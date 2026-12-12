@@ -1,0 +1,7 @@
+* Command file for a pre-source compatibility-mode test.
+* The mode is set before source; no user/global .spiceinit is changed.
+set ngbehavior=psa
+source m05-regelzelle-test/stufe6c/if_compat_direct.cir
+run
+print v(true) v(nest)
+quit

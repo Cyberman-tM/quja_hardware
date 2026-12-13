@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "M05")(type "KiCad")(uri "${KIPRJMOD}/M05.kicad_sym")(options "")(descr "M05 review symbols"))
+)

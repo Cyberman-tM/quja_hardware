@@ -26,13 +26,19 @@ PATH, der absolute Aufruf funktioniert. Die Sandbox kann den KiCad-HKCU-
 Registry-Schlüssel nicht schreiben; für die endgültige Prüfung wurde deshalb
 der vorhandene CLI-Aufruf mit zusätzlichen Berechtigungen wiederholt.
 
-Die ERC-Prüfung ist in `m05-akku-powerpath-entwurf/M05-ERC.json` dokumentiert
-und endet mit **0 Verstößen**. Die verwendeten generischen Anschluss-Symbole
-sind ausdrücklich Interface-Platzhalter: alle noch nicht freigegebenen Pins
-sind als `no_connect` gekennzeichnet, während die logischen Netznamen und
-offenen Blöcke in `NETLIST.md` geführt werden. Das ist kein Nachweis einer
-fertigen Beschaltung. Insbesondere USB-Stromfreigabe/D+/D−, fail-safe
-NTC/THM-Latch, Pack-/PCM-/JST-PH-Grenzen, TPS63802-2-A-Nachweis und
+Der überarbeitete Teilschaltplan enthält 34 Bauteile, 58 exportierte Netze
+und 140 verbundene Pins. Der echte KiCad-Netzlistenexport liegt in
+`m05-akku-powerpath-entwurf/M05-netlist.xml`; zusätzlich wurde ein PDF für
+die Reviewgrundlage erzeugt. Die ERC-Prüfung in
+`m05-akku-powerpath-entwurf/M05-ERC.json` enthält **keine ERC-Fehler**, aber
+29 Warnungen „Label connected to only one pin“. Diese betreffen ausschließlich
+externe beziehungsweise noch als `TBD` markierte Gegenstellen und werden nicht
+unterdrückt. Die beiden INA3221-NC15/NC16-Pins bleiben als sichtbare
+`NC15`/`NC16`-Labels dokumentiert; es gibt keine pauschalen
+`no_connect`-Marker zur ERC-Beruhigung.
+Das ERC-Ergebnis ist damit ein Nachweis der verbundenen Entwurfsnetze, nicht
+eine Sicherheits- oder Fertigungsfreigabe. USB-Stromfreigabe/D+/D−,
+fail-safe NTC/THM-Latch, Pack-/PCM-/JST-PH-Grenzen, TPS63802-2-A-Nachweis und
 OFF/RECOVERY bleiben BLOCKIERT/TBD.
 
 ## 2. Vereinfachtes Schaltbild
@@ -49,8 +55,8 @@ J_PACK (−) ──────────────────────�
 J_NTC ── 10 kΩ NTC + Bias ── THM U2
 FAULT_LATCH / NTC_WINDOW ── Open-Drain THM-KILL ── THM
 
-U2 SYS ── SYS_SENSE ── VIN U4 TPS63802DLAR ── 3V3
-U4 L1 ── L ── L2; FB 560 kΩ / 100 kΩ; PG ── M01 PG input
+U2 SYS ── VIN U4 TPS63802DLAR ── L1 ── 3V3
+U4 FB: RFB1/RFB2 = 511 kΩ / 91 kΩ; PG ── M01 PG input
 
 U5 INA3221:
   CH1 = USB_IN_SENSE, CH2 = BAT_BIDIR_SENSE, CH3 = 3V3_LOAD_SENSE
@@ -69,17 +75,17 @@ U5 INA3221:
 | `USB_RUN_PERMIT` | M01/Hardware-Qualifikationslogik → U1 | darf erst nach gültigem USB-Zustand erhöhen; genaue Logik offen |
 | `CHGIN` | U2 pins 23,24 | 2,2 µF/16 V nach Referenz; Reverse-Boost wird nicht über diesen Eingang zugelassen |
 | `SYS` | U2 pins 15,16 → U4 VIN | PowerPath-Systemausgang; 2×10 µF/10 V nach U2-Referenz |
-| `BATT` | U2 pins 13,14 → Packschutz/Sense → Pack+ | LiFePO₄-1S; 10 µF nach Referenz; Pack-/PCM-Strom offen |
-| `THM` | U2 pin 11 | externer 10-kΩ-NTC an PVL; Hardware-Kill zieht bei Fehler low |
+| `BATT` | U2 pins 13,14 ← BAT_SENSE_SYS ← RSH2 ← Packschutz/Pack | LiFePO₄-1S; C_BATT 10 µF nach GND; Pack-/PCM-Strom und Verpolschutz offen |
+| `THM` | U2 pin 11 | NTC von THM nach GND; R_NTC_BIAS von PVL nach NTC_SENSE; Hardware-Kill zieht bei Fehler low |
 | `CHG_KILL_L` | NTC-Fenster, Pack-Präsenz, Latch → THM | fail-safe zu qualifizieren; MCU allein darf nicht freigeben |
 | `ENBST` | U2 pin 8 → definierter Low-Pull-down | Reverse Boost/OTG dauerhaft deaktiviert; kein Firmware-only-Zustand |
 | `VDD`/`PVL` | U2 pins 10/17 → je 2,2 µF | lokale Bypasskondensatoren nach Referenz |
 | `3V3` | U4 VOUT → M01/M03/M04/M06/M08/M09 | zentrale 3,3-V-Schiene; 2 A Dauer plus Transientenreserve bleibt Systemziel |
 | `3V3_EN` | Hardware-Enable → U4 pin 1 | definierter Aus-Zustand für OFF/Recovery; konkrete Schalterlogik offen |
 | `3V3_PG` | U4 pin 5 open drain → M01 | Pull-up erst auf gültigem 3,3-V-Netz; kein Power-Good-Nachweis für Packschutz |
-| `USB_IN_SENSE` | U5 channel 1 | Shunt vor PowerPath; positive Richtung zum System |
-| `BAT_BIDIR_SENSE` | U5 channel 2 | Shunt im Akkuweg; Vorzeichen trennt Laden und Entladen |
-| `3V3_LOAD_SENSE` | U5 channel 3 | Shunt am zentralen 3,3-V-Ausgang; Lastleistung getrennt erfassen |
+| `USB_IN_SENSE` | U5 channel 1 | RSH1 zwischen `USB_IN_PROTECTED` und `USB_SENSE_AFTER_SHUNT`; positive Arbeitsrichtung zur Last |
+| `BAT_BIDIR_SENSE` | U5 channel 2 | RSH2 zwischen Packschutz und BATT; Arbeitsvorzeichen dokumentiert, Polarität/Position vor Layout offen |
+| `3V3_LOAD_SENSE` | U5 channel 3 | RSH3 zwischen 3V3-Reglerausgang und Last; Regelungs-/Messbeeinflussung offen |
 
 ## 4. Pin- und Referenzbeschaltung
 
@@ -119,7 +125,7 @@ JST-PH-Strom darf nicht durch diesen Referenzwert erzwungen werden.
 | 1 | EN | `3V3_EN`, nicht floating; Hardware-Aus-Zustand |
 | 2 | MODE | LOW für PFM/Power-Save als Arbeitsannahme; PWM-Vergleich offen |
 | 3 | AGND | Analogmasse, sternnah an U4 |
-| 4 | FB | Teiler `R_TOP=560 kΩ` von 3V3, `R_BOT=100 kΩ` nach AGND; nominal 3,30 V |
+| 4 | FB | Teiler `R_TOP=511 kΩ` von 3V3, `R_BOT=91 kΩ` nach AGND; nominal 3,31 V nach TI Table 10-5 |
 | 5 | PG | Open-drain `3V3_PG`, Pull-up auf 3V3 |
 | 6 | VOUT | 3V3; Ausgangskondensatoren gemäß TI-Referenz |
 | 7 | L2 | eine Seite der 0,47-µH-Induktivität |
@@ -127,7 +133,7 @@ JST-PH-Strom darf nicht durch diesen Referenzwert erzwungen werden.
 | 9 | L1 | andere Seite der 0,47-µH-Induktivität |
 | 10 | VIN | `SYS`; Eingangsabblockung nahe U4 |
 
-Die Feedbackrechnung lautet `VOUT = 0,5 V × (1 + 560 kΩ/100 kΩ) = 3,30 V`
+Die Feedbackrechnung lautet `VOUT = 0,5 V × (1 + 511 kΩ/91 kΩ) = 3,31 V`
 nominal. TI nennt 2 A bei 3,3 V ab 2,3 V Eingang nach dem Start unter einer
 spezifischen Bedingung; daraus folgt keine garantierte M05-Worst-Case-Freigabe.
 Induktorsättigung, wirksame Kapazität, Thermik, UVLO und Lastsprung bleiben zu
@@ -137,7 +143,8 @@ prüfen.
 
 U5 wird als High-Side-Dreikanalmonitor mit I²C eingesetzt. `IN1+/IN1−` liegen
 am USB-Shunt, `IN2+/IN2−` am bidirektionalen Akku-Shunt und `IN3+/IN3−` am
-3V3-Lastshunt. Die Shuntpolaritäten sind im Netzlistenfile festgelegt. Die
+3V3-Lastshunt. Die Arbeitsvorzeichen und Shuntseiten sind im Netzlistenfile
+explizit markiert, aber noch nicht freigegeben. Die
 I²C-Adresse, Shuntwerte, Kelvinführung, ALERT-Leitungen und die Grenzwerte
 für kleine Ruheströme bleiben vor dem Layout zu qualifizieren. Der INA3221
 misst Laden und Entladen nur dann sinnvoll getrennt, wenn Vorzeichen,
@@ -171,10 +178,11 @@ Shuntposition und Offset geprüft sind.
 | U3 | MAX4906 oder funktional geeigneter D+/D−-Schalter | Referenzhinweis aus EV-Kit; MPN/Bestückbarkeit offen |
 | U4 | TPS63802DLAR / LCSC C2845237 | Primärkandidat, keine 2-A-Worst-Case-Zusage |
 | U5 | INA3221 | Messkandidat; Shunts/Kelvin/Adresse offen |
-| L1 | 0,47 µH, Strom-/Sättigungswert nach U4-Referenz und Lastfall | noch nicht ausgewählt |
+| L1 | 0,47 µH, `I_SAT ≥ 6 A`, niedriger DCR bevorzugt | noch nicht ausgewählt |
+| L2 | 0,47 µH am MAX77757, `I_SAT ≥ 6 A` | fehlte bisher; noch nicht ausgewählt |
 | C_SYS | 2×10 µF am U2 SYS plus lokale U4-Kapazität | DC-Bias/ESR qualifizieren |
 | C_BATT | 10 µF am U2 BATT | Pack-/Transientenfall qualifizieren |
-| R_FB | 560 kΩ / 100 kΩ, 1 % Arbeitswerte | nominal 3,30 V, Toleranz/Ripple offen |
+| R_FB | 511 kΩ / 91 kΩ, 1 % nach TI Table 10-5 | nominal 3,31 V, Toleranz/Ripple offen |
 | NTC | bedrahteter 10-kΩ-NTC im Träger | Kennlinie/Toleranz/Sitz offen |
 | J_PACK | verpolungs-/codierter zweipoliger Packanschluss | JST-PH nur Kandidat; 2-A-Eignung offen |
 

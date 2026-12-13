@@ -341,3 +341,17 @@ Auftrag ausschließlich Arbeitspaket 1:
 - Entwurfsbericht, NETLIST.md, KiCad-Datei, ERC-/Netzlistenartefakte, Review-Bearbeitungsstatus, OPEN_ISSUES.md und CODEX-TO-GPT.md gezielt aktualisieren. Status bleibt BLOCKIERT für Freigabe. Keine Änderung von REQUIREMENTS/DECISIONS, keine Umsetzung von Claudes V1–V7, keine neue Bauteilrecherche, keine Simulation, kein PCB-Layout, keine Bestellung. Keine Sicherheitsfunktionen entfernen. Keine weiteren Arbeitspakete vorziehen. Commit/Push und STOP.
 
 Hinweise für spätere Pakete (jetzt nicht umsetzen): USB-MUX-Verzicht und anderer Strombegrenzer prüfen; Ladelatch nicht ohne Gleichwertigkeitsnachweis streichen, zweiter NTC auch bei Defekt fail-safe; bidirektionaler Verpolschutz auch bei aktivem Ladegerät prüfen; Recovery muss tatsächlich ohne Akkuenergie funktionieren; drei Messstellen USB/BAT/3V3 zunächst beibehalten, SYS-Messanforderung später anhand REQUIREMENTS klären; Timer nicht absichtlich umgehen. Keine erneute allgemeine Akku-/Controllerrecherche.
+
+Codex-Ergebnis AP1 13.12.2026: `origin/main` wurde vor Beginn per Fetch und
+Fast-Forward abgeglichen. Der Claude-Review bleibt unverändert; alle 35 IDs
+sind in `reviews/M05-AKKU-POWERPATH-CLAUDE-REVIEW-R6-STATUS.md` mit getrenntem
+technischem Bearbeitungsstand, Folgepaket und weiterhin offener Nutzerbewertung
+erfasst. F8/F9 und Dokumentkonsistenz wurden bearbeitet. Der KiCad-Teilschaltplan
+unter `m05-akku-powerpath-entwurf/` verwendet jetzt selbst erstellte Symbole
+mit 24 MAX77757-, 10 TPS63802- und 16 INA3221-Pins, 34 Bauteile, 58 Netze und
+140 verbundene Pins. `M05-netlist.xml`, `M05-ERC.json` und der PDF-Export liegen
+bei. ERC enthält keine Fehler, aber 29 nicht unterdrückte Ein-Pin-Labelwarnungen
+für externe/TBD-Gegenstellen. Keine pauschalen No-Connects zur ERC-Beruhigung;
+INA3221-NC15/NC16 bleiben als sichtbare NC-Labels dokumentiert. Status bleibt
+BLOCKIERT für Freigabe; keine Folgepakete, kein PCB-Layout, keine Simulation,
+keine Bestellung und keine Sicherheitsfreigabe.

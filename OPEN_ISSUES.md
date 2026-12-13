@@ -413,8 +413,18 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Worst-Case-2-A, OFF/RECOVERY und Mess-Shunts. Eine eigenständige KiCad-
     Schaltplandatei liegt jetzt unter
     `m05-akku-powerpath-entwurf/M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch`;
-    die offenen Interface-Pins sind bewusst als `no_connect` markiert. Die
-    ERC-Prüfung mit KiCad 10.0.8 endet mit 0 Verstößen und ist in
-    `m05-akku-powerpath-entwurf/M05-ERC.json` dokumentiert. Das beseitigt
-    keine der genannten technischen Blocker; es gibt weiterhin kein PCB-
-    Layout, keine Simulation, Bestellung oder Freigabe.
+    die offenen Gegenstellen sind als `TBD` markiert, nicht pauschal als
+    `no_connect`. Der echte KiCad-Netzlistenexport umfasst 34 Bauteile, 58
+    Netze und 140 verbundene Pins. ERC meldet keine Fehler, aber 29
+    Ein-Pin-Labelwarnungen an externen/TBD-Gegenstellen; diese wurden nicht
+    unterdrückt. Das beseitigt keine technischen Blocker; es gibt weiterhin
+    kein PCB-Layout, keine Simulation, Bestellung oder Freigabe.
+
+43. M05 Review-Nacharbeit Arbeitspaket 1 13.12.2026: Die 35 Claude-Befunde
+    sind in `reviews/M05-AKKU-POWERPATH-CLAUDE-REVIEW-R6-STATUS.md` getrennt
+    nach technischem Bearbeitungsstand und Nutzerbewertung erfasst. F8/F9 und
+    Dokumentkonsistenz wurden bearbeitet: THM-Richtung/NTC-Rückleiter,
+    BATT-Abblockung, Packschutz-/Shunt-TBDs, RFB 511/91 kΩ, L2 und historische
+    TPS63070-Angabe. Das Originalreview bleibt unverändert. Sicherheits-,
+    USB-, UVLO-, Latch-, Packstrom-, Thermik- und Recovery-Befunde bleiben
+    **Noch nicht bewertet/BLOCKIERT** und sind den Folgepaketen 2–5 zugeordnet.

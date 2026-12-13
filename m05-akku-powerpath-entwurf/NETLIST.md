@@ -1,6 +1,7 @@
 # M05 Akku-/PowerPath – vorläufige Netzliste
 
-Textuelle Netzliste für die spätere KiCad-Übertragung. Alle Bauteile sind
+Arbeitsnetzliste und Master für den KiCad-Review-Teilschaltplan
+`M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch`. Alle Bauteile sind
 Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 
 ## Bauteile
@@ -8,23 +9,30 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 | Ref | MPN/Kandidat | Funktion |
 |---|---|---|
 | J1 | USB-C receptacle, MPN TBD | gemeinsamer USB-Daten-/Eingang |
-| D1 | USB-ESD/TVS, MPN TBD | VBUS/CC/D+/D−-Schutz |
+| D1 | USB-ESD/TVS, MPN TBD | VBUS/CC/D+/D−-Schutz, Vierfach-Interface |
 | U1 | TPS25947, genaue Variante TBD | VBUS-eFuse, ILIM, Inrush, Default-USB-Stufe |
 | U2 | MAX77757HEFG360+ | LiFePO₄-1S PowerPath/Lader |
 | U3 | MAX4906 oder geeigneter DP/DM-MUX | BC1.2/ESP32-Datenpfad |
 | U4 | TPS63802DLAR | SYS→3V3 Buck-Boost |
 | U5 | INA3221 | USB/BAT/3V3 Messung |
 | J2 | Packanschluss, JST-PH nur Kandidat | geschützter 1S-Pack |
-| J3 | NTC-Stecker, MPN TBD | externer 10-kΩ-NTC im Träger |
-| Q1/U6 | Hardware-THM-Kill/NTC-Fenster, MPN TBD | fail-safe Ladesperre |
-| L1 | 0.47 µH, Sättigungsstrom TBD | U4-Induktivität |
-| RFB1/RFB2 | 560 kΩ / 100 kΩ, 1 % | U4 nominal 3.30 V |
+| F1 | Pack-Sicherung, Strom TBD | platinenseitige Absicherung offen |
+| Q2 | bidirektionaler Verpol-/Packschutz, MPN TBD | Schutzblock ausdrücklich offen |
+| J3 | NTC-Stecker, MPN TBD | externer 10-kΩ-NTC im Träger plus Rückleiter |
+| U6 | Hardware-THM-Kill/NTC-Fenster, MPN TBD | fail-safe Ladesperre, zweiter NTC offen |
+| L1 | 0.47 µH, `I_SAT ≥ 6 A` TBD | U4-Induktivität |
+| L2 | 0.47 µH, `I_SAT ≥ 6 A` TBD | MAX77757-Induktivität |
+| RFB1/RFB2 | 511 kΩ / 91 kΩ, 1 % | U4 nominal 3.31 V nach TI Table 10-5 |
+| R_NTC_BIAS | 10 kΩ, Kennlinie/Toleranz TBD | PVL → THM/NTC-Sense |
+| R_IFAST | 24.9 kΩ DNP/TBD | Pack-/Ladestrom erst qualifizieren |
+| R_ENBST_LOW | 100 kΩ TBD | ENBST sicher Low |
+| C1–C12 | Referenz- und U4-Kapazitäten | DC-Bias/ESR/Bestückung TBD |
 
 ## Netze
 
 ```text
 J1.VBUS -> D1.VBUS -> U1.IN
-U1.OUT -> USB_IN_PROTECTED -> U2.CHGIN(23,24)
+U1.OUT -> RSH1 -> USB_SENSE_AFTER_SHUNT -> U2.CHGIN(23,24)
 J1.CC1 -> U2.CC1(5)
 J1.CC2 -> U2.CC2(4)
 J1.D+ -> U3.COM_D+; U3.CHG_D+ -> U2.DP(6); U3.HOST_D+ -> M01_USB_D+
@@ -36,12 +44,15 @@ U2.BST(1) -- C_BST 0.1uF -- U2.LX(20,21)
 U2.LX(20,21) -- L_U2 0.47uH -- U2.SYS(15,16)
 U2.BYP(22) -- C_BYP 10uF || 22uF -- GND
 U2.SYS(15,16) -- C_SYS 2x10uF -- GND
-U2.BATT(13,14) -- C_BATT 10uF -- BAT_SENSE -- J2.PACK+
-J2.PACK- -> GND
+J2.PACK+ -> F1 -> Q2 (bidirektionaler Verpol-/Packschutz TBD) -> RSH2 -> BAT_SENSE_SYS -> U2.BATT(13,14)
+J2.PACK- -> Q2.PACK_GND; Rückführung/Verpolschutz nachzuweisen, nicht überbrückt
+Q2.REV_FAULT_TBD -> offene Hardware-Fehlerauswertung
+BAT_SENSE_SYS -- C_BATT 10uF -- GND
 U2.VDD(10) -- 2.2uF -- GND
 U2.PVL(17) -- 2.2uF -- GND
 U2.IFAST(12) -- 24.9k reference/DNP until pack current is set -- GND
-J3.NTC -> NTC_SENSE -> U2.THM(11); U2.PVL -> R_NTC_BIAS -> NTC_SENSE
+J3.NTC_SENSE -> NTC_SENSE -> U2.THM(11); J3.NTC_RETURN -> GND
+U2.PVL -> R_NTC_BIAS -> NTC_SENSE
 Q1/U6 open-drain CHG_KILL_L -> U2.THM(11)
 U2.ENBST(8) -> R_ENBST_LOW -> GND
 U2.STAT(3) -> M04/DEBUG_STAT (optional pull-up)
@@ -49,13 +60,24 @@ U2.STAT(3) -> M04/DEBUG_STAT (optional pull-up)
 U2.SYS -> U4.VIN(10); U4.GND(8), AGND(3) -> GND
 U4.EN(1) <- 3V3_EN; U4.MODE(2) -> GND (PFM working state)
 U4.L1(9) -- L_U4 0.47uH -- U4.L2(7)
-U4.VOUT(6) -> 3V3; U4.FB(4) <- RFB1/RFB2; U4.PG(5) -> 3V3_PG
+U4.VOUT(6) -> RSH3 -> 3V3; U4.FB(4) <- RFB1/RFB2; U4.PG(5) -> 3V3_PG
 
-U5.IN1+/IN1- -> USB_IN_SENSE+/-
-U5.IN2+/IN2- -> BAT_BIDIR_SENSE+/-
-U5.IN3+/IN3- -> 3V3_LOAD_SENSE+/-
+U5.IN1+/IN1- -> USB_IN_PROTECTED / USB_SENSE_AFTER_SHUNT (positive from source to load)
+U5.IN2+/IN2- -> BAT_SHUNT_PACK+ / BAT_SENSE_SYS (working sign convention; polarity TBD)
+U5.IN3+/IN3- -> 3V3 / 3V3_LOAD_SENSE+ (load-side sense; exact placement TBD)
 U5.SDA/SCL -> M01_I2C; U5.VS -> 3V3; U5.GND -> GND
 ```
+
+## KiCad-Abgleich
+
+Der KiCad-Teilschaltplan enthält 34 Bauteile, 58 exportierte Netze und 140
+verbundene Pins. Die `TBD`-/Fehler-/NC-Netze bleiben sichtbar; die beiden
+INA3221-NC15/NC16 sind als sichtbare NC-Labels dokumentiert; es gibt keine
+pauschalen No-Connect-Marker. `M05-netlist.xml` ist der unveränderte KiCad-
+Netzlistenexport. ERC meldet derzeit ausschließlich 29 Warnungen
+„Label connected to only one pin“ für externe/TBD-Schnittstellen; es wurden
+keine ERC-Fehler unterdrückt. Die Warnungen sind bis zur Festlegung der
+jeweiligen Gegenstelle erwartbar und kein Freigabenachweis.
 
 ## Default states
 

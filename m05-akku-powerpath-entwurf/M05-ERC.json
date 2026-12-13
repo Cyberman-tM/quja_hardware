@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-13T20:12:58",
+    "date": "2026-12-13T22:43:39",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -29,8 +29,444 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/bff29d29-ca20-51e0-9ba0-1ac0d1a9850e",
-            "violations": []
+            "uuid_path": "/8f52b7b2-4f42-5792-b4ff-dc1bc42eeaba",
+            "violations": [
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_SHIELD_TBD\"",
+                            "pos": {
+                                "x": 20.32,
+                                "y": 34.29
+                            },
+                            "uuid": "2ad227cd-b8fc-5527-8b7b-87a7f90f65e2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"PACK_ID_TBD\"",
+                            "pos": {
+                                "x": 20.32,
+                                "y": 142.24
+                            },
+                            "uuid": "d18313c7-c01a-5ee7-8399-9257a687b8a5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"NTC_SHIELD_TBD\"",
+                            "pos": {
+                                "x": 20.32,
+                                "y": 205.74
+                            },
+                            "uuid": "87a92d10-6a69-5a02-9484-4ba041b2cabb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"U1_NC10_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 29.21
+                            },
+                            "uuid": "942d71f3-719d-5186-8591-5d76a263146a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_PG_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 31.75
+                            },
+                            "uuid": "9e77e4f0-4650-5c11-b37c-81456e5f6fd8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_FAULT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 34.29
+                            },
+                            "uuid": "75804473-0f37-5558-af97-9c94c0a4d75b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_CT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 36.83
+                            },
+                            "uuid": "ac2508f8-1d32-53f8-890f-7b4336a08595"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_DVDT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 39.37
+                            },
+                            "uuid": "b71ab988-2519-5b94-b9bb-cb3a781545f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_RUN_PERMIT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 44.45
+                            },
+                            "uuid": "ecb45c2b-98c8-50d2-94bb-312f237d6587"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_ILIM_DEFAULT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 46.99
+                            },
+                            "uuid": "4f2af4ab-44c0-57b3-b5a2-043d470f2698"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M01_USB_D-\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 102.87
+                            },
+                            "uuid": "110f5d33-6c45-5015-8cab-898e376b68b8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M01_USB_D+\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 105.41
+                            },
+                            "uuid": "d146ea53-3d96-59b4-b8b0-dd5046c0eb98"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"REV_FAULT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 140.97
+                            },
+                            "uuid": "2cef9281-913b-510c-807f-96f5ef9d86d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"BAT_PROTECTED+\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 146.05
+                            },
+                            "uuid": "2ca6e19a-3744-5d0e-9e82-dd5ac54ff2a7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"FAULT_LATCH_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 204.47
+                            },
+                            "uuid": "785ff63f-f6c5-5cfe-b1d2-fa1758ddefc1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"CHG_KILL_L_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 209.55
+                            },
+                            "uuid": "ff3fa3a5-be2f-5a67-afa6-592bfa4931b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M04_DEBUG_STAT_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 74.93
+                            },
+                            "uuid": "eead34ee-11b9-56dc-a607-45e1415f2c34"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M01_USB_DET\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 77.47
+                            },
+                            "uuid": "dbef5249-0ff6-51e5-9955-e91b5baf485e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"3V3_PG_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 162.56
+                            },
+                            "uuid": "d6e8087d-3f56-57cf-8149-eee604dce025"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"3V3_EN_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 172.72
+                            },
+                            "uuid": "f2ba48ac-bf1b-55e6-b882-331239201342"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"NC16\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 220.98
+                            },
+                            "uuid": "32f07ff4-fad6-5339-8485-d33ea2c359cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"NC15\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 223.52
+                            },
+                            "uuid": "fa7bc433-8e3d-57cd-8d66-d07bd4427e24"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_A1_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 226.06
+                            },
+                            "uuid": "cc1f3818-b2c9-5d92-b049-4eb84a2c8b12"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_A0_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 228.6
+                            },
+                            "uuid": "63c8e434-7f5e-529d-bb00-5e58f49fc3b8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_ALERT2_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 233.68
+                            },
+                            "uuid": "38a6202c-5b83-55e0-833d-ad5d3462f8d5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_ALERT1_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 236.22
+                            },
+                            "uuid": "7fe00a90-096e-5302-84ca-c912698d2ab9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M01_I2C_SDA\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 238.76
+                            },
+                            "uuid": "c5cfed5f-9e85-587c-9fa4-44110406058f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M01_I2C_SCL\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 241.3
+                            },
+                            "uuid": "96b4bc69-1c71-5845-9316-dea6e0a3aba2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"BST\"",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 59.69
+                            },
+                            "uuid": "d4322df4-0c27-5de7-bced-29670d65a513"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
         }
     ],
     "source": "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"

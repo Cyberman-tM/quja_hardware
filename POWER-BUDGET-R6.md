@@ -22,8 +22,9 @@ Reserve. Bei 90 % Wandlungswirkungsgrad entsprechen 1,5 A bei 3,3 V rund
 1,0 A aus 5 V; USB-Eingänge werden deshalb einzeln strombegrenzt und Karten
 nacheinander freigegeben.
 
-M05-Arbeitswert: TPS63070 als 3,3-V-Buck-Boost-Kandidat, 2-A-Ziel mit
-qualifizierter transienter Reserve. Variante A nutzt drei getrennte
+Historischer M05-Arbeitswert (überholt): TPS63070 als 3,3-V-Buck-Boost-
+Kandidat. Für die aktuelle Akku-Planungsbasis ist dieser Wert nicht
+maßgeblich; der aktuelle Arbeitskandidat ist TPS63802DLAR. Variante A nutzt drei getrennte
 5-V-eFuse-/Rückstromsperrpfade; eine Leistungsaddition ist erst nach
 Stromteilungs- und Thermikmessung nachgewiesen.
 

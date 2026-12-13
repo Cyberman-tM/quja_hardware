@@ -374,3 +374,18 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Thermik- oder Hardware-Nachweis; keine externe Stromregelung oder
     Rückstromsperre untersucht. Details:
     `M05-REGELZELLE-STUFE7A-STATUS-R6.md`.
+
+40. M05 Akku-/PowerPath-Neubewertung 13.12.2026: Die gemeinsame Richtung
+    „ein USB-C-Anschluss plus geschütztes 1S-Pack und integrierter PowerPath“
+    ist grundsätzlich machbar. `MAX77787HEWX+` und `MAX77757HEFG360+` besitzen
+    Supplement Mode, USB-C/BC1.2-Erkennung, integrierten Systempfad und
+    Akku-Trennpfad. Die exakten H...360-Varianten sind aber LiFePO₄-/3,60-V-
+    Varianten; das referenzierte Keeppower-1S-Li-Ion-Pack darf damit nicht
+    geladen werden. Ein passender 4,20-V-Li-Ion-Kandidat bleibt offen.
+    MAX77787 hat WLCSP- und LCSC/JLCPCB-Risiken; MAX77757HEFG360+ ist als
+    `C25108177` auffindbar. Offen bleiben insbesondere NTC-Fehlerkette,
+    sichere CHGENB-/THM-Ladesperre bei Reset/fehlender Firmware,
+    D+/D−-Kopplung mit ESP32-USB, Pre-Enumeration/Suspend, exakte MAX77787-
+    Timerwerte, Pack-/PCM-/Kabelströme, 3,3-V-Buck-Boost-Thermik und reale
+    Supplement-Übergänge. Keine Architektur-, Chemie-, Bauteil- oder
+    Fertigungsfreigabe. Details: `M05-AKKU-POWERPATH-MACHBARKEIT-R6.md`.

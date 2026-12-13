@@ -405,3 +405,36 @@ aus.
   Anforderungsänderung. Der 4-V-Punkt zeigt in diesem Modell Regelung, ist
   aber kein USB-, Kabelabfall-, Thermik- oder Hardware-Nachweis.
 - Bericht: `M05-REGELZELLE-STUFE7A-STATUS-R6.md`; OPEN_ISSUES Punkt 39.
+
+## M05 – Akku-/PowerPath-Machbarkeitsprüfung – 13.12.2026
+
+- Auftrag bearbeitet in `M05-AKKU-POWERPATH-MACHBARKEIT-R6.md`.
+- Die bisherige diskrete Leistungsaddition wurde nicht fortgesetzt und nicht
+  überschrieben. Die alte USB-/AA-Arbeit bleibt als Referenz erhalten.
+- Primärkandidaten anhand der Originaldatenblätter bewertet:
+  `MAX77787HEWX+` (WLCSP) und `MAX77757HEFG360+` (FC2QFN). Beide haben
+  integrierten Smart Power Selector/PowerPath und Supplement Mode, USB-C-/
+  BC1.2-Erkennung, Akku-Trennpfad und autonomen Betrieb ohne Firmware.
+- Kritischer Befund: beide H...360-Varianten sind LiFePO₄ mit 3,60-V-
+  Terminierung. Das Keeppower-1S-Li-Ion-Referenzpack ist damit nicht
+  kompatibel; ein 4,20-V-Li-Ion-Pfad bleibt getrennte offene Variante.
+- Vorläufige Untersuchungsempfehlung: `MAX77757HEFG360+` mit dem EREMIT-
+  LiFePO₄-Referenzpack zuerst weiter prüfen, da FC2QFN und der bestätigte
+  LCSC-Code `C25108177` gegenüber WLCSP/LCSC-Risiko des MAX77787 günstiger
+  erscheinen. Keine Freigabe.
+- Nachgewiesene/zu prüfende Punkte, USB-Datenintegration, CHGENB-/THM-
+  Ladesperre, NTC offen/kurz, Reset/fehlende Firmware, Timer und Packstrom
+  sind im Bericht getrennt. Der MAX77757-6-h-Timer ist im Datenblatt explizit;
+  die gemeinsame frühere 6-h-Aussage für MAX77787 bleibt unbestätigt.
+- Die vorläufige Teil-BOM unterscheidet gemeinsame Zusatzkosten vom Pack und
+  rechnet den Packpreis gemäß Nutzerregel zu 50 % auf das 75-EUR-Ziel an.
+- Geändert: `M05-AKKU-POWERPATH-MACHBARKEIT-R6.md`, `OPEN_ISSUES.md` Punkt 40,
+  diese Übergabe. `REQUIREMENTS.md`, A1, Layouts, Firmware und Export nicht
+  geändert. Keine Bestellung, keine Simulation, kein Schaltplan.
+- Umgebungsbefund: `git fetch origin` blieb wegen `Permission denied` auf
+  `.git/FETCH_HEAD` erfolglos; vor Beginn zeigte der lokale Branch jedoch
+  `main...origin/main` ohne Divergenz und der Arbeitsbaum war sauber.
+- Verbleibende Fragen: Akkuchemie bestätigen; passenden 4,20-V-Li-Ion-
+  Controller auswählen oder LiFePO₄ festlegen; EV-Kit/Testaufbau und
+  Hardware-Latch/NTC-Fehlerstrategie freigeben; tatsächliche Pack-/PCM-/Kabel-
+  und Bestückungsdaten beschaffen.

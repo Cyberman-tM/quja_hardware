@@ -1,0 +1,37 @@
+* Original TI TPS62130 manufacturer reference test, corrected for Stufe 6e.
+* The TI LIB is included unchanged. This is not the quja rule-cell design.
+.title TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+.include m05-regelzelle-test/stufe6e/vendor_extract/TPS62130_PSPICE_TRANS/tps62130_trans.lib
+
+* Stable input and enable for the complete transient evaluation window.
+V_IN_SRC VIN_SRC 0 12
+V_IN_SENSE VIN_SRC PVIN 0
+V_EN EN 0 5
+V_DEF DEF 0 0
+V_FSW FSW 0 0
+
+C_IN PVIN 0 22u
+C_SS SS_TR 0 0.5n
+L_OUT SW VOUT 4.7u
+C_OUT VOUT 0 12.5u
+V_LOAD_SENSE VOUT LOAD_SENSE 0
+R_LOAD LOAD_SENSE 0 1.1067
+R_FBT VOUT FB 31.6k
+R_FBB FB 0 10k
+V_PG VPG 0 5
+R_PG VPG PG 100k
+
+* Exact 17-pin order from the original .SUBCKT:
+* PVIN1 PVIN2 AVIN EN SS_TR DEF FSW PGND2 PGND1 ETPAD AGND PG FB VOS SW3 SW2 SW1
+XU1 PVIN PVIN PVIN EN SS_TR DEF FSW 0 0 0 0 PG FB VOUT SW SW SW TPS62130_TRANS
+
+.tran 20n 500u 0 20n
+.control
+run
+* Binary raw export is performed before optional print/evaluation commands.
+write m05-regelzelle-test/stufe6e/tps62130_psa_corrected.raw time v(PVIN) v(EN) v(SS_TR) v(DEF) v(FSW) v(FB) v(VOUT) v(SW) v(PG) i(V_IN_SENSE) i(V_LOAD_SENSE)
+wrdata m05-regelzelle-test/stufe6e/tps62130_psa_corrected.csv time v(PVIN) v(EN) v(SS_TR) v(DEF) v(FSW) v(FB) v(VOUT) v(SW) v(PG) -i(V_IN_SENSE) -i(V_LOAD_SENSE)
+print v(PVIN) v(EN) v(SS_TR) v(FB) v(VOUT) v(SW) v(PG) -i(V_IN_SENSE) -i(V_LOAD_SENSE)
+quit
+.endc
+.end

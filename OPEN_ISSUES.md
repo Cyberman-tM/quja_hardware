@@ -342,3 +342,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Zeitschritt ab. Kein Kandidat liefert damit einen vollständigen,
     plausiblen Hersteller-Referenznachweis; keine weiteren TI-Regler oder
     Wiederholungen. Details: `M05-REGELZELLE-STUFE6D-STATUS-R6.md`.
+
+37. M05 Stufe 6e 13.12.2026: Das TPS62130-Testdeck wurde gegen die originale
+    17-Pin-`.SUBCKT`-Definition korrigiert; genau ein Lauf mit `psa` beendet
+    sich nach 500 µs mit plausibler CV-Regelspannung (3,32718 V), FB (0,799791 V),
+    Laststrom (3,00640 A) und aktivem Schaltknoten. Der gemessene Eingangsstrom
+    beträgt aber nur 20,538 µA gegenüber etwa 10 W Ausgangsleistung. Dieser
+    physikalisch unplausible Energiefluss ist ein Modell-/Kompatibilitätslimit;
+    kein Hersteller- oder Effizienznachweis. Keine weitere Simulation. Details:
+    `M05-REGELZELLE-STUFE6E-STATUS-R6.md`.

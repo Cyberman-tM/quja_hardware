@@ -1,0 +1,3 @@
+* Activate PSpice compatibility before the original TI LIB is sourced.
+set ngbehavior=psa
+source m05-regelzelle-test/stufe6e/tps62130_ngspice_psa_corrected.cir

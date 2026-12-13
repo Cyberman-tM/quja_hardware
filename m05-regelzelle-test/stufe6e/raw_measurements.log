@@ -1,0 +1,35 @@
+Warning: no graphics interface!
+ You may use command 'gnuplot'
+ if GnuPlot is installed.
+ngspice 1 -> Loading raw data file ("m05-regelzelle-test/stufe6e/tps62130_psa_corrected.raw") ...
+done.
+Title:  TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+Name: Transient Analysis
+Date: Sun Dec 13 01:24:10  2026
+
+Here are the vectors currently active:
+
+Title: TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+Name: tran1 (Transient Analysis)
+Date: Sun Dec 13 01:24:10  2026
+
+    i(v_in_sense)       : current, real, 1462738 long
+    i(v_load_sense)     : current, real, 1462738 long
+    time                : time, real, 1462738 long [default scale]
+    v(def)              : voltage, real, 1462738 long
+    v(en)               : voltage, real, 1462738 long
+    v(fb)               : voltage, real, 1462738 long
+    v(fsw)              : voltage, real, 1462738 long
+    v(pg)               : voltage, real, 1462738 long
+    v(pvin)             : voltage, real, 1462738 long
+    v(ss_tr)            : voltage, real, 1462738 long
+    v(sw)               : voltage, real, 1462738 long
+    v(vout)             : voltage, real, 1462738 long
+ngspice 2 -> VOUT_FINAL          =  3.32718e+00
+ngspice 3 -> FB_FINAL            =  7.99791e-01
+ngspice 4 -> IOUT_FINAL          =  3.00640e+00
+ngspice 5 -> IIN_FINAL           =  2.05380e-05
+ngspice 6 -> VOUT_AVG            =  3.32735e+00 from=  4.50000e-04 to=  5.00000e-04
+ngspice 7 -> SW_MIN              =  -2.90010e+00 at=  4.56020e-04
+ngspice 8 -> SW_MAX              =  1.17054e+01 at=  4.95080e-04
+ngspice 9 -> ngspice-47 done

@@ -342,3 +342,22 @@ aus.
   Keine Wiederholungen, keine weiteren Regler, keine Ersatzmodelle und keine
   Schaltungs-/Architekturänderung. Details:
   `M05-REGELZELLE-STUFE6D-STATUS-R6.md`.
+
+## M05 – Stufe 6e: TPS62130-Referenztest mit korrigiertem Testdeck – 13.12.2026
+
+- Lokaler Stand auf `origin/main` / `32a287a` aktualisiert. Die originale
+  `SLVM436C`-LIB wurde erneut beschafft und unverändert verwendet; SHA-256:
+  `2E2E8ABE16D4EDFB3712487CC78BAF418510928E7358470B7C1517637EF5CACA`.
+- Alle 17 Pins wurden gegen `.SUBCKT TPS62130_TRANS` geprüft und korrigiert:
+  `PVIN PVIN PVIN EN SS_TR DEF FSW 0 0 0 0 PG FB VOUT SW SW SW`. Eingang
+  und EN sind dauerhaft 12 V bzw. 5 V; der Lauf dauert 500 µs und enthält
+  einen 0-V-Eingangs- sowie einen 0-V-Laststromsensor.
+- Genau ein Lauf mit `ngbehavior=psa` wurde abgeschlossen: 1.462.738 Punkte,
+  `VOUT=3,32718 V`, `FB=0,799791 V`, `IOUT=3,00640 A`, aktiver SW-Verlauf.
+  Der Rohvektorexport enthält alle 12 geprüften Vektoren.
+- Die Leistungsbilanz ist unplausibel: `IIN=20,538 µA`, also etwa 0,000246 W
+  Eingang gegenüber etwa 10,003 W Ausgang. Status **BLOCKIERT** trotz aktivem
+  Regelverhalten; kein Hardware-/Effizienznachweis. Keine weitere Simulation.
+- Bericht und Artefakte: `M05-REGELZELLE-STUFE6E-STATUS-R6.md` und
+  `m05-regelzelle-test/stufe6e/`. Keine Schaltungs-, Architektur- oder
+  Anforderungsänderung.

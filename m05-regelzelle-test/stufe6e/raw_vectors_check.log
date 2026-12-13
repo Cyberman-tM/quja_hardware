@@ -1,0 +1,46 @@
+Warning: no graphics interface!
+ You may use command 'gnuplot'
+ if GnuPlot is installed.
+ngspice 1 -> Loading raw data file ("m05-regelzelle-test/stufe6e/tps62130_psa_corrected.raw") ...
+done.
+Title:  TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+Name: Transient Analysis
+Date: Sun Dec 13 01:24:10  2026
+
+Here are the vectors currently active:
+
+Title: TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+Name: tran1 (Transient Analysis)
+Date: Sun Dec 13 01:24:10  2026
+
+    i(v_in_sense)       : current, real, 1462738 long
+    i(v_load_sense)     : current, real, 1462738 long
+    time                : time, real, 1462738 long [default scale]
+    v(def)              : voltage, real, 1462738 long
+    v(en)               : voltage, real, 1462738 long
+    v(fb)               : voltage, real, 1462738 long
+    v(fsw)              : voltage, real, 1462738 long
+    v(pg)               : voltage, real, 1462738 long
+    v(pvin)             : voltage, real, 1462738 long
+    v(ss_tr)            : voltage, real, 1462738 long
+    v(sw)               : voltage, real, 1462738 long
+    v(vout)             : voltage, real, 1462738 long
+ngspice 2 -> Here are the vectors currently active:
+
+Title: TI TPS62130 manufacturer reference test, 12 V to 3.32 V at 3 A
+Name: tran1 (Transient Analysis)
+Date: Sun Dec 13 01:24:10  2026
+
+    i(v_in_sense)       : current, real, 1462738 long
+    i(v_load_sense)     : current, real, 1462738 long
+    time                : time, real, 1462738 long [default scale]
+    v(def)              : voltage, real, 1462738 long
+    v(en)               : voltage, real, 1462738 long
+    v(fb)               : voltage, real, 1462738 long
+    v(fsw)              : voltage, real, 1462738 long
+    v(pg)               : voltage, real, 1462738 long
+    v(pvin)             : voltage, real, 1462738 long
+    v(ss_tr)            : voltage, real, 1462738 long
+    v(sw)               : voltage, real, 1462738 long
+    v(vout)             : voltage, real, 1462738 long
+ngspice 3 -> ngspice-47 done

@@ -15,6 +15,9 @@ Aktive Einstiege:
 - [cost-model-r6.py](cost-model-r6.py) – reproduzierbare Summen der R6-Planrechnung
 - [SAFETY-TESTPLAN-R6.md](SAFETY-TESTPLAN-R6.md) – Sicherheitsprüfplan
 - [DECISIONS.md](DECISIONS.md) – zentrale Entscheidungsdokumentation
+- [HISTORY.md](HISTORY.md) – kompakte Chronologie wesentlicher R6-Wechsel
+- [handover/CODEX-TO-GPT.md](handover/CODEX-TO-GPT.md) – aktueller Übergabestand
+- [handover/GPT-TO-CODEX.md](handover/GPT-TO-CODEX.md) – aktuelle Aufträge und Rückfragen
 - [reviews/CLAUDE-REVIEW-R6-STATUS.md](reviews/CLAUDE-REVIEW-R6-STATUS.md) – Bearbeitungsstatus unabhängiger R6-Reviewbefunde
 - [M04-LED-RECHERCHE-R6.md](M04-LED-RECHERCHE-R6.md) – LED-Arbeitsstand und Qualifikation
 - [M06-AUDIO-RECHERCHE-R6.md](M06-AUDIO-RECHERCHE-R6.md) – Audio-Arbeitsstand und Qualifikation
@@ -27,16 +30,17 @@ Aktive Einstiege:
 - [pcb-toolchain/README.md](pcb-toolchain/README.md) – aktive PCB-Toolchain
 
 R4 unter `hardware/quja-controller-r4/` ist technische Referenz, kein aktueller
-Freigabestand. Akku- und Ladecontroller-Untersuchungen sowie R5-Architektur-
-dateien sind historisch und liegen unter
-`reviews/archive/R4-battery-charger/` beziehungsweise
-`reviews/archive/R5-architecture/`. Historische Dateien werden nicht als aktive
-Anforderungen eingelesen.
+Freigabestand. Historische R4-Akku-/Ladeunterlagen und R5-Architekturdateien
+liegen unter `reviews/archive/R4-battery-charger/` beziehungsweise
+`reviews/archive/R5-architecture/`. Durch D-R6-012 überholte R6-Arbeitsberichte
+liegen unter `reviews/archive/R6-superseded/`; historische Dateien werden nicht
+als aktive Anforderungen eingelesen.
 
 Es wurden keine A1-Produktionsdateien, Footprints, Platinenlayouts oder
 Schaltpläne verändert.
 
 Aktive Reviews und Stellungnahmen werden unter `reviews/` getrennt von den
-historischen R4-/R5-Archiven geführt. Im aktuellen Repository liegen noch keine
-Claude-Originalberichte oder Erwiderungen vor; der R6-Status kennzeichnet die
-Befunde daher als noch nicht bewertet.
+historischen Archiven geführt. Originalberichte bleiben unverändert; ihre
+technische Bewertung steht im jeweiligen Statusdokument. Vollständige frühere
+Übergaben liegen unter `handover/archive/2026-12-13/` und sind nicht der aktive
+Arbeitskanal.

@@ -28,6 +28,12 @@ nicht automatisch zurück.
 
 Konzeptionelle Arbeitsreihenfolge: **M12 → M05/M07 → M13 → M14**.
 
+Administrativer Hinweis vom 13.12.2026: Die frühere Dreiquellen-/AA-Arbeitsbasis
+ist durch D-R6-012 überholt. Die Punkte 18/19 und ihre Originalnachweise bleiben
+als historische, nicht neu zu bewertende Referenz erhalten unter
+`reviews/archive/R6-superseded/`; die Testprojekte und Rohdaten bleiben an ihren
+ursprünglichen Pfaden. Die aktuelle M05-Arbeit ist in den Punkten 40–45 erfasst.
+
 ## Priorität 1 – M01/M03/M04
 
 1. M01 ist entschieden: ESP32-S3-WROOM-1-N16R8, LCSC C2913202, externe
@@ -72,7 +78,7 @@ Konzeptionelle Arbeitsreihenfolge: **M12 → M05/M07 → M13 → M14**.
     als Serienfunktion zugesagt; Packspannung, zwei NTCs und unabhängiges
     Hardware-Latch bleiben der konservative R6-Stand. M07-Arbeitskandidat ist
     ein 3-V-Piezo mit etwa 3 mA und vorläufig 6,8 mF Puffer. Details:
-    `M05-M07-ENERGIE-RECHERCHE-R6.md`.
+    `reviews/archive/R6-superseded/M05-M07-ENERGIE-RECHERCHE-R6.md`.
 
 19. M05-Simulation 11.12.2026: Die 0,6-Ohm-Referenz blieb unverändert. Die
     ergänzte `m05-power-sharing-test/variant_0p02_continuous/`-Variante mit
@@ -83,7 +89,7 @@ Konzeptionelle Arbeitsreihenfolge: **M12 → M05/M07 → M13 → M14**.
     Grenzfallbehandlung und exakte Konstantleistungs-Maximumsuche wurden
     korrigiert. Das bleibt eine Modellhypothese, kein Nachweis realer
     Reglerstabilität, Dauerstromfähigkeit, Thermik oder Rückstromfestigkeit.
-    Details: `M05-LEISTUNGSADDITION-SIMULATION-R6.md`.
+    Details: `reviews/archive/R6-superseded/M05-LEISTUNGSADDITION-SIMULATION-R6.md`.
 
 ## Priorität 3 – M08/M09/M10/M11
 
@@ -182,7 +188,7 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     der 6-W-Stufe das ±1-%-Kriterium nicht. Der Quellenverlusttest bestätigt
     0,5/0,25/0 A → 0/0,5/0,25 A → 0,5/0,25/0 A. CP verwendet eine
     dokumentierte hypothetische 3,0-V-Leistungsbegrenzung; das alte Modell
-    bleibt als Referenz erhalten. Details: `M05-LEISTUNGSADDITION-SIMULATION-R6.md`.
+    bleibt als Referenz erhalten. Details: `reviews/archive/R6-superseded/M05-LEISTUNGSADDITION-SIMULATION-R6.md`.
 
 21. Die funktionale M05-Anforderung ist explizit: gleichzeitige Addition aller
     drei Quellen, Priorität USB-Daten > USB-Strom > Batterie, möglichst

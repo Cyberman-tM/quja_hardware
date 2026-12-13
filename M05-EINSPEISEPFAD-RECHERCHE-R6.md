@@ -2,7 +2,7 @@
 
 Stand: 11.12.2026. Gezielte Bauteilrecherche für **einen** 5-V-Einspeisepfad;
 keine Entscheidung über die Dreiquellenversorgung, kein Schaltplan und keine
-Fertigungsfreigabe. `REQUIREMENTS.md` und `M05-M07-ENERGIE-RECHERCHE-R6.md`
+Fertigungsfreigabe. `REQUIREMENTS.md` und `reviews/archive/R6-superseded/M05-M07-ENERGIE-RECHERCHE-R6.md`
 bleiben vorrangig.
 
 ## Ergebnis

@@ -57,3 +57,9 @@ R4 unter `hardware/quja-controller-r4/` (oder tatsächlicher vorhandener Pfad): 
 - Schätzungen, bestätigte Preise und verbindliche Angebote werden getrennt gekennzeichnet. Versand, Steuern, Bestückung und einmalige Kosten werden ihrer tatsächlichen Zuordnung entsprechend berücksichtigt; Doppelzählungen sind zu vermeiden.
 - Neben der Gesamtsumme werden, soweit sinnvoll abgrenzbar, Zusatzkosten einzelner Produkteigenschaften ausgewiesen, insbesondere Grundfunktion, WLAN, allgemeines NFC, flexible Energieversorgung, priorisierte Leistungsaddition, Datenspeicher-Dock sowie Audio/Sprachausgabe. Gemeinsam genutzte Komponenten werden nicht mehrfach vollständig berechnet.
 - Diese Regeln ändern weder das 75-EUR-Ziel noch die Anforderungen und lösen keine neue Gesamtkalkulation in diesem Arbeitspaket aus.
+
+## Dauerhafte Repository-Pflege
+- Beim Abschluss eines Arbeitspakets werden überholte Unterlagen nach gezielter Abhängigkeitsprüfung gekennzeichnet und, sofern eindeutig, in die bestehende Archivstruktur verschoben. Originalreviews, Rohdaten, Netlisten, Skripte und reproduzierbare Nachweise bleiben unverändert erhalten.
+- Aktive Wegweiser, Statusdateien und Übergaben werden auf aktuelle Pfade und laufende Aufträge reduziert. Unklare oder offene Befunde werden nicht automatisch archiviert.
+- Neue Entscheidungen werden mit Begründung, Status und Nachweispfaden in `DECISIONS.md` dokumentiert; `HISTORY.md` dient nur als kompakte Chronologie. `REQUIREMENTS.md` wird durch administrative Pflege nicht inhaltlich geändert.
+- Archive werden nur bei konkretem Anlass gelesen. `GPT-Export.ps1` bleibt Rückfalllösung; ein Exportlauf ist kein Bestandteil routinemäßiger Repository-Pflege.

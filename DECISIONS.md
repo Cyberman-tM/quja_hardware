@@ -54,7 +54,7 @@ Statuswerte: Offen, Vorgeschlagen, Bestätigt, Verworfen, Überholt.
 - Betroffene Module: M05, M07, M12
 - Zielsetzung und Motivation: Flexible Energieversorgung und Leistungsaddition unabhängig vom Mindestbedarf der Tastatur ermöglichen.
 - Alternativen: reine Quellenumschaltung; einzelne Quelle als ausreichende Begründung.
-- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `M05-LEISTUNGSADDITION-SIMULATION-R6.md`
+- Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `reviews/archive/R6-superseded/M05-LEISTUNGSADDITION-SIMULATION-R6.md`
 - Einwände/Abweichungen: Topologie, Stromteilung, Thermik und Hardware-Latch sind offen; Simulation ist kein Realnachweis.
 - Entscheidung und Begründung: **Überholt** – die frühere Dreiquellen-
   Leistungsaddition und Priorität USB-Daten > USB-Strom > Batterie wurden durch
@@ -108,7 +108,7 @@ Review-Statusdatei.
 - Betroffene Module: M05, M07, M12–M14
 - Zielsetzung und Motivation: Mehr Energie- und Spannungsreserve im unveränderten AA-Format sowie eine mögliche Vereinfachung des Batterie-Wandlers untersuchen.
 - Alternativen: vier AA als bisherige Arbeitsbasis; konkrete Zell- oder Gehäuseanordnung.
-- Nachweise: `REQUIREMENTS.md`, `POWER-BUDGET-R6.md`, `M05-M07-ENERGIE-RECHERCHE-R6.md`
+- Nachweise: `REQUIREMENTS.md`, `POWER-BUDGET-R6.md`, `reviews/archive/R6-superseded/M05-M07-ENERGIE-RECHERCHE-R6.md`
 - Einwände/Abweichungen: Mechanische Anordnung, Halteraufteilung, Zellchemie, Wandler- und Schutzschaltung bleiben offen. 6,0–9,6 V sind nur illustrative Arbeitswerte; Fehlbestückung mit sechs 4,2-V-Zellen ergibt 25,2 V.
 - Entscheidung und Begründung: **Überholt** – sechs AA in Reihe waren eine vorläufige elektrische Planungsbasis; die bestätigte Akku-Planungsbasis D-R6-012 ersetzt sie. Historische 6S-/AA-Unterlagen bleiben Referenz und werden nicht umgeschrieben.
 - Erneute Betrachtung: nach Gehäuseentwurf, Batterie-/Schutzprüfung und Wandlerqualifikation.

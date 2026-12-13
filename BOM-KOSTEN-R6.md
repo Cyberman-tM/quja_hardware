@@ -9,8 +9,10 @@ M03/M04/M05/M08/M14-Auswahl nicht ungeprüft summiert.
 
 Das Ziel von 75 EUR je Tastatur bei zehn Stück umfasst Kaufteile, A1-/Carrier-
 Platinen, Bestückung, Kaufmechanik, Versand und Steuern. Eigener Druck,
-Arbeitszeit, Entwicklung, Batterien, Powerbank und die herausnehmbare
-Datenstein-Pyramide sind ausgeschlossen. Das Dock und seine Schutz-/Kontakt-
+Arbeitszeit, Entwicklung, Powerbank und die herausnehmbare Datenstein-Pyramide
+sind ausgeschlossen. Der vollständige Akkupackpreis wird in den tatsächlichen
+Gesamtkosten geführt und 50 % mit Sternchen auf das 75-EUR-Ziel angerechnet.
+Das Dock und seine Schutz-/Kontakt-
 elektronik sind enthalten.
 
 Das frühere A1-Angebot bleibt die Basis: 20 bestückte Platinen 82,63 EUR,
@@ -25,7 +27,7 @@ dies kein Angebot; 17,25 EUR je Tastatur ist nur eine lineare Orientierung.
 | M02 drei A1-Platinen | unverändert; Schalter/FFC-Kabel außerhalb des Angebots | 17,25 EUR Orientierung plus Staffel/USt. offen |
 | M03 separater Scan-MCU | STM32G030K8T6, LCSC C431631, LQFP32, SMD auf M14 bevorzugt; CH32V203C8T6 Alternative | **ca. 2 EUR** MCU, Bestückung/Versand offen; noch nicht freigegeben |
 | M04 sieben logische LED-Kanäle | 3× rot für USB/Bluetooth/WLAN, 2× choH Amber/Blau, 1× Num Amber, 1× gemeinsame Pyramidenleitung; SN74LVC595A + OE-PWM bevorzugt, ein Ausgang frei, TLC59282 Alternative | technische Qualifikation offen |
-| M05 drei Energieeingänge | Variante-A-Arbeitsentwurf: 3× eFuse/RCB, Batterie-Buck-Boost, gemeinsamer 3,3-V-Wandler; TPS2121 als B/C-Vergleich | ca. 8–13 EUR Planbandbreite, nicht verifiziert |
+| M05 USB + Akku | gemeinsamer USB-C-Daten-/Energieanschluss, geschützter austauschbarer 1S-Pack, integrierter PowerPath/Lader und 3,3-V-Buck-Boost; MPNs offen | neue Teil-BOM noch nicht belastbar; Packpreis separat, 50 % mit Sternchen auf das Ziel |
 | M07 Ausfallwarnung | entkoppelter 3-V-Piezo, TLV3012B-/Komparatorlogik, vorläufig 6,8 mF Puffer | ca. 1–2 EUR Planbandbreite, nicht verifiziert |
 | M06 Audio | MAX98357AETE+T, 3,3 V, I²S ohne MCLK, Mono, austauschbarer 8-Ω-Lautsprecher bevorzugt | vorläufig 4 EUR Planwert; keine bestätigte Einkaufssumme, Lautsprechervariante kann teurer sein |
 | M07 Ausfallwarnung | aktiver oder passiver Piezo getrennt ausweisen; beim passiven Piezo ggf. separaten Oszillator berücksichtigen; entkoppelter Puffer | Mehrkosten offen |
@@ -60,14 +62,16 @@ positionen erstellt. Sie muss mindestens getrennt ausweisen:
 1. A1-Angebot und Hochrechnung für 30 Platinen;
 2. Scan-MCU/Controller und tatsächliche Bestückungspositionen;
 3. zwei aktive Karten, liegende Sockel, Dockkontakte und Schutz;
-4. drei Energiepfade einschließlich Batteriehalter für sechs AA-Zellen, aber ohne Batterien; konkrete Halteraufteilung bleibt offen;
+4. USB-/PowerPath-/Ladepfad einschließlich akkuspezifischem Träger, NTC-
+   Anschluss und Packstecker; Akkuchemie, Pack und Halterdetails bleiben offen;
 5. LED-Treiber, Audio und unabhängige Ausfallwarnung;
 6. Kaufmechanik, Versand und österreichische Steuern.
 
 Die getrennte Pyramidenseite wird bis zu belastbaren Preisen als Mengenliste
 geführt und nicht in eine Scheinsumme überführt. Das Kostenmodell bleibt damit
-mit dem unveränderten 75-EUR-Ziel konsistent: Die Pyramide, ihre microSD-Karten,
-Powerbank und Batterien sind ausgeschlossen; das tastaturseitige Dock ist
+mit dem unveränderten 75-EUR-Ziel konsistent: Die Pyramide, ihre microSD-Karten
+und Powerbank sind ausgeschlossen; der vollständige Akkupackpreis wird separat
+geführt und 50 % mit Sternchen angerechnet; das tastaturseitige Dock ist
 eingeschlossen.
 
 Bis dahin darf kein Gesamtpreis als erreicht oder als belastbare Überschreitung
@@ -87,3 +91,14 @@ Leistungsaddition, Datenspeicher-Dock und Audio/Sprachausgabe ausgewiesen.
 Gemeinsam genutzte Komponenten dürfen dabei nicht mehrfach vollständig
 angesetzt werden. Diese Regeln sind methodische Ergänzungen und keine neue
 Gesamtkalkulation.
+
+## M05-Akku-Kostenregel und Abgrenzung
+
+Die Teil-BOM bewertet nur die neue Akkuvariante. Ladecontroller,
+Referenzbeschaltung, USB-Schutz/Freigabe, NTC-/Latcheschnittstelle,
+3,3-V-Buck-Boost, Energiemessung, Steckverbinder, anteilige M14-Bestückung
+und der akkuspezifische Träger werden getrennt geführt. Der vollständige
+Akkupackpreis zählt zu den tatsächlichen Gesamtkosten; 50 % werden mit
+Sternchen (*) auf das 75-EUR-Ziel angerechnet. Preise, Schätzungen und fehlende
+Positionen bleiben getrennt. Die frühere 8–13-EUR-Dreiquellenbandbreite ist
+historisch und darf nicht als aktuelle Akku-BOM verwendet werden.

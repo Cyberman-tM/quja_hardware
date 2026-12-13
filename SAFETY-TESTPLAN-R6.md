@@ -3,6 +3,21 @@
 Stand: 11.12.2026. Noch kein Erfüllungsnachweis. Jeder Test braucht Strombegrenzung, Messpunkte,
 definierte Abbruchkriterien und eine dokumentierte Hardware-/Firmwaretrennung.
 
+## M05 – aktueller Akku-/PowerPath-Prüfumfang
+
+Die folgenden Punkte ergänzen beziehungsweise ersetzen für M05 die
+historischen Dreiquellen-/AA-Testzeilen weiter unten. Sie sind Prüfziele, kein
+Erfüllungsnachweis:
+
+| Prüfbereich | Testfälle | Bestehensbedingung |
+|---|---|---|
+| Akku-only-Lastbudget | BLE, Matrix, Status, Audio; WLAN/NFC/Pyramide gesperrt; Grundlast und Audio-Spitzen | zulässige Pack-/PCM-/Kabelströme, 3,3-V-Regelung und Transientenreserve; keine unkontrollierte Abschaltung |
+| USB-only und Supplement | USB vor Akku; zulässige Vor-Enumeration-/Konfigurations-/Suspend-Fälle; Lastsprung und USB-Verlust | tatsächliche USB-Aufnahme innerhalb der Freigabe; PowerPath ergänzt nur innerhalb nachgewiesener Pack- und SYS-Grenzen |
+| Pack-/Steckergrenzen | 2-A-JST-PH-Kandidat mit Kabel, Pack-PCM und NTC; Spannungsabfall und Temperatur | 2-A-Eignung nicht voraussetzen; Dauer-/Spitzenstrom, Kontakt- und Kabelerwärmung nachweisen |
+| Ladepfad | Pack einsetzen, Laden mit Last, Ladeende, Timer, NTC normal/offen/kurz, USB-Abzug | sichere Hardware-Ladesperre, kein Laden bei Sensorfehler/inkompatiblem Pack, kein gefährliches Wiederanlaufen |
+| Chemie-/Kompatibilitätsschutz | bevorzugter LiFePO₄-Pack, Rückfall-Li-Ion getrennt; falscher Pack/Verpolung/Fehlstecker | keine manuelle Chemiewahl; falscher oder unklarer Pack bleibt hardwareseitig gesperrt |
+| Messkonsistenz | USB-Eingang, SYS, 3,3-V-Last und Akku bidirektional | Lade-/Entladerichtung und Wandlungsverluste unterscheidbar; Messwerte mit Zeitbezug |
+
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
 | Scan-MCU | Reset, Boot, alle 14 Spalten/5 Reihen, mehrere Tasten, Busverlust | keine Gegentreiber/Fehlscans; veraltete Zustände verworfen, all keys released |

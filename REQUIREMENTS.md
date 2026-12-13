@@ -24,17 +24,44 @@ Stand: 11.12.2026. R6 ersetzt die aktiven R5-Anforderungen. R4/R5 bleiben techni
 
 ## Energiequellen
 
-Es gibt drei unabhängige Eingänge, ohne Ladefunktion und ohne Rückspeisung:
+Es gibt zwei funktionale Energiequellen, ohne Rückspeisung in den USB-Port:
 
-1. äußerer USB-C-Daten- und Stromanschluss;
-2. separater USB-C-5-V-Versorgungseingang im Energie-/Powerbankfach;
-3. interne Aufnahme für vorerst sechs AA-Zellen in Reihenschaltung (elektrische Planungsbasis 6S). Mechanische Anordnung, Anzahl/Format der Halter und Position im Gehäuse bleiben bis zur Gehäuseentwicklung offen.
+1. ein gemeinsamer USB-C-Daten- und Stromanschluss; er darf auch an einem
+   USB-Power-only-Netzteil oder einer Powerbank ohne Datenverbindung betrieben
+   werden;
+2. ein austauschbarer, konfektionierter und geschützter wiederaufladbarer
+   1S-Akkupack im Gehäuse.
 
-Unterstützt werden Alkaline-AA, NiMH-AA und AA-Formate mit eigenem, geregeltem 1,5-V-Ausgang, sofern für den Serienbetrieb geeignet. Ungeschützte Lithium-Ionen- und 14500-Zellen sind nicht zulässig. Der Eingangsschutz muss vorhersehbare Fehlbestückungen, insbesondere bis mindestens 25,2 V aus sechs vollständig geladenen 4,2-V-Li-Ionen-Zellen, ohne gefährliche Auswirkungen beherrschen. Die bisherige 24-V-Zusatzprüfung liegt damit innerhalb des neuen Fehlbestückungsbereichs; erforderliche zusätzliche Spannungsreserve und Prüfgrenzen bleiben zu qualifizieren.
+Der separate USB-C-5-V-Versorgungseingang ist gestrichen. Die bisherige
+sechs-AA-/6S-Planungsbasis und die AA-spezifische Detailentwicklung sind
+überholt; historische AA- und Dreiquellenunterlagen bleiben als Referenz
+erhalten. LiFePO₄ ist die bevorzugte Planungschemie. Li-Ion bleibt eine
+Rückfalloption, wird in diesem Arbeitspaket aber nicht parallel detailliert
+ausgelegt. Das Pack muss geschützt, konfektioniert, benutzerseitig
+austauschbar und möglichst herstellerunabhängig ersetzbar sein. Eine
+Nutzer-Parallelschaltung loser Lithiumzellen ist ausgeschlossen.
 
-Variante A (priorisierte Kombination PC-USB + Zusatz-USB + Batterie) ist funktional bevorzugt, aber nicht entschieden. Varianten B (zwei USB-Quellen, Batterie nur alternativ) und C (einfache automatische Umschaltung) bleiben Vergleichsvarianten. Gewöhnliche Dioden-ODER- oder MUX-Schaltungen dürfen nicht als Stromaddition ausgegeben werden, solange Stromteilung und Rückspeisung nicht nachgewiesen sind.
+Der Pack erhält einen akkuspezifischen, austauschbaren Träger mit definiertem
+Sitz für einen externen NTC. Chemie, Packspannung, Kapazitätsbereich,
+Lade-/Entladestrom, PCM, Kabel, Steckverbinder, Abmessungen und NTC müssen vor
+einer Auswahl qualifiziert werden. Fehlsteckschutz, Verpolungsschutz,
+Kompatibilitätsprüfung und hardwareseitige Ladesperre dürfen nicht allein von
+Firmware abhängen. Die Ladefunktion ist Bestandteil der neuen Planungsbasis,
+aber noch nicht endgültig ausgelegt.
 
-Verbindlich sind je Eingang Strombegrenzung, Kurzschluss-/Überlastschutz, Rückstromsperre, Überspannungs- und Unterspannungsabschaltung, kontrollierter Inrush, geringer Abschaltreststrom, Batteriehalter-Temperaturüberwachung und kein wiederholtes Einschalten bei erschöpfter Batterie. Einzelzellüberwachung ist nicht bevorzugt; ausreichende Gesamtspannungsüberwachung muss geprüft, nicht behauptet werden.
+USB wird vor dem Akku priorisiert; der integrierte PowerPath soll bei zulässiger
+USB-Leistung echten Supplement Mode ermöglichen. Bei unzureichender USB-
+Leistung ergänzt der Akku. Eine reine Quellenumschaltung erfüllt die
+Produkteigenschaft nicht. Eine höhere Stromfreigabe durch einen aktiv
+versorgten Hub wird nicht automatisch angenommen; die zulässige USB-Freigabe
+und die tatsächliche Entnahme bleiben getrennt zu behandeln.
+
+Verbindlich beziehungsweise zu qualifizieren sind Strombegrenzung,
+Kurzschluss-/Überlastschutz, Rückstromsperre, Überspannungs- und
+Unterspannungsabschaltung, kontrollierter Inrush, geringer Abschaltreststrom,
+NTC-/Temperaturüberwachung, Sensordefekterkennung und kein wiederholtes
+Einschalten bei erschöpftem oder inkompatiblem Pack. Die konkrete
+PowerPath-/Ladecontroller-Topologie bleibt offen.
 
 USB-C-Stromankündigung, Vor-/Nach-Enumeration, Suspend, Hubs, Kabelabfall, Powerbank-Abschaltung und Quellenverlust während SD-Schreibvorgängen werden berücksichtigt. USB-PD wird nicht verwendet.
 
@@ -61,7 +88,7 @@ Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwares
 
 ## Kosten und Sicherheit
 
-- Beschaffungskosten-Ziel: 75 EUR je Tastatur bei zehn Stück, einschließlich zugekaufter Komponenten, A1-/Controller-Platinen, Bestückung, Mechanik-Kaufteilen, Versand und Steuern. Powerbank, Batterie, Datenstein-Pyramide, eigener 3D-Druck, Arbeitszeit und Entwicklung sind ausgeschlossen.
+- Beschaffungskosten-Ziel: 75 EUR je Tastatur bei zehn Stück, einschließlich zugekaufter Komponenten, A1-/Controller-Platinen, Bestückung, Mechanik-Kaufteilen, Versand und Steuern. Der vollständige Akkupackpreis wird in den tatsächlichen Gesamtkosten geführt; 50 % werden mit Sternchen auf das 75-EUR-Ziel angerechnet. Powerbank, Datenstein-Pyramide, eigener 3D-Druck, Arbeitszeit und Entwicklung sind ausgeschlossen.
 - Jede Überschreitung wird ausgewiesen; Anforderungen werden nicht zur Zielerreichung gestrichen.
 - Keine Sicherheitsfunktion darf ausschließlich von Firmware abhängen. R6 benötigt einen nachvollziehbaren Prüfplan für Quellenverlust, Fehlbestückung, Überstrom, Überspannung, Unterspannung, Temperatur, Reset/Boot, SD-Entnahme, NFC-/Audio-Last und 24-V-Zusatztest.
 - Kein Produktionslayout, keine Fertigungsfreigabe und keine Änderung der bestehenden A1-Hardware in dieser Revision.
@@ -76,12 +103,32 @@ Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwares
 - M11 bevorzugt einen horizontalen Sockel mit zwei liegenden Korean-Hroparts-TF-01A-Sockeln (C91145, ca. 0,19 USD als Preisindikator), acht Kontaktkörpern, vier optionalen Seiten-LEDs, zwei Kontakten zur Spitzen-LED und passivem NFC-Tag. Die Haube ist separat verschraubt, enthält Geheimfach und vier Gewichtskammern; etwa 50–100 g Gesamtgewicht sind ein Zielbereich, nicht verbindlich. Senkrechte SD-Tochterplatinen und eine zwingende elektronische/mechanische UND-Verriegelung sind verworfen beziehungsweise nicht mehr festgelegt.
 ## Ergänzende bestätigte M05-Anforderungen
 
-- Die priorisierte Leistungsaddition aller drei Quellen ist funktional verbindlich; eine reine Quellenumschaltung erfüllt die Anforderung nicht.
-- Priorität: USB-Daten vor USB-Strom vor Batterie; möglichst konfigurierbar, Batterieunterstützung möglichst deaktivierbar.
-- Beide USB-Eingänge werden hardwareseitig für 5 V/3 A dimensioniert, ohne USB-PD; tatsächliche Stromentnahme wird nach USB-Freigabe begrenzt. Zentrale Versorgung: 3,3 V/2 A Dauerstrom plus Transientenreserve.
-- Keine manuelle Auswahl der Batteriechemie. Einzelzellüberwachung aller sechs AA-Zellen ist bevorzugt. Zwei bedrahtete 10-kΩ-NTCs, optional vier, mit hardwareseitiger Temperaturabschaltung und Sensordefekterkennung.
-- Adaptive Reduzierung der Batteriebelastung, Spannungs-/Strommessung aller drei Quellen und hardwareseitig verriegelte Sicherheitsabschaltung mit bewusstem Aus-/Wiedereinschalten sind erforderlich beziehungsweise zu qualifizieren.
-- Batteriehalter zählt zum 75-EUR-Kostenrahmen, Batterien und Powerbank nicht. Bluetooth bleibt im Batteriebetrieb verfügbar; Recovery erfolgt ausschließlich über USB.
+- Ein gemeinsamer USB-C-Anschluss führt Daten und Energie; ein separater
+  USB-Stromeingang entfällt. USB-Daten werden vor Akku priorisiert, der Akku
+  ergänzt bei zulässiger Leistungsreserve.
+- Integrierter PowerPath mit echtem Supplement Mode und automatischer
+  Ladeleistungsreduktion bei Systemlast wird untersucht; Fertigplatine,
+  Herstellerreferenzschaltung und direkte M14-Integration sind gleichberechtigt.
+- Die zentrale Versorgung bleibt 3,3 V/2 A Dauerstrom plus Transientenreserve.
+  Akku-only muss BLE, Matrix, Status und Audio ermöglichen; WLAN, NFC und
+  Pyramide bleiben dann aus. Nicht zulässige Zusatzlasten werden geordnet
+  abgeworfen beziehungsweise gar nicht freigegeben.
+- LiFePO₄ ist bevorzugte Planungschemie; Li-Ion ist Rückfalloption. Es gibt
+  keine manuelle Chemiewahl und keine parallele Detailentwicklung beider
+  Chemien.
+- Zwei bedrahtete 10-kΩ-NTCs, optional vier, bleiben als Sicherheitskonzept
+  offen; der externe NTC im austauschbaren Akkuträger muss thermisch und
+  elektrisch qualifiziert werden.
+- USB-Eingangsleistung, SYS, 3,3-V-Last und Batteriestrom werden getrennt
+  gemessen. Typische, garantierte und angenommene Werte sowie Lade-/Entlade-
+  richtung, Packspannung, Wandler-/Pfadverluste und Transienten sind getrennt
+  auszuweisen. Das vorhandene 2-A-JST-PH-Konzept ist kein Nachweis und muss
+  gegen Pack-, PCM- und Kabelgrenzen qualifiziert werden.
+- Der Batteriehalter zählt zum 75-EUR-Kostenrahmen; der vollständige
+  Akkupackpreis wird in den tatsächlichen Gesamtkosten geführt, 50 % mit
+  Sternchen auf das 75-EUR-Ziel angerechnet. Powerbank, Arbeitszeit,
+  Entwicklung und eigener 3D-Druck bleiben ausgeschlossen. Bluetooth bleibt
+  im Batteriebetrieb verfügbar; Recovery erfolgt ausschließlich über USB.
 
 ## Anforderungsmotivationen und Einordnung
 

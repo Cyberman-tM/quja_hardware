@@ -32,7 +32,7 @@ entkoppelter Puffer. Die 5-mF-Idealrechnung bei 3,3→2,7 V wird mit Toleranz,
 ESR und Temperaturreserve angesetzt; Lautstärke und reale Kapazität bleiben
 Messaufgaben.
 
-## Batteriegrenzen – vorläufige 6S-Planungsbasis
+## Historische Batteriegrenzen – vorläufige 6S-Planungsbasis
 
 Sechs AA-Zellen in Reihe sind die vorläufige elektrische Planungsbasis. Als
 Arbeitsbereich werden zunächst nur illustrativ 6,0–9,6 V aus 1,0–1,6 V je
@@ -59,6 +59,34 @@ allein durch Firmware behandelt werden.
 Messaufgaben: ESP32-RF-Pulsprofil, SD-Kartenklasse, NFC-Modul, Verstärker-
 Lautstärke, Reglerwirkungsgrad, 5-V-Kabelabfall, Batterie-Innenwiderstand,
 Kondensatorpuffer und 24-V-Fehlbestückungstest.
-## Ergänzende M05-Funktionsziele
+## Historische Ergänzende M05-Funktionsziele
 
-Die funktionale Zielvorgabe ist die gleichzeitige Leistungsaddition aller drei Quellen mit Priorität USB-Daten > USB-Strom > Batterie; reine Umschaltung genügt nicht. Beide USB-Eingänge werden für 5 V/3 A ausgelegt, ohne USB-PD, aber mit Begrenzung auf die tatsächlich freigegebene USB-Leistung. Die Simulation verwendet 3,3 V/2 A als Dauerziel plus Transientenreserve. Quellenstrom und Quellenspannung sind für alle drei Pfade zu messen. Adaptive Batteriereduzierung, zwei bedrahtete 10-kΩ-NTCs (optional vier), Sensordefekterkennung und hardwareseitige Latch-Abschaltung bleiben zu qualifizieren. Der Batteriehalter zählt zum 75-EUR-Ziel; Batterien und Powerbank nicht.
+Diese Dreiquellen-/AA-Angaben sind historisch. Sie werden nicht als aktueller
+Planungsstand fortgeschrieben.
+
+## M05 – aktuelles Akku-Lastbudget und Nachweisgrenzen
+
+Die aktuelle Planungsbasis ist ein gemeinsamer USB-C-Daten-/Energieanschluss
+plus austauschbarer geschützter 1S-Pack. LiFePO₄ ist bevorzugt, Li-Ion bleibt
+Rückfalloption. Ein separater USB-Stromeingang, sechs AA-Zellen und die frühere
+Dreiquellen-Addition sind historische Referenzen.
+
+| Betriebsfall | Zulässige Verbraucher / Arbeitswert | Vorläufige Leistungsrechnung | Nachweisgrenze |
+|---|---|---:|---|
+| Akku-only Grundbetrieb | BLE, Matrix, Status, Audio; WLAN/NFC/Pyramide aus | bisher ca. 0,25 A bei 3,3 V = 0,825 W; Packstrom parametrisch `Ipack = 3,3 V × Iload /(η × Vpack)` | tatsächliches BLE-/Audio-Profil, Pack-Minimalspannung und η messen |
+| USB-only/USB-Budget | USB-Datenbetrieb; Ladeleistung nur aus verbleibender zulässiger USB-Leistung | `PUSB = 5 V × IUSB`; Vor-Enumeration/100 mA, konfigurierte Stufe und Suspend getrennt | keine pauschale 500-mA-/3-A-Freigabe; bMaxPower, Messung und Portverhalten prüfen |
+| Supplement | USB vor Akku, Akku ergänzt nur bei zulässigem SYS-/Packstrom | bei angenommener η=90 % benötigt 1 A bei 3,3 V etwa 0,73 A aus 5 V oder 1,22 A aus einem 3,0-V-Pack | PowerPath-Regelung, Lastsprung, USB-Verlust, Stromteilung und Thermik messen |
+| Zentralziel | 3,3 V / 2 A Dauer plus Transientenreserve bleibt bestehen | 6,6 W Last; bei η=90 % und 3,0 V Pack etwa 2,44 A Packstrom | keine Reduktion der 2-A-Anforderung; Pack-/PCM-/Kabel-/Steckergrenzen nachweisen |
+
+Die 0,25-A-/0,825-W-Angabe ist ein vorhandener vorläufiger Arbeitswert, kein
+Messnachweis. Die Beispiele mit 90 % Wirkungsgrad und 3,0 V Packspannung sind
+Annahmen zur Skalierung. Eine betriebliche minimale Packspannung, die
+Wandler-/Pfadverluste, Transientenreserve und die PCM-Abschaltung einschließt,
+ist noch offen.
+
+Ladeanforderungen werden erst nach Packfestlegung abgeleitet: Kapazität,
+zulässiger Ladestrom, Ladeschlussspannung, NTC-Fenster, Timer und Ladeverlust.
+Der bisherige 2-A-JST-PH-Anschluss ist nicht als ausreichend angenommen. Zu
+prüfen sind Kontakt-/Kabelstrom, Pack-PCM-Dauer- und Spitzenstrom,
+Temperaturanstieg, Spannungsabfall und Verhalten bei USB-Verlust während
+gleichzeitiger Last.

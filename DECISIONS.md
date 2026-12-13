@@ -56,7 +56,11 @@ Statuswerte: Offen, Vorgeschlagen, Bestätigt, Verworfen, Überholt.
 - Alternativen: reine Quellenumschaltung; einzelne Quelle als ausreichende Begründung.
 - Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`, `M05-LEISTUNGSADDITION-SIMULATION-R6.md`
 - Einwände/Abweichungen: Topologie, Stromteilung, Thermik und Hardware-Latch sind offen; Simulation ist kein Realnachweis.
-- Entscheidung und Begründung: **Bestätigt** – Addition aller drei Quellen und Priorität USB-Daten > USB-Strom > Batterie bleiben funktional gefordert.
+- Entscheidung und Begründung: **Überholt** – die frühere Dreiquellen-
+  Leistungsaddition und Priorität USB-Daten > USB-Strom > Batterie wurden durch
+  die bestätigte Zweiquellen-/Akkubasis D-R6-012 ersetzt. Historische Nachweise
+  bleiben erhalten; USB vor Akku und Supplement Mode bleiben im neuen Rahmen
+  relevant.
 - Erneute Betrachtung: nur durch Nutzerentscheidung zur Produkteigenschaft.
 
 ## D-R6-006 – Allgemeine NFC-Funktion Type 2 und Type 4
@@ -106,8 +110,37 @@ Review-Statusdatei.
 - Alternativen: vier AA als bisherige Arbeitsbasis; konkrete Zell- oder Gehäuseanordnung.
 - Nachweise: `REQUIREMENTS.md`, `POWER-BUDGET-R6.md`, `M05-M07-ENERGIE-RECHERCHE-R6.md`
 - Einwände/Abweichungen: Mechanische Anordnung, Halteraufteilung, Zellchemie, Wandler- und Schutzschaltung bleiben offen. 6,0–9,6 V sind nur illustrative Arbeitswerte; Fehlbestückung mit sechs 4,2-V-Zellen ergibt 25,2 V.
-- Entscheidung und Begründung: **Vorgeschlagen** – sechs AA in Reihe dienen vorläufig als elektrische Planungsbasis; dies ist keine Architektur-, Gehäuse-, Layout- oder Fertigungsfreigabe.
+- Entscheidung und Begründung: **Überholt** – sechs AA in Reihe waren eine vorläufige elektrische Planungsbasis; die bestätigte Akku-Planungsbasis D-R6-012 ersetzt sie. Historische 6S-/AA-Unterlagen bleiben Referenz und werden nicht umgeschrieben.
 - Erneute Betrachtung: nach Gehäuseentwurf, Batterie-/Schutzprüfung und Wandlerqualifikation.
+
+## D-R6-012 – Wiederaufladbarer 1S-Akkupack und begrenztes M05-Lastbudget
+
+- Datum/Stand: 2026-12-13, M05
+- Betroffene Module: M05, M07, M12–M14
+- Zielsetzung und Motivation: Ein gemeinsamer USB-C-Daten-/Energieanschluss
+  soll mit einem austauschbaren, geschützten 1S-Akkupack ergänzt werden. Ein
+  integrierter PowerPath soll USB priorisieren und bei zulässiger USB-Leistung
+  echten Supplement Mode ermöglichen. Die Akkuvariante verbessert die
+  Austauschbarkeit gegenüber einer AA-Sonderanordnung, ohne eine beliebige
+  Packfreigabe zu behaupten.
+- Alternativen: bisherige AA-/6S-Planungsbasis; nicht parallele Detailauslegung
+  von LiFePO₄ und Li-Ion; fertige Ladeplatine, Herstellerreferenzschaltung oder
+  direkte M14-Integration.
+- Nachweise: `REQUIREMENTS.md`, `M05-AKKU-POWERPATH-MACHBARKEIT-R6.md`,
+  `POWER-BUDGET-R6.md`, Übergabeauftrag vom 13.12.2026.
+- Entscheidung und Begründung: **Bestätigt als Planungsbasis** – LiFePO₄ ist
+  bevorzugt, Li-Ion bleibt Rückfalloption. Ein separater USB-Stromeingang ist
+  nicht vorgesehen. 3,3 V/2 A Dauerstrom plus Transientenreserve bleibt
+  unverändert; Akku-only und Supplement werden nur mit den jeweils zulässigen
+  Lastkombinationen bewertet. Der externe NTC im austauschbaren Träger,
+  Fehlsteckschutz und hardwareseitige Ladesperre bleiben zu qualifizieren.
+- Kosten: 50 % des Akkupackpreises werden mit Sternchen auf das 75-EUR-Ziel
+  angerechnet; der volle Preis bleibt in den tatsächlichen Gesamtkosten.
+- Einwände/Abweichungen: Chemie, Packspannung, Kapazität, PCM, Lade-/Entlade-
+  strom, 2-A-JST-PH-Eignung, Kabel, NTC, PowerPath-IC und M14-Integration sind
+  nicht freigegeben. Keine Nutzer-Parallelschaltung loser Lithiumzellen.
+- Erneute Betrachtung: nach Lastbudget, Pack-/PCM-/Steckerqualifikation,
+  NTC-/Ladesperrtests und gemeinsamer Architekturentscheidung.
 
 ## D-R6-010 – USB-100-mA-Betrieb als Entwicklungsziel
 

@@ -389,3 +389,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Timerwerte, Pack-/PCM-/Kabelströme, 3,3-V-Buck-Boost-Thermik und reale
     Supplement-Übergänge. Keine Architektur-, Chemie-, Bauteil- oder
     Fertigungsfreigabe. Details: `M05-AKKU-POWERPATH-MACHBARKEIT-R6.md`.
+
+41. M05 neue Planungsbasis und Lastbudget 13.12.2026: LiFePO₄-Pack statt
+    AA ist die bevorzugte Planungsbasis; Li-Ion bleibt Rückfalloption. Ein
+    gemeinsamer USB-C-Daten-/Energieanschluss und integrierter PowerPath mit
+    echtem Supplement Mode werden untersucht. Akku-only umfasst BLE, Matrix,
+    Status und Audio; WLAN/NFC/Pyramide bleiben aus. Das 3,3-V-/2-A-Ziel plus
+    Transientenreserve bleibt unverändert. Offen sind die betriebliche
+    Minimalspannung, Pack-/PCM-/Kabelströme, Ladeparameter, NTC-Sitz und
+    Fehlerkette, USB-/SYS-/Akku-Messung, Lastabwurf, PowerPath-Verhalten sowie
+    der Nachweis, ob ein 2-A-JST-PH-Pfad tatsächlich genügt. Die früheren
+    Dreiquellen-/AA-Tests bleiben historische Referenzen. Details:
+    `POWER-BUDGET-R6.md`, `SAFETY-TESTPLAN-R6.md`.

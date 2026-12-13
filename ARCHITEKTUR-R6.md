@@ -19,7 +19,7 @@ zurück.
 | M02 A1-Matrix | Grundkonzept festgelegt | drei passive A1-Platinen, Matrix 5×14, vorhandene Dioden; A1 unverändert |
 | M03 Scan-MCU | bevorzugter Kandidat vorhanden | separater Scan-MCU; STM32G030K8T6 (C431631) bevorzugt, noch nicht endgültig qualifiziert |
 | M04 Anzeigen | verbindlich festgelegt | sieben logische Kanäle; SN74LVC595A + OE-PWM bevorzugt, ein Ausgang frei; technische Qualifikation offen |
-| M05 Energieversorgung | Grundkonzept festgelegt | drei Eingänge und Schutzanforderungen festgelegt; konkrete Versorgungstopologie offen |
+| M05 Energieversorgung | Grundkonzept festgelegt | gemeinsamer USB-C-Anschluss plus austauschbarer geschützter 1S-Pack; PowerPath-/Ladetopologie und Lastbudget offen |
 | M06 Audio | Grundkonzept festgelegt | MAX98357AETE+T, 3,3 V, I²S ohne MCLK, Mono und austauschbarer 8-Ω-Lautsprecher als bevorzugter Arbeitsstand |
 | M07 Ausfallwarnung | Grundkonzept festgelegt | unabhängiges Warnsystem mit kleiner Kondensatorreserve; Umsetzung offen |
 | M08 NFC | Grundkonzept festgelegt | Type 2/4, NDEF, UID/CC/APDU/Auth soweit Tag unterstützt; Modulqualifikation offen, RP2040-Testprojekt kompiliert |
@@ -73,20 +73,20 @@ Profil- oder Übersetzungslogik aus.
 
 ## Energie und Hauptschalter
 
-Die R6-Dreiquellenanforderung bleibt unverändert. Variante A (priorisierte
-Kombination von PC-USB, Zusatz-USB und Batterie) ist funktional bevorzugt,
-aber nicht entschieden; B und C bleiben Vergleichsarchitekturen. Eine
-gewöhnliche Power-MUX- oder Dioden-ODER-Schaltung wird nicht als Stromaddition
-gewertet, solange Stromteilung und Rückspeiseschutz nicht nachgewiesen sind.
+Die bestätigte M05-Planungsbasis ist ein gemeinsamer USB-C-Daten-/Energie-
+anschluss plus ein austauschbarer, konfektionierter und geschützter 1S-Pack.
+USB wird vor dem Akku priorisiert; ein integrierter PowerPath soll bei
+zulässiger USB-Leistung echten Supplement Mode ermöglichen. Der separate
+USB-Stromeingang und die frühere Dreiquellen-Architektur sind überholt; ihre
+Berichte und Simulationen bleiben historische Referenzen.
 
-Der aktuelle M05-Arbeitsentwurf für Variante A ist ein gemeinsamer 5-V-Bus
-mit drei separat geschützten, rückstromsperrenden eFuse-Pfaden; der Batterie-
-pfad erhält davor einen eigenen Buck-Boost. TPS2121/TPS2120 bleiben nur
-Vergleich für Zwei-Quellen-MUX bzw. Variante B/C. Batterie-Einzelzellmessung
-ist nicht zugesagt; Packspannung, zwei 10-kΩ-NTCs und unabhängiges
-Abschalt-Latch sind der konservative Arbeitsstand. M07 verwendet vorläufig
-einen entkoppelten 3-V-Piezo und etwa 6,8 mF Puffer. Details stehen in
-`M05-M07-ENERGIE-RECHERCHE-R6.md`; alle Punkte bleiben zu qualifizieren.
+LiFePO₄ ist die bevorzugte Planungschemie, Li-Ion bleibt Rückfalloption. Ein
+akkuspezifischer 3D-gedruckter Träger mit externem NTC-Sitz ist vorgesehen,
+aber nicht mechanisch ausgearbeitet. Pack, PCM, Kabel, Steckverbinder,
+Fehlsteckschutz, Hardware-Ladesperre und der 3,3-V-Buck-Boost bleiben offen.
+Das Lastbudget wird für Akku-only und Supplement getrennt von USB-Eingang,
+SYS, 3,3-V-Last und Batteriestrom geführt. M07 verwendet vorläufig einen
+entkoppelten 3-V-Piezo und etwa 6,8 mF Puffer; Details bleiben zu qualifizieren.
 
 Der dreistufige Hauptschalter führt nicht den Laststrom. ON gibt den normalen
 Pfad frei, OFF schaltet hardwareseitig ab, RECOVERY startet eine unabhängige
@@ -155,8 +155,10 @@ Bestandteil der Vorzugsarchitektur.
 ## Kostenstatus
 
 Das 75-EUR-Ziel umfasst Kaufteile, Platinen, Bestückung, Kaufmechanik,
-Versand und Steuern. Batterien, Powerbank, herausnehmbare Pyramide, eigener
-Druck, Arbeitszeit und Entwicklung sind ausgeschlossen. Die alte R6-BOM wird
+Versand und Steuern. Der vollständige Akkupackpreis wird in den tatsächlichen
+Gesamtkosten geführt; 50 % werden mit Sternchen auf das 75-EUR-Ziel
+angerechnet. Powerbank, herausnehmbare Pyramide, eigener Druck, Arbeitszeit
+und Entwicklung sind ausgeschlossen. Die alte R6-BOM wird
 nicht ungeprüft fortgeschrieben; die neue Modulwahl muss Kosten, GPIO, Energie
 und Platz gemeinsam aktualisieren.
 
@@ -178,6 +180,20 @@ und Platz gemeinsam aktualisieren.
   außerhalb des 75-EUR-Ziels; für Dockschutz, M04/M05/M08/M14 ist noch keine
   belastbare Summe vorhanden.
 ## Ergänzende bestätigte M05/M07-Funktionsanforderungen
+
+Der folgende aktuelle Planungszusatz ersetzt die unmittelbar anschließenden
+historischen Dreiquellen-/AA-Arbeitswerte: M05 untersucht einen gemeinsamen
+USB-C-Daten-/Energieanschluss plus einen austauschbaren geschützten 1S-Pack.
+LiFePO₄ ist bevorzugt, Li-Ion bleibt Rückfalloption. USB wird vor dem Akku
+priorisiert; ein integrierter PowerPath soll echten Supplement Mode liefern.
+Akku-only umfasst BLE, Matrix, Status und Audio; WLAN, NFC und Pyramide
+bleiben aus. USB-Eingangsleistung, SYS, 3,3-V-Last und Batteriestrom werden
+getrennt bewertet. 3,3 V/2 A plus Transientenreserve, NTC-/Ladesperre,
+Fehlsteckschutz und Recovery-Anforderungen bleiben erhalten. Das 2-A-JST-PH-
+Konzept ist nur ein zu prüfender Nachweis, keine Freigabe.
+
+Die folgenden beiden Absätze dokumentieren ausschließlich den historischen
+Dreiquellen-/AA-Stand und gelten nicht als aktuelle M05-Planungsbasis:
 
 Die priorisierte Addition aller drei Quellen ist verbindlich; eine reine Quellenumschaltung erfüllt sie nicht. Die Priorität lautet USB-Daten vor USB-Strom vor Batterie, möglichst konfigurierbar und mit abschaltbarer Batterieunterstützung. Beide USB-Eingänge werden hardwareseitig für 5 V/3 A dimensioniert, die tatsächliche Entnahme bleibt durch USB-Freigabe und ILIM begrenzt. Für die zentrale Versorgung gelten 3,3 V/2 A Dauerstrom plus Transientenreserve. Spannungs- und Strommessung aller drei Quellen, adaptive Batteriereduzierung und hardwareverriegelte Sicherheitsabschaltung bleiben zu qualifizieren.
 

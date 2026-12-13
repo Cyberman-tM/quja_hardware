@@ -438,3 +438,29 @@ aus.
   Controller auswählen oder LiFePO₄ festlegen; EV-Kit/Testaufbau und
   Hardware-Latch/NTC-Fehlerstrategie freigeben; tatsächliche Pack-/PCM-/Kabel-
   und Bestückungsdaten beschaffen.
+
+## Ergebnis – M05 bestätigte neue Planungsbasis und begrenztes Lastbudget – 13.12.2026
+
+- Der Git-Fetch-Fehler wurde geklärt: `git fetch origin` war zunächst wegen
+  fehlender Schreibrechte für `.git/FETCH_HEAD` blockiert. Mit den nötigen
+  Repository-Rechten lief der Fetch erfolgreich; `main` wurde per Fast-Forward
+  auf `origin/main`/`8957b99` gebracht. Es gab keine lokale Divergenz oder
+  ungesicherten Fremdänderungen.
+- Die bestätigte Planungsbasis wurde gezielt in `REQUIREMENTS.md` und
+  `DECISIONS.md` übernommen: gemeinsamer USB-C-Daten-/Energieanschluss,
+  geschützter austauschbarer 1S-Pack, LiFePO₄ bevorzugt, Li-Ion nur Rückfall,
+  integrierter PowerPath/Supplement als Untersuchungsrichtung. Der separate
+  USB-Eingang und die AA-/Dreiquellen-Planung sind als überholt/historisch
+  eingeordnet; historische Berichte und Simulationen blieben unverändert.
+- `POWER-BUDGET-R6.md` führt jetzt das aktuelle Akku-only-/USB-only-/Supplement-
+  Budget. BLE, Matrix, Status und Audio bleiben Akku-only; WLAN, NFC und
+  Pyramide bleiben aus. 3,3 V/2 A plus Transientenreserve wurde nicht reduziert.
+  USB-Eingangsleistung, SYS, 3,3-V-Last und Akku-/Ladestrom werden getrennt
+  behandelt; angenommene 90-%-Rechnungen sind als Annahmen markiert.
+- `ARCHITEKTUR-R6.md`, `BOM-KOSTEN-R6.md` und `SAFETY-TESTPLAN-R6.md` wurden
+  gezielt um aktuelle Akku-/PowerPath-, Kosten- und Prüfhinweise ergänzt.
+  Der 2-A-JST-PH-Pfad ist ausdrücklich kein Nachweis; Pack, PCM, Kabel,
+  NTC, Ladesperre, Ladeparameter und PowerPath-Lastsprünge bleiben offen.
+- `OPEN_ISSUES.md` Punkt 41 dokumentiert die verbleibenden Fragen. Keine neue
+  Simulation, kein Schaltplan, keine Firmware, keine Bestellung und keine
+  Freigabe. Der M05-Machbarkeitsbericht bleibt indikativ.

@@ -11,7 +11,7 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 | J1 | USB-C receptacle, MPN TBD | gemeinsamer USB-Daten-/Eingang |
 | D1 | USB-ESD/TVS, MPN TBD | VBUS/CC/D+/D−-Schutz, Vierfach-Interface |
 | U1 | TPS25200 bevorzugt, TPS2553 Vergleich; genaue Variante TBD | VBUS-eFuse, ILIM, Inrush, Default-USB-Stufe |
-| U2 | MAX77757HEFG360+ | LiFePO₄-1S PowerPath/Lader |
+| U2 | MAX77787HEWX+ | LiFePO₄-1S PowerPath/Lader, 3,60 V |
 | U3 | MAX4906 oder geeigneter DP/DM-MUX | BC1.2/ESP32-Datenpfad |
 | U4 | TPS63802DLAR | SYS→3V3 Buck-Boost |
 | U5 | INA3221 | USB/BAT/3V3 Messung |
@@ -19,12 +19,14 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 | F1 | Pack-Sicherung, Strom TBD | platinenseitige Absicherung offen |
 | Q2 | bidirektionaler Verpol-/Packschutz, MPN TBD | Schutzblock ausdrücklich offen |
 | J3 | NTC-Stecker, MPN TBD | externer 10-kΩ-NTC im Träger plus Rückleiter |
-| U6 | Hardware-THM-Kill/NTC-Fenster, MPN TBD | fail-safe Ladesperre, zweiter NTC offen |
+| U6 | Hardware-THM-/CHGENB-Fenster, MPN TBD | fail-safe Ladesperre, zweiter NTC offen |
 | L1 | 0.47 µH, `I_SAT ≥ 6 A` TBD | U4-Induktivität |
-| L2 | 0.47 µH, `I_SAT ≥ 6 A` TBD | MAX77757-Induktivität |
+| L2 | 0.47 µH, `I_SAT ≥ 6 A` TBD | MAX77787-Induktivität |
 | RFB1/RFB2 | 511 kΩ / 91 kΩ, 1 % | U4 nominal 3.31 V nach TI Table 10-5 |
 | R_NTC_BIAS | 10 kΩ, Kennlinie/Toleranz TBD | PVL → THM/NTC-Sense |
 | R_IFAST | 24.9 kΩ DNP/TBD | Pack-/Ladestrom erst qualifizieren |
+| R_VSET | 24.9 kΩ DNP/TBD | 3,60-V-Terminierung; H-Variante und Toleranzen prüfen |
+| R_INLIM | 24.9 kΩ DNP/TBD | unbekannter Adapter; nicht als 100-mA-Nachweis verwenden |
 | R_ENBST_LOW | 100 kΩ TBD | ENBST sicher Low |
 | C1–C12 | Referenz- und U4-Kapazitäten | DC-Bias/ESR/Bestückung TBD |
 | U7 | CC1/CC2-Hardwarekomparator, MPN TBD | Type-C-Rp-Stufe ohne Firmware auswerten |
@@ -35,35 +37,39 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 
 ```text
 J1.VBUS -> D1.VBUS -> U1.IN
-U1.OUT -> RSH1 -> USB_SENSE_AFTER_SHUNT -> U2.CHGIN(23,24)
+U1.OUT -> RSH1 -> USB_SENSE_AFTER_SHUNT -> U2.CHGIN(A2,B2,C2)
 J1.CC1 -> U2.CC1(5)
 J1.CC2 -> U2.CC2(4)
 J1.D+ -> D1.D+ -> M01_USB_D+ (bevorzugter direkter Host-Datenpfad)
 J1.D- -> D1.D- -> M01_USB_D- (bevorzugter direkter Host-Datenpfad)
-U3 bleibt als alternative MUX-Variante sichtbar; U2.DP(6)/DN(7) bleiben
-`MAX77757_DP_OPEN_TBD`/`MAX77757_DN_OPEN_TBD`, bis das EV-Kit den Betrieb mit
-beschalteten CC-Pins und offenen DP/DN nachweist.
-U2.INOKB(2) -> M01_USB_DET (pull-up on SYS/3V3 as qualified)
+U3 bleibt als alternative MUX-Variante sichtbar; U2.DP(F2)/DN(F3) bleiben
+`MAX77787_DP_OPEN_TBD`/`MAX77787_DN_OPEN_TBD`, bis das EV-Kit den Betrieb mit
+beschalteten CC-Pins und dem bevorzugten direkten Hostdatenpfad nachweist.
+U2.INOKB(D2) -> M01_USB_DET (pull-up on SYS/3V3 as qualified)
+U2.CHGENB(D3) <- CHG_ENABLE_SAFE (HIGH = Laden aus; Hardware-Freigabe erforderlich)
+U2.STBY(E3) <- USB_SUSPEND_SAFE (Default/Reset und CHGIN-STBY-Eigenstrom TBD)
+U2.INLIM(B1) <- R_INLIM nach GND (gilt nur bei unbekanntem Adapter)
+U2.VSET(C1) <- R_VSET nach GND (3,60-V-H-Konfiguration TBD)
 U1.ILIM/EN <- USB_ILIM_DEFAULT + USB_RUN_PERMIT (default safe; U8/TBD)
 U7.CC1/CC2 -> USB_CC_1P5A_TBD / USB_CC_3A_TBD -> U8
 USB_VBUS_RAW -> R6/R7 -> M01_VBUS_DET_TBD (vor U1, hochohmig)
 
-U2.BST(1) -- C_BST 0.1uF -- U2.LX(20,21)
-U2.LX(20,21) -- L_U2 0.47uH -- U2.SYS(15,16)
-U2.BYP(22) -- C_BYP 10uF || 22uF -- GND
-U2.SYS(15,16) -- C_SYS 2x10uF -- GND
-J2.PACK+ -> F1 -> Q2 (bidirektionaler Verpol-/Packschutz TBD) -> RSH2 -> BAT_SENSE_SYS -> U2.BATT(13,14)
+U2.BST(A1) -- C_BST 0.1uF -- U2.LX(A4,A5,B4,B5)
+U2.LX(A4,A5,B4,B5) -- L_U2 0.47uH -- U2.SYS(D4,D5,D6)
+U2.BYP(A3,B3,C3) -- C_BYP 10uF || 22uF -- PGND
+U2.SYS(D4,D5,D6) -- C_SYS 2x10uF -- PGND
+J2.PACK+ -> F1 -> Q2 (bidirektionaler Verpol-/Packschutz TBD) -> RSH2 -> BAT_SENSE_SYS -> U2.BATT(E4,E5,E6)
 J2.PACK- -> Q2.PACK_GND; Rückführung/Verpolschutz nachzuweisen, nicht überbrückt
 Q2.REV_FAULT_TBD -> offene Hardware-Fehlerauswertung
 BAT_SENSE_SYS -- C_BATT 10uF -- GND
-U2.VDD(10) -- 2.2uF -- GND
-U2.PVL(17) -- 2.2uF -- GND
-U2.IFAST(12) -- 24.9k reference/DNP until pack current is set -- GND
-J3.NTC_SENSE -> NTC_SENSE -> U2.THM(11); J3.NTC_RETURN -> GND
+U2.VDD(F4) -- 2.2uF -- GND
+U2.PVL(C6) -- 2.2uF -- PGND
+U2.IFAST(D1) -- 24.9k reference/DNP until pack current is set -- GND
+J3.NTC_SENSE -> NTC_SENSE -> U2.THM(F6); J3.NTC_RETURN -> GND
 U2.PVL -> R_NTC_BIAS -> NTC_SENSE
-Q1/U6 open-drain CHG_KILL_L -> U2.THM(11)
-U2.ENBST(8) -> R_ENBST_LOW -> GND
-U2.STAT(3) -> M04/DEBUG_STAT (optional pull-up)
+Q1/U6 hardware CHG_ENABLE_SAFE -> U2.CHGENB(D3); U2.THM(F6) remains active
+U2.ENBST(E2) -> R_ENBST_LOW -> GND
+U2.STAT(C4) -> M04/DEBUG_STAT (optional pull-up)
 
 U2.SYS -> U4.VIN(10); U4.GND(8), AGND(3) -> GND
 U4.EN(1) <- 3V3_EN; U4.MODE(2) -> GND (PFM working state)
@@ -92,9 +98,11 @@ jeweiligen Gegenstelle erwartbar und kein Freigabenachweis.
 - `USB_RUN_PERMIT`: inactive until the USB state machine has a valid reason
   to leave the conservative input limit; exact hardware implementation TBD.
 - `ENBST`: hard-pulled low; reverse boost is not a permitted normal state.
-- `CHG_KILL_L`: asserted for missing/invalid NTC, missing pack, latch fault,
-  reset-safe state, or unqualified pack. The exact window/latch is TBD and is
-  the primary safety blocker.
+- `CHGENB`: hardware-default high (charging disabled) because MAX77787 has an
+  internal pulldown; only a validated pack/NTC/latch window may pull it low.
+  MCU reset or an open MCU pin must not enable charging.
+- `THM`: MAX77787-H NTC monitoring remains active; NTC open/short and the
+  external hardware window must both result in charging disabled.
 - `3V3_EN`: hardware-controlled; no firmware-only safety cutoff.
 - D+/D−: charger path active during detection, ESP32 path only after the
   detection handover is valid; never connect both active drivers in parallel.
@@ -131,10 +139,10 @@ ein AP2-Blocker; die U1/U7/U8-Struktur ist eine Arbeitsvariante, keine Auswahl.
 
 ## Required pre-layout checks
 
-1. Verify every U2 pin against the exact `MAX77757HEFG360+` datasheet and
+1. Verify every U2 ball group against the exact `MAX77787HEWX+` datasheet and
    the manufacturer reference schematic.
-2. Derive `IFAST`, NTC bias and THM thresholds from the selected pack and
-   MAX77757H limits; do not populate reference values blindly.
+2. Derive `IFAST`, `VSET`, `INLIM`, NTC bias and THM thresholds from the
+   selected pack and MAX77787H limits; do not populate reference values blindly.
 3. Derive U1 ILIM/EN values for the allowed USB states, including reset,
    pre-enumeration and suspend; include eFuse and MAX77757 input current.
 4. Check U4 inductor saturation, effective capacitance, UVLO and thermal

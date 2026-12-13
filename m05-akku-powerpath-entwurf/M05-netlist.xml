@@ -1,1466 +1,4243 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<export version="E">
-  <design>
-    <source>C:\Users\chris\Documents\ChatGPT\quja_hardware\m05-akku-powerpath-entwurf\M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch</source>
-    <date>2026-12-13T22:56:37</date>
-    <tool>Eeschema 10.0.8</tool>
-    <sheet number="1" name="/" tstamps="/">
-      <title_block>
-        <title>M05 Akku-PowerPath – konsistenter Review-Teilschaltplan</title>
-        <company/>
-        <rev>M05-review-1</rev>
-        <date>2026-12-13</date>
-        <source>M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch</source>
-        <comment number="1" value="NETLIST.md ist Master; Sicherheits- und USB-Blöcke bleiben TBD"/>
-        <comment number="2" value="Kein Produktionslayout und keine Freigabe"/>
-        <comment number="3" value=""/>
-        <comment number="4" value=""/>
-        <comment number="5" value=""/>
-        <comment number="6" value=""/>
-        <comment number="7" value=""/>
-        <comment number="8" value=""/>
-        <comment number="9" value=""/>
-      </title_block>
-    </sheet>
-  </design>
-  <components>
-    <comp ref="C1">
-      <value>C_BST 0.1 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>09779410-c731-5f91-acc4-a74e0da07564</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C2">
-      <value>C_BYP 10 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>c6273975-2ff8-5d1c-b00b-e9babb87b8ed</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C3">
-      <value>C_BYP 22 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>ffe2af90-61ea-5948-8918-979c76904e3d</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C4">
-      <value>C_SYS 10 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>38c0aa0c-877c-5b28-ae1b-0a930610c64e</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C5">
-      <value>C_SYS 10 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>86b4b938-90e7-5e57-81d3-584445aa7291</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C6">
-      <value>C_BATT 10 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>c06b57bd-0a3d-535d-b90b-60214ce75b5c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C7">
-      <value>C_VDD 2.2 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>69d89321-2202-521e-ab8e-a7b304c68efa</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C8">
-      <value>C_PVL 2.2 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf21b66b-491a-563e-9087-4b5323b03c18</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C9">
-      <value>C_CHGIN 2.2 uF</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>e8ea76d1-a101-5f13-9fbb-552c09b509c1</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C10">
-      <value>C_U4_IN 10 uF effective TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>4051043b-b957-578c-a311-5d3e6fa64c81</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C11">
-      <value>C_U4_OUT 22 uF effective TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>3d882697-c33b-5562-8451-aac01a1a34c6</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C12">
-      <value>C_U4_OUT 22 uF effective TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f81dd856-a21c-59bf-bb48-033ae495ea53</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D1">
-      <value>USB ESD/TVS / MPN TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="ESD4" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d3f13e60-4e14-5bcd-ab90-5e28ac169203</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="F1">
-      <value>Pack fuse / current TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>3366b7d7-3b7f-5c0a-a6a4-49faee17ec3d</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J1">
-      <value>USB-C receptacle / MPN TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="USB_C" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>87b8a9ec-2d4c-5702-88f6-ab687331cea1</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-            <pin num="8"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J2">
-      <value>Protected 1S pack / JST-PH candidate</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PACK" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>958c658d-faa9-517f-b725-f3f1e84e147f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J3">
-      <value>External 10 kOhm NTC / MPN TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="NTC" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>9cef9298-92ac-59e8-b112-5be945976142</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="L1">
-      <value>L_U4 0.47 uH, ISAT &gt;= 6 A TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>92d6e55c-5786-505c-b289-221b43b097f6</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="L2">
-      <value>L_U2 0.47 uH, ISAT &gt;= 6 A TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a227b288-fba1-57d5-9d2b-79c0446c28ed</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="Q2">
-      <value>Bidirectional reverse-polarity protection / TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PACK_PROTECT" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>4bd0d3dc-d1b3-5d67-b07f-3deee0a0cc53</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R1">
-      <value>R_NTC_BIAS 10 kOhm TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>68d7cddd-68ce-51c9-a1d7-0d50222afa7e</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R2">
-      <value>R_IFAST 24.9 kOhm DNP/TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>c90c8bdc-570f-5943-8423-9dda4f98e3dd</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R3">
-      <value>R_ENBST_LOW 100 kOhm TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>dd2b57aa-a92a-5be8-a71a-7546f10d8400</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R4">
-      <value>RFB1 511 kOhm 1%</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>53cf792b-e6f1-50d3-9f07-e335c25d52e3</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R5">
-      <value>RFB2 91 kOhm 1%</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>eb38138a-76e9-531c-b9ae-05875f85ee0d</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R6">
-      <value>VBUS_DET high-side 100 kOhm 1%</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>13d1ee15-7c6b-5bde-b258-d606a6da1cfd</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R7">
-      <value>VBUS_DET low-side 150 kOhm 1%</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>76bc0526-481a-5458-b1d8-853ad9fdf219</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RSH1">
-      <value>USB shunt, value/Kelvin TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>fca235f2-f4f9-5097-8e2a-0543588924f3</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RSH2">
-      <value>BAT bidirectional shunt, polarity/value TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>47916ddd-058a-5d45-a3d0-a37e3bf23a39</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RSH3">
-      <value>3V3 load shunt, value/Kelvin TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="PASSIVE2" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>bee94a1d-2852-535e-98eb-c32b53dc653f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U1">
-      <value>TPS25200 preferred / TPS2553 alternative; exact variant TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="TPS25947" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>9c5bbc54-a6dd-578e-9930-0cd321c6cf0b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-            <pin num="8"/>
-            <pin num="9"/>
-            <pin num="10"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U2">
-      <value>MAX77757HEFG360+</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="MAX77757" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f22152e1-d281-5788-8725-ff5cd9dd801f</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-            <pin num="8"/>
-            <pin num="9"/>
-            <pin num="10"/>
-            <pin num="11"/>
-            <pin num="12"/>
-            <pin num="13"/>
-            <pin num="14"/>
-            <pin num="15"/>
-            <pin num="16"/>
-            <pin num="17"/>
-            <pin num="18"/>
-            <pin num="19"/>
-            <pin num="20"/>
-            <pin num="21"/>
-            <pin num="22"/>
-            <pin num="23"/>
-            <pin num="24"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U3">
-      <value>DP/DM MUX alternative only; direct host data preferred / TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="DPDM_MUX" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>5f19b343-ecca-51db-8641-3f10fd8e0423</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-            <pin num="8"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U4">
-      <value>TPS63802DLAR</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="TPS63802" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>537d63c0-d4e0-5e06-af53-098d71dfe4cc</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-            <pin num="8"/>
-            <pin num="9"/>
-            <pin num="10"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U5">
-      <value>INA3221 / shunts and address TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="INA3221" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>563af5bb-14f2-5411-b763-a5daa017f25a</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-            <pin num="8"/>
-            <pin num="9"/>
-            <pin num="10"/>
-            <pin num="11"/>
-            <pin num="12"/>
-            <pin num="13"/>
-            <pin num="14"/>
-            <pin num="15"/>
-            <pin num="16"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U6">
-      <value>Hardware THM inhibit / window TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="THM_KILL" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>fb723f92-366e-5381-8ef5-32ff506c1610</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U7">
-      <value>CC threshold comparator / exact MPN TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="CC_HARDWARE" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>58f19f3b-3865-57b1-9921-d31cac589e16</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="U8">
-      <value>USB current-state logic / hardware TBD</value>
-      <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="M05" part="USB_STATE" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1946d0ad-bab0-5f7a-be4a-68f03081ee25</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-            <pin num="3"/>
-            <pin num="4"/>
-            <pin num="5"/>
-            <pin num="6"/>
-            <pin num="7"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-  </components>
-  <libparts>
-    <libpart lib="M05" part="CC_HARDWARE">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">CC_HARDWARE</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="CC1" type="passive"/>
-        <pin num="2" name="CC2" type="passive"/>
-        <pin num="3" name="VBUS" type="passive"/>
-        <pin num="4" name="GND" type="passive"/>
-        <pin num="5" name="USB_CC_1P5A_TBD" type="passive"/>
-        <pin num="6" name="USB_CC_3A_TBD" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="DPDM_MUX">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">DP/DM MUX alternative only; direct host data preferred / TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="VCC" type="passive"/>
-        <pin num="2" name="GND" type="passive"/>
-        <pin num="3" name="COM_D+" type="passive"/>
-        <pin num="4" name="COM_D-" type="passive"/>
-        <pin num="5" name="CHG_D+" type="passive"/>
-        <pin num="6" name="CHG_D-" type="passive"/>
-        <pin num="7" name="HOST_D+" type="passive"/>
-        <pin num="8" name="HOST_D-" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="ESD4">
-      <fields>
-        <field name="Reference">D</field>
-        <field name="Value">USB ESD/TVS / MPN TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="VBUS" type="passive"/>
-        <pin num="2" name="CC1" type="passive"/>
-        <pin num="3" name="D+" type="passive"/>
-        <pin num="4" name="D-" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="INA3221">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">INA3221 / shunts and address TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="IN1+" type="passive"/>
-        <pin num="2" name="IN1-" type="passive"/>
-        <pin num="3" name="IN2+" type="passive"/>
-        <pin num="4" name="IN2-" type="passive"/>
-        <pin num="5" name="IN3+" type="passive"/>
-        <pin num="6" name="IN3-" type="passive"/>
-        <pin num="7" name="GND" type="passive"/>
-        <pin num="8" name="SCL" type="passive"/>
-        <pin num="9" name="SDA" type="passive"/>
-        <pin num="10" name="ALERT1" type="passive"/>
-        <pin num="11" name="ALERT2" type="passive"/>
-        <pin num="12" name="PV" type="passive"/>
-        <pin num="13" name="A0" type="passive"/>
-        <pin num="14" name="A1" type="passive"/>
-        <pin num="15" name="NC15" type="passive"/>
-        <pin num="16" name="NC16" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="MAX77757">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">MAX77757HEFG360+</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="BST" type="passive"/>
-        <pin num="2" name="INOKB" type="passive"/>
-        <pin num="3" name="STAT" type="passive"/>
-        <pin num="4" name="CC2" type="passive"/>
-        <pin num="5" name="CC1" type="passive"/>
-        <pin num="6" name="DP" type="passive"/>
-        <pin num="7" name="DN" type="passive"/>
-        <pin num="8" name="ENBST" type="passive"/>
-        <pin num="9" name="GND" type="passive"/>
-        <pin num="10" name="VDD" type="passive"/>
-        <pin num="11" name="THM" type="passive"/>
-        <pin num="12" name="IFAST" type="passive"/>
-        <pin num="13" name="BATT" type="passive"/>
-        <pin num="14" name="BATT" type="passive"/>
-        <pin num="15" name="SYS" type="passive"/>
-        <pin num="16" name="SYS" type="passive"/>
-        <pin num="17" name="PVL" type="passive"/>
-        <pin num="18" name="PGND" type="passive"/>
-        <pin num="19" name="PGND" type="passive"/>
-        <pin num="20" name="LX" type="passive"/>
-        <pin num="21" name="LX" type="passive"/>
-        <pin num="22" name="BYP" type="passive"/>
-        <pin num="23" name="CHGIN" type="passive"/>
-        <pin num="24" name="CHGIN" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="NTC">
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">External 10 kOhm NTC / MPN TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="NTC_SENSE" type="passive"/>
-        <pin num="2" name="NTC_RETURN" type="passive"/>
-        <pin num="3" name="SHIELD_TBD" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="PACK">
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">Protected 1S pack / JST-PH candidate</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="PACK+" type="passive"/>
-        <pin num="2" name="PACK-" type="passive"/>
-        <pin num="3" name="ID_TBD" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="PACK_PROTECT">
-      <fields>
-        <field name="Reference">Q</field>
-        <field name="Value">Pack reverse-polarity / protection TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="PACK_FUSED+" type="passive"/>
-        <pin num="2" name="BAT_PROTECTED+" type="passive"/>
-        <pin num="3" name="PACK_GND" type="passive"/>
-        <pin num="4" name="REV_FAULT_TBD" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="PASSIVE2">
-      <fields>
-        <field name="Reference">R</field>
-        <field name="Value">PASSIVE</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="A" type="passive"/>
-        <pin num="2" name="B" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="THM_KILL">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">Hardware THM inhibit / window TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="THM_NODE" type="passive"/>
-        <pin num="2" name="CHG_KILL_L" type="passive"/>
-        <pin num="3" name="GND" type="passive"/>
-        <pin num="4" name="FAULT_LATCH_TBD" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="TPS25947">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">TPS25200 preferred / TPS2553 alternative; exact variant TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="IN" type="passive"/>
-        <pin num="2" name="OUT" type="passive"/>
-        <pin num="3" name="ILIM" type="passive"/>
-        <pin num="4" name="EN" type="passive"/>
-        <pin num="5" name="GND" type="passive"/>
-        <pin num="6" name="dVdt" type="passive"/>
-        <pin num="7" name="CT" type="passive"/>
-        <pin num="8" name="FAULT" type="passive"/>
-        <pin num="9" name="PG" type="passive"/>
-        <pin num="10" name="NC10" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="TPS63802">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">TPS63802DLAR</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="EN" type="passive"/>
-        <pin num="2" name="MODE" type="passive"/>
-        <pin num="3" name="AGND" type="passive"/>
-        <pin num="4" name="FB" type="passive"/>
-        <pin num="5" name="PG" type="passive"/>
-        <pin num="6" name="VOUT" type="passive"/>
-        <pin num="7" name="L2" type="passive"/>
-        <pin num="8" name="GND" type="passive"/>
-        <pin num="9" name="L1" type="passive"/>
-        <pin num="10" name="VIN" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="USB_C">
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">USB-C receptacle / MPN TBD</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="VBUS" type="passive"/>
-        <pin num="2" name="GND" type="passive"/>
-        <pin num="3" name="CC1" type="passive"/>
-        <pin num="4" name="CC2" type="passive"/>
-        <pin num="5" name="D+" type="passive"/>
-        <pin num="6" name="D-" type="passive"/>
-        <pin num="7" name="SHIELD" type="passive"/>
-        <pin num="8" name="VBUS2" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="M05" part="USB_STATE">
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">USB_STATE</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="CC_1P5A" type="passive"/>
-        <pin num="2" name="CC_3A" type="passive"/>
-        <pin num="3" name="VBUS_DET" type="passive"/>
-        <pin num="4" name="USB_CONFIGURED_TBD" type="passive"/>
-        <pin num="5" name="USB_SUSPEND_TBD" type="passive"/>
-        <pin num="6" name="USB_ILIM_DEFAULT_TBD" type="passive"/>
-        <pin num="7" name="USB_RUN_PERMIT_TBD" type="passive"/>
-      </pins>
-    </libpart>
-  </libparts>
-  <libraries>
-    <library logical="M05">
-      <uri>${KIPRJMOD}/M05.kicad_sym</uri>
-    </library>
-  </libraries>
-  <nets>
-    <net code="1" name="/3V3" class="Default">
-      <node ref="C11" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="C12" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="R4" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="RSH3" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U3" pin="8" pinfunction="HOST_D-_8" pintype="passive"/>
-      <node ref="U4" pin="5" pinfunction="PG_5" pintype="passive"/>
-      <node ref="U5" pin="12" pinfunction="PV_12" pintype="passive"/>
-      <node ref="U5" pin="5" pinfunction="IN3+_5" pintype="passive"/>
-    </net>
-    <net code="2" name="/3V3_EN_TBD" class="Default">
-      <node ref="U4" pin="10" pinfunction="VIN_10" pintype="passive"/>
-    </net>
-    <net code="3" name="/3V3_LOAD_SENSE+" class="Default">
-      <node ref="RSH3" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="U5" pin="11" pinfunction="ALERT2_11" pintype="passive"/>
-    </net>
-    <net code="4" name="/3V3_PG_TBD" class="Default">
-      <node ref="U4" pin="6" pinfunction="VOUT_6" pintype="passive"/>
-    </net>
-    <net code="5" name="/BAT_PROTECTED+" class="Default">
-      <node ref="Q2" pin="3" pinfunction="PACK_GND_3" pintype="passive"/>
-    </net>
-    <net code="6" name="/BAT_SENSE_SYS" class="Default">
-      <node ref="C6" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="RSH2" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="U2" pin="11" pinfunction="THM_11" pintype="passive"/>
-      <node ref="U2" pin="12" pinfunction="IFAST_12" pintype="passive"/>
-      <node ref="U5" pin="13" pinfunction="A0_13" pintype="passive"/>
-    </net>
-    <net code="7" name="/BAT_SHUNT_PACK+" class="Default">
-      <node ref="RSH2" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U5" pin="14" pinfunction="A1_14" pintype="passive"/>
-    </net>
-    <net code="8" name="/BST" class="Default">
-      <node ref="C1" pin="2" pinfunction="B_2" pintype="passive"/>
-    </net>
-    <net code="9" name="/CHG_KILL_L_TBD" class="Default">
-      <node ref="U6" pin="3" pinfunction="GND_3" pintype="passive"/>
-    </net>
-    <net code="10" name="/ENBST_NODE" class="Default">
-      <node ref="R3" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U2" pin="17" pinfunction="PVL_17" pintype="passive"/>
-    </net>
-    <net code="11" name="/FAULT_LATCH_TBD" class="Default">
-      <node ref="U6" pin="1" pinfunction="THM_NODE_1" pintype="passive"/>
-    </net>
-    <net code="12" name="/FB_3V3" class="Default">
-      <node ref="R4" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R5" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U4" pin="7" pinfunction="L2_7" pintype="passive"/>
-    </net>
-    <net code="13" name="/GND" class="Default">
-      <node ref="C10" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C11" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C12" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C2" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C3" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C4" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C5" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C6" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C7" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C8" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="C9" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="J1" pin="7" pinfunction="SHIELD_7" pintype="passive"/>
-      <node ref="J3" pin="2" pinfunction="NTC_RETURN_2" pintype="passive"/>
-      <node ref="R2" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R3" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R5" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R7" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="U1" pin="6" pinfunction="dVdt_6" pintype="passive"/>
-      <node ref="U2" pin="16" pinfunction="SYS_16" pintype="passive"/>
-      <node ref="U2" pin="6" pinfunction="DP_6" pintype="passive"/>
-      <node ref="U2" pin="7" pinfunction="DN_7" pintype="passive"/>
-      <node ref="U3" pin="7" pinfunction="HOST_D+_7" pintype="passive"/>
-      <node ref="U4" pin="3" pinfunction="AGND_3" pintype="passive"/>
-      <node ref="U4" pin="8" pinfunction="GND_8" pintype="passive"/>
-      <node ref="U4" pin="9" pinfunction="L1_9" pintype="passive"/>
-      <node ref="U5" pin="10" pinfunction="ALERT1_10" pintype="passive"/>
-      <node ref="U6" pin="2" pinfunction="CHG_KILL_L_2" pintype="passive"/>
-      <node ref="U7" pin="3" pinfunction="VBUS_3" pintype="passive"/>
-    </net>
-    <net code="14" name="/IFAST_TBD" class="Default">
-      <node ref="R2" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U2" pin="13" pinfunction="BATT_13" pintype="passive"/>
-    </net>
-    <net code="15" name="/INA_A0_TBD" class="Default">
-      <node ref="U5" pin="4" pinfunction="IN2-_4" pintype="passive"/>
-    </net>
-    <net code="16" name="/INA_A1_TBD" class="Default">
-      <node ref="U5" pin="3" pinfunction="IN2+_3" pintype="passive"/>
-    </net>
-    <net code="17" name="/INA_ALERT1_TBD" class="Default">
-      <node ref="U5" pin="7" pinfunction="GND_7" pintype="passive"/>
-    </net>
-    <net code="18" name="/INA_ALERT2_TBD" class="Default">
-      <node ref="U5" pin="6" pinfunction="IN3-_6" pintype="passive"/>
-    </net>
-    <net code="19" name="/LX_U2" class="Default">
-      <node ref="C1" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="L2" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U2" pin="24" pinfunction="CHGIN_24" pintype="passive"/>
-      <node ref="U2" pin="4" pinfunction="CC2_4" pintype="passive"/>
-      <node ref="U2" pin="5" pinfunction="CC1_5" pintype="passive"/>
-    </net>
-    <net code="20" name="/M01_I2C_SCL" class="Default">
-      <node ref="U5" pin="9" pinfunction="SDA_9" pintype="passive"/>
-    </net>
-    <net code="21" name="/M01_I2C_SDA" class="Default">
-      <node ref="U5" pin="8" pinfunction="SCL_8" pintype="passive"/>
-    </net>
-    <net code="22" name="/M01_USB_D+" class="Default">
-      <node ref="D1" pin="2" pinfunction="CC1_2" pintype="passive"/>
-      <node ref="U3" pin="2" pinfunction="GND_2" pintype="passive"/>
-    </net>
-    <net code="23" name="/M01_USB_D-" class="Default">
-      <node ref="D1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
-      <node ref="U3" pin="1" pinfunction="VCC_1" pintype="passive"/>
-    </net>
-    <net code="24" name="/M01_USB_DET" class="Default">
-      <node ref="U2" pin="23" pinfunction="CHGIN_23" pintype="passive"/>
-    </net>
-    <net code="25" name="/M01_VBUS_DET_TBD" class="Default">
-      <node ref="R6" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="R7" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U8" pin="5" pinfunction="USB_SUSPEND_TBD_5" pintype="passive"/>
-    </net>
-    <net code="26" name="/M04_DEBUG_STAT_TBD" class="Default">
-      <node ref="U2" pin="22" pinfunction="BYP_22" pintype="passive"/>
-    </net>
-    <net code="27" name="/MAX77757_DN_OPEN_TBD" class="Default">
-      <node ref="U2" pin="18" pinfunction="PGND_18" pintype="passive"/>
-    </net>
-    <net code="28" name="/MAX77757_DP_OPEN_TBD" class="Default">
-      <node ref="U2" pin="19" pinfunction="PGND_19" pintype="passive"/>
-    </net>
-    <net code="29" name="/NC15" class="Default">
-      <node ref="U5" pin="2" pinfunction="IN1-_2" pintype="passive"/>
-    </net>
-    <net code="30" name="/NC16" class="Default">
-      <node ref="U5" pin="1" pinfunction="IN1+_1" pintype="passive"/>
-    </net>
-    <net code="31" name="/NTC_SENSE" class="Default">
-      <node ref="J3" pin="3" pinfunction="SHIELD_TBD_3" pintype="passive"/>
-      <node ref="R1" pin="1" pinfunction="A_1" pintype="passive"/>
-    </net>
-    <net code="32" name="/NTC_SHIELD_TBD" class="Default">
-      <node ref="J3" pin="1" pinfunction="NTC_SENSE_1" pintype="passive"/>
-    </net>
-    <net code="33" name="/PACK_FUSED+" class="Default">
-      <node ref="F1" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="Q2" pin="4" pinfunction="REV_FAULT_TBD_4" pintype="passive"/>
-    </net>
-    <net code="34" name="/PACK_GND" class="Default">
-      <node ref="J2" pin="2" pinfunction="PACK-_2" pintype="passive"/>
-      <node ref="Q2" pin="2" pinfunction="BAT_PROTECTED+_2" pintype="passive"/>
-    </net>
-    <net code="35" name="/PACK_ID_TBD" class="Default">
-      <node ref="J2" pin="1" pinfunction="PACK+_1" pintype="passive"/>
-    </net>
-    <net code="36" name="/PACK_RAW+" class="Default">
-      <node ref="F1" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="J2" pin="3" pinfunction="ID_TBD_3" pintype="passive"/>
-    </net>
-    <net code="37" name="/PVL" class="Default">
-      <node ref="C8" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="R1" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U2" pin="8" pinfunction="ENBST_8" pintype="passive"/>
-    </net>
-    <net code="38" name="/REV_FAULT_TBD" class="Default">
-      <node ref="Q2" pin="1" pinfunction="PACK_FUSED+_1" pintype="passive"/>
-    </net>
-    <net code="39" name="/SW_3V3_A" class="Default">
-      <node ref="L1" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U4" pin="2" pinfunction="MODE_2" pintype="passive"/>
-    </net>
-    <net code="40" name="/SW_3V3_B" class="Default">
-      <node ref="L1" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="U4" pin="4" pinfunction="FB_4" pintype="passive"/>
-    </net>
-    <net code="41" name="/SYS" class="Default">
-      <node ref="C10" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="C4" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="C5" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="L2" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="U2" pin="10" pinfunction="VDD_10" pintype="passive"/>
-      <node ref="U2" pin="9" pinfunction="GND_9" pintype="passive"/>
-      <node ref="U4" pin="1" pinfunction="EN_1" pintype="passive"/>
-    </net>
-    <net code="42" name="/THM_NODE" class="Default">
-      <node ref="U2" pin="14" pinfunction="BATT_14" pintype="passive"/>
-      <node ref="U6" pin="4" pinfunction="FAULT_LATCH_TBD_4" pintype="passive"/>
-    </net>
-    <net code="43" name="/U1_NC10_TBD" class="Default">
-      <node ref="U1" pin="1" pinfunction="IN_1" pintype="passive"/>
-    </net>
-    <net code="44" name="/U2_BYP" class="Default">
-      <node ref="C2" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="C3" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U2" pin="3" pinfunction="STAT_3" pintype="passive"/>
-    </net>
-    <net code="45" name="/U2_VDD" class="Default">
-      <node ref="C7" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U2" pin="15" pinfunction="SYS_15" pintype="passive"/>
-    </net>
-    <net code="46" name="/USB_CC1" class="Default">
-      <node ref="D1" pin="3" pinfunction="D+_3" pintype="passive"/>
-      <node ref="J1" pin="6" pinfunction="D-_6" pintype="passive"/>
-      <node ref="U2" pin="20" pinfunction="LX_20" pintype="passive"/>
-      <node ref="U7" pin="6" pinfunction="USB_CC_3A_TBD_6" pintype="passive"/>
-    </net>
-    <net code="47" name="/USB_CC2" class="Default">
-      <node ref="J1" pin="5" pinfunction="D+_5" pintype="passive"/>
-      <node ref="U2" pin="21" pinfunction="LX_21" pintype="passive"/>
-      <node ref="U7" pin="5" pinfunction="USB_CC_1P5A_TBD_5" pintype="passive"/>
-    </net>
-    <net code="48" name="/USB_CC_1P5A_TBD" class="Default">
-      <node ref="U7" pin="2" pinfunction="CC2_2" pintype="passive"/>
-      <node ref="U8" pin="7" pinfunction="USB_RUN_PERMIT_TBD_7" pintype="passive"/>
-    </net>
-    <net code="49" name="/USB_CC_3A_TBD" class="Default">
-      <node ref="U7" pin="1" pinfunction="CC1_1" pintype="passive"/>
-      <node ref="U8" pin="6" pinfunction="USB_ILIM_DEFAULT_TBD_6" pintype="passive"/>
-    </net>
-    <net code="50" name="/USB_CONFIGURED_TBD" class="Default">
-      <node ref="U8" pin="4" pinfunction="USB_CONFIGURED_TBD_4" pintype="passive"/>
-    </net>
-    <net code="51" name="/USB_CT_TBD" class="Default">
-      <node ref="U1" pin="4" pinfunction="EN_4" pintype="passive"/>
-    </net>
-    <net code="52" name="/USB_D+_RAW" class="Default">
-      <node ref="J1" pin="4" pinfunction="CC2_4" pintype="passive"/>
-      <node ref="U3" pin="6" pinfunction="CHG_D-_6" pintype="passive"/>
-    </net>
-    <net code="53" name="/USB_D-_RAW" class="Default">
-      <node ref="J1" pin="3" pinfunction="CC1_3" pintype="passive"/>
-      <node ref="U3" pin="5" pinfunction="CHG_D+_5" pintype="passive"/>
-    </net>
-    <net code="54" name="/USB_DN_CHG" class="Default">
-      <node ref="U3" pin="3" pinfunction="COM_D+_3" pintype="passive"/>
-    </net>
-    <net code="55" name="/USB_DP_CHG" class="Default">
-      <node ref="U3" pin="4" pinfunction="COM_D-_4" pintype="passive"/>
-    </net>
-    <net code="56" name="/USB_DVDT_TBD" class="Default">
-      <node ref="U1" pin="5" pinfunction="GND_5" pintype="passive"/>
-    </net>
-    <net code="57" name="/USB_FAULT_TBD" class="Default">
-      <node ref="U1" pin="3" pinfunction="ILIM_3" pintype="passive"/>
-    </net>
-    <net code="58" name="/USB_ILIM_DEFAULT_TBD" class="Default">
-      <node ref="U1" pin="8" pinfunction="FAULT_8" pintype="passive"/>
-      <node ref="U8" pin="2" pinfunction="CC_3A_2" pintype="passive"/>
-    </net>
-    <net code="59" name="/USB_IN_PROTECTED" class="Default">
-      <node ref="RSH1" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U1" pin="9" pinfunction="PG_9" pintype="passive"/>
-      <node ref="U5" pin="16" pinfunction="NC16_16" pintype="passive"/>
-    </net>
-    <net code="60" name="/USB_PG_TBD" class="Default">
-      <node ref="U1" pin="2" pinfunction="OUT_2" pintype="passive"/>
-    </net>
-    <net code="61" name="/USB_RUN_PERMIT_TBD" class="Default">
-      <node ref="U1" pin="7" pinfunction="CT_7" pintype="passive"/>
-      <node ref="U8" pin="1" pinfunction="CC_1P5A_1" pintype="passive"/>
-    </net>
-    <net code="62" name="/USB_SENSE_AFTER_SHUNT" class="Default">
-      <node ref="C9" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="RSH1" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="U2" pin="1" pinfunction="BST_1" pintype="passive"/>
-      <node ref="U2" pin="2" pinfunction="INOKB_2" pintype="passive"/>
-      <node ref="U5" pin="15" pinfunction="NC15_15" pintype="passive"/>
-    </net>
-    <net code="63" name="/USB_SHIELD_TBD" class="Default">
-      <node ref="J1" pin="2" pinfunction="GND_2" pintype="passive"/>
-    </net>
-    <net code="64" name="/USB_SUSPEND_TBD" class="Default">
-      <node ref="U8" pin="3" pinfunction="VBUS_DET_3" pintype="passive"/>
-    </net>
-    <net code="65" name="/USB_VBUS_RAW" class="Default">
-      <node ref="D1" pin="4" pinfunction="D-_4" pintype="passive"/>
-      <node ref="J1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
-      <node ref="J1" pin="8" pinfunction="VBUS2_8" pintype="passive"/>
-      <node ref="R6" pin="2" pinfunction="B_2" pintype="passive"/>
-      <node ref="U1" pin="10" pinfunction="NC10_10" pintype="passive"/>
-      <node ref="U7" pin="4" pinfunction="GND_4" pintype="passive"/>
-    </net>
-  </nets>
-</export>
+(export
+	(version "E")
+	(design
+		(source "C:\\Users\\chris\\Documents\\ChatGPT\\quja_hardware\\m05-akku-powerpath-entwurf\\M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+		(date "2026-12-13T23:38:10")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "M05 Akku-PowerPath – konsistenter Review-Teilschaltplan")
+				(company)
+				(rev "M05-review-1")
+				(date "2026-12-13")
+				(source "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+				(comment
+					(number "1")
+					(value "NETLIST.md ist Master; Sicherheits- und USB-Blöcke bleiben TBD")
+				)
+				(comment
+					(number "2")
+					(value "Kein Produktionslayout und keine Freigabe")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "C_BST 0.1 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "09779410-c731-5f91-acc4-a74e0da07564")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "C_BYP 10 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c6273975-2ff8-5d1c-b00b-e9babb87b8ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "C_BYP 22 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ffe2af90-61ea-5948-8918-979c76904e3d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "C_SYS 10 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "38c0aa0c-877c-5b28-ae1b-0a930610c64e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "C_SYS 10 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "86b4b938-90e7-5e57-81d3-584445aa7291")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "C_BATT 10 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c06b57bd-0a3d-535d-b90b-60214ce75b5c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "C_VDD 2.2 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "69d89321-2202-521e-ab8e-a7b304c68efa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "C_PVL 2.2 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bf21b66b-491a-563e-9087-4b5323b03c18")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "C_CHGIN 2.2 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e8ea76d1-a101-5f13-9fbb-552c09b509c1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "C_U4_IN 10 uF effective TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4051043b-b957-578c-a311-5d3e6fa64c81")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "C_U4_OUT 22 uF effective TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3d882697-c33b-5562-8451-aac01a1a34c6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "C_U4_OUT 22 uF effective TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f81dd856-a21c-59bf-bb48-033ae495ea53")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "USB ESD/TVS / MPN TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "ESD4")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d3f13e60-4e14-5bcd-ab90-5e28ac169203")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "Pack fuse / current TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3366b7d7-3b7f-5c0a-a6a4-49faee17ec3d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "USB-C receptacle / MPN TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "USB_C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "87b8a9ec-2d4c-5702-88f6-ab687331cea1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A1")
+						)
+						(pin
+							(num "D2")
+						)
+						(pin
+							(num "C4")
+						)
+						(pin
+							(num "E1")
+						)
+						(pin
+							(num "F1")
+						)
+						(pin
+							(num "F2")
+						)
+						(pin
+							(num "F3")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "Protected 1S pack / JST-PH candidate")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PACK")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "958c658d-faa9-517f-b725-f3f1e84e147f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "External 10 kOhm NTC / MPN TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "NTC")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9cef9298-92ac-59e8-b112-5be945976142")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "L_U4 0.47 uH, ISAT >= 6 A TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "92d6e55c-5786-505c-b289-221b43b097f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "L_U2 0.47 uH, ISAT >= 6 A TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a227b288-fba1-57d5-9d2b-79c0446c28ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q2")
+			(value "Bidirectional reverse-polarity protection / TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PACK_PROTECT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4bd0d3dc-d1b3-5d67-b07f-3deee0a0cc53")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "R_NTC_BIAS 10 kOhm TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "68d7cddd-68ce-51c9-a1d7-0d50222afa7e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "R_IFAST 24.9 kOhm DNP/TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c90c8bdc-570f-5943-8423-9dda4f98e3dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "R_ENBST_LOW 100 kOhm TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dd2b57aa-a92a-5be8-a71a-7546f10d8400")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "RFB1 511 kOhm 1%")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "53cf792b-e6f1-50d3-9f07-e335c25d52e3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "RFB2 91 kOhm 1%")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "eb38138a-76e9-531c-b9ae-05875f85ee0d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "VBUS_DET high-side 100 kOhm 1%")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "13d1ee15-7c6b-5bde-b258-d606a6da1cfd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "VBUS_DET low-side 150 kOhm 1%")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "76bc0526-481a-5458-b1d8-853ad9fdf219")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RSH1")
+			(value "USB shunt, value/Kelvin TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fca235f2-f4f9-5097-8e2a-0543588924f3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RSH2")
+			(value "BAT bidirectional shunt, polarity/value TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "47916ddd-058a-5d45-a3d0-a37e3bf23a39")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RSH3")
+			(value "3V3 load shunt, value/Kelvin TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bee94a1d-2852-535e-98eb-c32b53dc653f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "TPS25200 preferred / TPS2553 alternative; exact variant TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "TPS25947")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9c5bbc54-a6dd-578e-9930-0cd321c6cf0b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "E2")
+						)
+						(pin
+							(num "F5")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "MAX77787HEWX+ (grouped WLP review symbol)")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "MAX77787")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f22152e1-d281-5788-8725-ff5cd9dd801f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A1")
+						)
+						(pin
+							(num "D2")
+						)
+						(pin
+							(num "C4")
+						)
+						(pin
+							(num "E1")
+						)
+						(pin
+							(num "F1")
+						)
+						(pin
+							(num "F2")
+						)
+						(pin
+							(num "F3")
+						)
+						(pin
+							(num "E2")
+						)
+						(pin
+							(num "F5")
+						)
+						(pin
+							(num "F4")
+						)
+						(pin
+							(num "F6")
+						)
+						(pin
+							(num "D1")
+						)
+						(pin
+							(num "E4")
+						)
+						(pin
+							(num "E5")
+						)
+						(pin
+							(num "D4")
+						)
+						(pin
+							(num "D5")
+						)
+						(pin
+							(num "C6")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "A4")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "A3")
+						)
+						(pin
+							(num "A2")
+						)
+						(pin
+							(num "B2")
+						)
+						(pin
+							(num "D3")
+						)
+						(pin
+							(num "E3")
+						)
+						(pin
+							(num "B1")
+						)
+						(pin
+							(num "C1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "DP/DM MUX alternative only; direct host data preferred / TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "DPDM_MUX")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f19b343-ecca-51db-8641-3f10fd8e0423")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "TPS63802DLAR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "TPS63802")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "537d63c0-d4e0-5e06-af53-098d71dfe4cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "INA3221 / shunts and address TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "INA3221")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "563af5bb-14f2-5411-b763-a5daa017f25a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "Hardware THM inhibit / window TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "THM_KILL")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fb723f92-366e-5381-8ef5-32ff506c1610")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "CC threshold comparator / exact MPN TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "CC_HARDWARE")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "58f19f3b-3865-57b1-9921-d31cac589e16")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "USB current-state logic / hardware TBD")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "USB_STATE")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1946d0ad-bab0-5f7a-be4a-68f03081ee25")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "M05")
+			(part "CC_HARDWARE")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "CC_HARDWARE")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "USB_CC_1P5A_TBD")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "USB_CC_3A_TBD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "DPDM_MUX")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "DP/DM MUX alternative only; direct host data preferred / TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "COM_D+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "COM_D-")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "CHG_D+")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "CHG_D-")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "HOST_D+")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "HOST_D-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "ESD4")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "USB ESD/TVS / MPN TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "D-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "INA3221")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "INA3221 / shunts and address TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN1+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN1-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "IN2+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "IN2-")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "IN3+")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "IN3-")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "SCL")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "SDA")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "ALERT1")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "ALERT2")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "PV")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "A0")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "NC15")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "NC16")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "MAX77787")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MAX77787HEWX+ (grouped WLP review symbol)")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "A1")
+					(name "BST")
+					(type "passive")
+				)
+				(pin
+					(num "A2")
+					(name "CHGIN")
+					(type "passive")
+				)
+				(pin
+					(num "A3")
+					(name "BYP")
+					(type "passive")
+				)
+				(pin
+					(num "A4")
+					(name "LX")
+					(type "passive")
+				)
+				(pin
+					(num "A5")
+					(name "LX")
+					(type "passive")
+				)
+				(pin
+					(num "A6")
+					(name "PGND")
+					(type "passive")
+				)
+				(pin
+					(num "B1")
+					(name "INLIM")
+					(type "passive")
+				)
+				(pin
+					(num "B2")
+					(name "CHGIN")
+					(type "passive")
+				)
+				(pin
+					(num "B6")
+					(name "PGND")
+					(type "passive")
+				)
+				(pin
+					(num "C1")
+					(name "VSET")
+					(type "passive")
+				)
+				(pin
+					(num "C4")
+					(name "STAT")
+					(type "passive")
+				)
+				(pin
+					(num "C6")
+					(name "PVL")
+					(type "passive")
+				)
+				(pin
+					(num "D1")
+					(name "IFAST")
+					(type "passive")
+				)
+				(pin
+					(num "D2")
+					(name "INOKB")
+					(type "passive")
+				)
+				(pin
+					(num "D3")
+					(name "CHGENB")
+					(type "passive")
+				)
+				(pin
+					(num "D4")
+					(name "SYS")
+					(type "passive")
+				)
+				(pin
+					(num "D5")
+					(name "SYS")
+					(type "passive")
+				)
+				(pin
+					(num "E1")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "E2")
+					(name "ENBST")
+					(type "passive")
+				)
+				(pin
+					(num "E3")
+					(name "STBY")
+					(type "passive")
+				)
+				(pin
+					(num "E4")
+					(name "BATT")
+					(type "passive")
+				)
+				(pin
+					(num "E5")
+					(name "BATT")
+					(type "passive")
+				)
+				(pin
+					(num "F1")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "F2")
+					(name "DP")
+					(type "passive")
+				)
+				(pin
+					(num "F3")
+					(name "DN")
+					(type "passive")
+				)
+				(pin
+					(num "F4")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "F5")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "F6")
+					(name "THM")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "NTC")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "External 10 kOhm NTC / MPN TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "NTC_SENSE")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "NTC_RETURN")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SHIELD_TBD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "PACK")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Protected 1S pack / JST-PH candidate")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "PACK+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "PACK-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "ID_TBD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "PACK_PROTECT")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Pack reverse-polarity / protection TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "PACK_FUSED+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "BAT_PROTECTED+")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "PACK_GND")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "REV_FAULT_TBD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "PASSIVE2")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "PASSIVE")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "THM_KILL")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Hardware THM inhibit / window TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "THM_NODE")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "CHG_KILL_L")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "FAULT_LATCH_TBD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "TPS25947")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS25200 preferred / TPS2553 alternative; exact variant TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "OUT")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "ILIM")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "EN")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "dVdt")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "CT")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "NC10")
+					(type "passive")
+				)
+				(pin
+					(num "E2")
+					(name "FAULT")
+					(type "passive")
+				)
+				(pin
+					(num "F5")
+					(name "PG")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "TPS63802")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS63802DLAR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "EN")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "MODE")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "AGND")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "FB")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "PG")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "VOUT")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "L2")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "L1")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "VIN")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "USB_C")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USB-C receptacle / MPN TBD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "8")
+					(name "VBUS2")
+					(type "passive")
+				)
+				(pin
+					(num "A1")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "C4")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "D2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "E1")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "F1")
+					(name "D+")
+					(type "passive")
+				)
+				(pin
+					(num "F2")
+					(name "D-")
+					(type "passive")
+				)
+				(pin
+					(num "F3")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "USB_STATE")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "USB_STATE")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "CC_1P5A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "CC_3A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VBUS_DET")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "USB_CONFIGURED_TBD")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "USB_SUSPEND_TBD")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "USB_ILIM_DEFAULT_TBD")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "USB_RUN_PERMIT_TBD")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "M05")
+			(uri "${KIPRJMOD}/M05.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/3V3")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RSH3")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "HOST_D-_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "PG_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "12")
+				(pinfunction "PV_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "IN3+_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/3V3_EN_TBD")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "10")
+				(pinfunction "VIN_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/3V3_LOAD_SENSE+")
+			(class "Default")
+			(node
+				(ref "RSH3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "11")
+				(pinfunction "ALERT2_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/3V3_PG_TBD")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "VOUT_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/BAT_PROTECTED+")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "3")
+				(pinfunction "PACK_GND_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/BAT_SENSE_SYS")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RSH2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D1")
+				(pinfunction "IFAST_D1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "F6")
+				(pinfunction "THM_F6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "13")
+				(pinfunction "A0_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/BAT_SHUNT_PACK+")
+			(class "Default")
+			(node
+				(ref "RSH2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "14")
+				(pinfunction "A1_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/BST")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/CHG_ENABLE_SAFE")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "D3")
+				(pinfunction "CHGENB_D3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CHG_KILL_L_TBD")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/ENBST_NODE")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "C6")
+				(pinfunction "PVL_C6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/FAULT_LATCH_TBD")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "THM_NODE_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/FB_3V3")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "L2_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "F3")
+				(pinfunction "SHIELD_F3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "NTC_RETURN_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "dVdt_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D5")
+				(pinfunction "SYS_D5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "F2")
+				(pinfunction "DP_F2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "F3")
+				(pinfunction "DN_F3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "HOST_D+_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "AGND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "L1_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "10")
+				(pinfunction "ALERT1_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "CHG_KILL_L_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "VBUS_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/IFAST_TBD")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "E4")
+				(pinfunction "BATT_E4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/INA_A0_TBD")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "IN2-_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/INA_A1_TBD")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "IN2+_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/INA_ALERT1_TBD")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/INA_ALERT2_TBD")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "IN3-_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/LX_U2")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "B2")
+				(pinfunction "CHGIN_B2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "E1")
+				(pinfunction "CC2_E1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "F1")
+				(pinfunction "CC1_F1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/M01_I2C_SCL")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "9")
+				(pinfunction "SDA_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/M01_I2C_SDA")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "SCL_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/M01_USB_D+")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "CC1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/M01_USB_D-")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "VBUS_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/M01_USB_DET")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "A2")
+				(pinfunction "CHGIN_A2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/M01_VBUS_DET_TBD")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "USB_SUSPEND_TBD_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/M04_DEBUG_STAT_TBD")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "A3")
+				(pinfunction "BYP_A3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/MAX77787_DN_OPEN_TBD")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "A6")
+				(pinfunction "PGND_A6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/MAX77787_DP_OPEN_TBD")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "B6")
+				(pinfunction "PGND_B6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/NC15")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "IN1-_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/NC16")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "IN1+_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/NTC_SENSE")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "SHIELD_TBD_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/NTC_SHIELD_TBD")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "NTC_SENSE_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/PACK_FUSED+")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "4")
+				(pinfunction "REV_FAULT_TBD_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/PACK_GND")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "PACK-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "2")
+				(pinfunction "BAT_PROTECTED+_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/PACK_ID_TBD")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "PACK+_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/PACK_RAW+")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "ID_TBD_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/PVL")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "E2")
+				(pinfunction "ENBST_E2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/REV_FAULT_TBD")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "1")
+				(pinfunction "PACK_FUSED+_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/SW_3V3_A")
+			(class "Default")
+			(node
+				(ref "L1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "MODE_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/SW_3V3_B")
+			(class "Default")
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "FB_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/SYS")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "F4")
+				(pinfunction "VDD_F4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "F5")
+				(pinfunction "GND_F5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "EN_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/THM_NODE")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "E5")
+				(pinfunction "BATT_E5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "FAULT_LATCH_TBD_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/U1_NC10_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/U2_BYP")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "C4")
+				(pinfunction "STAT_C4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/U2_INLIM_TBD")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "B1")
+				(pinfunction "INLIM_B1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/U2_VDD")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D4")
+				(pinfunction "SYS_D4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/U2_VSET_3V6_TBD")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "C1")
+				(pinfunction "VSET_C1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/USB_CC1")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "3")
+				(pinfunction "D+_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "F2")
+				(pinfunction "D-_F2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "A4")
+				(pinfunction "LX_A4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "USB_CC_3A_TBD_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/USB_CC2")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "F1")
+				(pinfunction "D+_F1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "A5")
+				(pinfunction "LX_A5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "USB_CC_1P5A_TBD_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/USB_CC_1P5A_TBD")
+			(class "Default")
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "CC2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "USB_RUN_PERMIT_TBD_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/USB_CC_3A_TBD")
+			(class "Default")
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "CC1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "USB_ILIM_DEFAULT_TBD_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/USB_CONFIGURED_TBD")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "USB_CONFIGURED_TBD_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/USB_CT_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "EN_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/USB_D+_RAW")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "E1")
+				(pinfunction "CC2_E1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "CHG_D-_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "/USB_D-_RAW")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "C4")
+				(pinfunction "CC1_C4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "CHG_D+_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "/USB_DN_CHG")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "COM_D+_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/USB_DP_CHG")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "COM_D-_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/USB_DVDT_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "/USB_FAULT_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "ILIM_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "/USB_ILIM_DEFAULT_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "E2")
+				(pinfunction "FAULT_E2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "CC_3A_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "/USB_IN_PROTECTED")
+			(class "Default")
+			(node
+				(ref "RSH1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "F5")
+				(pinfunction "PG_F5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "16")
+				(pinfunction "NC16_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "63")
+			(name "/USB_PG_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "OUT_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "/USB_RUN_PERMIT_TBD")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "CT_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "CC_1P5A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "/USB_SENSE_AFTER_SHUNT")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "RSH1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "A1")
+				(pinfunction "BST_A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D2")
+				(pinfunction "INOKB_D2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "15")
+				(pinfunction "NC15_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "/USB_SHIELD_TBD")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "D2")
+				(pinfunction "GND_D2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
+			(name "/USB_SUSPEND_SAFE")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "E3")
+				(pinfunction "STBY_E3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "68")
+			(name "/USB_SUSPEND_TBD")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "VBUS_DET_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "/USB_VBUS_RAW")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "4")
+				(pinfunction "D-_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "VBUS2_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "A1")
+				(pinfunction "VBUS_A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "NC10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "passive")
+			)
+		)
+	)
+)

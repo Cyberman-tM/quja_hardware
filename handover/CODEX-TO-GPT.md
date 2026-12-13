@@ -36,3 +36,26 @@
   mit Repository-Berechtigung.
 - Offene technische Fragen bleiben unverändert in `OPEN_ISSUES.md`, besonders
   die blockierte AP2a-Auswahl und die Voraussetzungen für einen EV-Kit-Test.
+
+## M05 AP3 – MAX77787-Umstellung und Akkupfad/Ladesicherheit, 13.12.2026
+
+- `MAX77787HEWX+` ist als vorläufige Arbeitsbasis dokumentiert; `D-R6-013`
+  hält ausdrücklich fest, dass dies keine Bauteil-, Chemie-, Sicherheits- oder
+  Fertigungsfreigabe ist. Die H-/3,60-V-Variante bleibt LiFePO₄-spezifisch.
+- `M05-MAX77787-AP3-LADESICHERHEIT-R6.md` ergänzt Ballgruppen, VSET/IFAST/
+  INLIM, zwei-NTC-Konzept, back-to-back-FET-Schutz als TBD-Arbeitskonzept,
+  CHGENB-Fail-safe-Grundzustand, Zustandsmatrix, Prüfplan und Kostenlücken.
+- `m05-akku-powerpath-entwurf/NETLIST.md` und das KiCad-Arbeitssymbol führen
+  MAX77787 sowie sichtbare `CHGENB`, `STBY`, `INLIM` und `VSET`-Schnittstellen.
+  Der WLP-Fan-out ist ein gruppiertes Review-Symbol, kein Footprint- oder
+  Produktionsnachweis. Netzliste, PDF und ERC wurden neu erzeugt.
+- ERC: 0 Fehler; 39 nicht unterdrückte Verstöße (35 Ein-Pin-Labelwarnungen,
+  3 bestehende Symbolabweichungen, 1 neue MAX77787-Symbolprüfung). Die neue
+  Symbolprüfung bleibt als offener technischer Befund dokumentiert.
+- `OPEN_ISSUES.md` Punkt 46 und der übergeordnete Entwurfsbericht wurden
+  aktualisiert. REQUIREMENTS und A1-/PCB-Toolchain bleiben unverändert.
+- Verbleibend: EVK-/Referenznachweis, Symbol-/WLP-Prüfung, CHGENB-/THM-
+  Fenster/Latch, Pack-/PCM-/Kabelgrenzen, Verpolungs-/Rückstromschutz,
+  IFAST/VSET/INLIM-Toleranzen, STBY/OFF/RECOVERY, USB-Default/Suspend und
+  reale Messungen. Keine Bestellung, Lithium-Fehlbestückung, Simulation,
+  PCB- oder Fertigungsfreigabe.

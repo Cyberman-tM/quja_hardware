@@ -171,3 +171,29 @@ Review-Statusdatei.
   `M05-REGELZELLE-STUFE6B-STATUS-R6.md`.
 - Einwände: Elektrische Untauglichkeit ist nicht festgestellt; ein Ersatz-
   regler mit tatsächlich ngspice-kompatiblem Herstellerartefakt bleibt offen.
+
+## D-R6-013 – MAX77787 als M05-AP3-Arbeitsbasis
+
+- Datum/Stand: 2026-12-13, M05 AP3
+- Betroffene Module: M05, M07, M14
+- Status: **Vorläufige Arbeitsentscheidung**, keine Bauteil-, Chemie-,
+  Sicherheits- oder Fertigungsfreigabe.
+- Zielsetzung: Den gemeinsamen USB-C-/1S-PowerPath mit integriertem
+  Supplement Mode auf einer Controller-Variante weiter untersuchen, ohne die
+  USB- und Akku-Sicherheitsanforderungen zu reduzieren.
+- Entscheidung und Begründung: `MAX77787HEWX+` wird gegenüber dem bisherigen
+  MAX77757-Arbeitsstand als weitere Entwicklungsbasis verwendet, weil CC,
+  BC1.2, AICL, `INLIM`, `STBY`, `CHGENB`, THM, PowerPath und
+  True-Disconnect in einem Controller zusammenliegen. Die H-Variante ist
+  ausschließlich für LiFePO₄/3,60 V vorgesehen. `CHGENB` wird wegen des
+  internen Pulldowns mit hardwareseitigem Default HIGH (Laden aus) geplant.
+- Nachweise: `M05-USB-INTEGRATIONSVERGLEICH-R6.md`,
+  `M05-MAX77787-AP3-LADESICHERHEIT-R6.md`,
+  `M05-AKKU-POWERPATH-ENTWURF-R6.md`, MAX77787-Datenblatt und EVK-Unterlage.
+- Einwände/Abweichungen: WLP-Fan-out, Bestückbarkeit, VSET-/IFAST-/INLIM-
+  Toleranzen, Pack-/PCM-/Kabelgrenzen, NTC-/CHGENB-Fenster/Latch,
+  Verpolungs-/Fehlsteckschutz, STBY/Recovery, DP/DN, USB-Default und reale
+  Supplement-Übergänge sind offen. MAX77757 bleibt technische Referenz;
+  Li-Ion benötigt weiterhin einen 4,20-V-Controller.
+- Erneute Betrachtung: nach EVK-/Referenztest, Pack-/NTC-/Ladesperr-
+  qualifikation und gemeinsamer Architekturentscheidung.

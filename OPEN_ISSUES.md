@@ -463,3 +463,16 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     MAX77787 und Zusatzkomponenten fehlen; keine fehlenden Positionen als 0 EUR.
     Keine REQUIREMENTS-/DECISIONS-Änderung, kein KiCad-Update, kein PCB-Layout
     und keine Freigabe.
+
+46. M05 MAX77787-Umstellung und AP3 Akkupfad/Ladesicherheit 13.12.2026:
+    `MAX77787HEWX+` ist die neue Arbeitsbasis für den LiFePO₄-/3,60-V-Pfad;
+    der bisherige MAX77757-Entwurf wird nicht als MAX77787-Pinout
+    weiterverwendet. Der AP3-Arbeitsstand unter
+    `M05-MAX77787-AP3-LADESICHERHEIT-R6.md` ordnet die 6×6-WLP-Ballgruppen
+    zu und legt die Sicherheitsannahme fest: `CHGENB` muss wegen des internen
+    Pulldowns bei Reset, fehlender Firmware, NTC-/Packfehler und Latchfehler
+    hardwareseitig auf Ladeabschaltung gehalten werden. NTC-/THM-Überwachung,
+    Hardware-Fenster/Latch, Packschutz, UVLO, IFAST, STBY/ENBST, Timer,
+    WLP-Fan-out und EV-Kit-Nachweis bleiben offen. Keine
+    Bauteil-/Chemie-/Architektur- oder Fertigungsfreigabe; kein Lithium-
+    Fehlbestückungstest.

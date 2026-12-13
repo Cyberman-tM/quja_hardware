@@ -17,9 +17,6 @@ MAX77757HEFG360+ bleibt Rückfalloption. Dies ist keine finale Bauteil-,
 Chemie-, Sicherheits- oder Fertigungsfreigabe. Anforderungen unverändert.
 Keine weitere allgemeine Ladecontroller-/Akku-Marktrecherche.
 
-Vor Arbeitsbeginn origin/main tatsächlich abgleichen (bei Sandboxproblemen
-Berechtigungen anfordern; bei fehlendem Abgleich STOP). REQUIREMENTS.md,
-OPEN_ISSUES.md, AGENTS.md und nur relevante aktive M05-Unterlagen lesen.
 
 ### 1. Umstellung des bestehenden Entwurfs
 

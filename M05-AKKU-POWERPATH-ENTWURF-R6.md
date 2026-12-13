@@ -12,12 +12,28 @@ Dieser Entwurf verbindet erstmals die USB-C-Eingangsseite, den
 `MAX77787HEWX+` wird in diesem Arbeitspaket nicht parallel entworfen, sondern
 bleibt Rückfallkandidat. `ISL91127IRNZ-T7A` bleibt Alternative zum TPS63802.
 
-Der Entwurf ist als textuelle Netzliste unter
-`m05-akku-powerpath-entwurf/NETLIST.md` abgelegt. KiCad ist in der
-Arbeitsumgebung nicht installiert; deshalb gibt es noch keine `.kicad_sch`-
-Datei und kein PCB-Layout. Die Netzliste ist für eine spätere Übertragung in
-KiCad strukturiert und enthält Pinmapping, Grundzustände und offene
-Sicherheitsannahmen.
+Die textuelle Netzliste unter `m05-akku-powerpath-entwurf/NETLIST.md` bleibt
+die verbindliche Arbeitsbeschreibung für Pinmapping, Grundzustände und offene
+Sicherheitsannahmen. Zusätzlich liegt dort jetzt der eigenständige KiCad-
+Schaltplan `M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch`; ein PCB-Layout gibt es
+nicht.
+
+## KiCad- und ERC-Ergebnis
+
+Der Schaltplan wurde mit der vorhandenen Installation KiCad 10.0.8 unter
+`C:\Program Files\KiCad\10.0\bin` erzeugt. `kicad-cli.exe` ist nicht im
+PATH, der absolute Aufruf funktioniert. Die Sandbox kann den KiCad-HKCU-
+Registry-Schlüssel nicht schreiben; für die endgültige Prüfung wurde deshalb
+der vorhandene CLI-Aufruf mit zusätzlichen Berechtigungen wiederholt.
+
+Die ERC-Prüfung ist in `m05-akku-powerpath-entwurf/M05-ERC.json` dokumentiert
+und endet mit **0 Verstößen**. Die verwendeten generischen Anschluss-Symbole
+sind ausdrücklich Interface-Platzhalter: alle noch nicht freigegebenen Pins
+sind als `no_connect` gekennzeichnet, während die logischen Netznamen und
+offenen Blöcke in `NETLIST.md` geführt werden. Das ist kein Nachweis einer
+fertigen Beschaltung. Insbesondere USB-Stromfreigabe/D+/D−, fail-safe
+NTC/THM-Latch, Pack-/PCM-/JST-PH-Grenzen, TPS63802-2-A-Nachweis und
+OFF/RECOVERY bleiben BLOCKIERT/TBD.
 
 ## 2. Vereinfachtes Schaltbild
 

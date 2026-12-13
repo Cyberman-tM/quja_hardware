@@ -315,3 +315,15 @@ Auftrag: einen ersten zusammenhängenden, reviewfähigen M05-Schaltungsentwurf e
 7. Statische Pin-/Netz- und ERC-Prüfung, nachvollziehbare Grenzwert-/Leistungsrechnungen, Zustands-/Fehlertabelle, kompakter Prüfplan für spätere nichtdestruktive Tests. Vollständige vorläufige M05-Teil-BOM einschließlich Referenzpassiven, Schutz, Messung, Steckern, PCB-/Bestückungsanteilen, Kostenbandbreiten bei 10 Stück und Preisquellen; 50%-Packanrechnung mit Sternchen und tatsächliche Vollkosten getrennt. Keine vollständige Neukalkulation anderer Module.
 
 Ergebnis: reviewfähiger Schaltplan/Netzliste und kompakter Entwurfsbericht (z.B. M05-AKKU-POWERPATH-ENTWURF-R6.md), Teil-BOM, offene Fragen und Quellen. Bei ungelöster sicherheitskritischer Funktion explizit BLOCKIERT/Entwurfsannahme markieren, keine erfundene Lösung oder Freigabe. Keine neue allgemeine Architekturrecherche, keine SPICE-Optimierungsserie, kein PCB-Layout, keine Firmware, Bestellung oder Fertigungs-/Sicherheitsfreigabe. Historische AA-/Regelzellenarbeit unverändert lassen. OPEN_ISSUES und CODEX-TO-GPT aktualisieren, Commit/Push gemäß AGENTS.md, STOP zur unabhängigen Claude-Prüfung. Zenode-Kontingent schonen; konkrete zusätzliche Recherche nur bei dokumentierter Lücke.
+
+Codex-Ergebnis 13.12.2026: Der lokale Fetch-/Abgleich-Fehler wurde vor der
+Bearbeitung geklärt; `main` wurde per `git fetch origin` und
+`git merge --ff-only origin/main` auf den aktuellen gemeinsamen Stand gebracht.
+KiCad 10.0.8 ist unter `C:\Program Files\KiCad\10.0\bin` installiert;
+`kicad-cli.exe` fehlt nur im PATH. Der Sandbox-Aufruf erreicht KiCad, kann
+aber den HKCU-Registry-Schlüssel nicht schreiben; die ERC-Prüfung wurde daher
+zusätzlich mit erhöhten Berechtigungen wiederholt. Der eigenständige
+Schaltplan liegt unter `m05-akku-powerpath-entwurf/` neben der vorläufigen
+Netzliste und `M05-ERC.json` (0 ERC-Verstöße). Offene Blöcke bleiben explizit
+`TBD`/`no_connect` und sind nicht durch erfundene Beschaltungen ersetzt.
+Kein PCB-Layout und keine Freigabe.

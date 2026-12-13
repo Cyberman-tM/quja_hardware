@@ -410,6 +410,11 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Punkte sind fail-safe THM-/NTC-Ladesperre ohne MCU, konkrete USB-ILIM-
     Zustände vor/nach Enumeration und Suspend, D+/D−-MUX, IFAST/Packgrenze,
     Verpolungs-/Fehlsteckschutz, 2-A-JST-PH-/PCM-/Kabelnachweis, TPS63802-
-    Worst-Case-2-A, OFF/RECOVERY und Mess-Shunts. KiCad ist lokal nicht
-    installiert; daher keine `.kicad_sch` und kein PCB-Layout. Keine
-    Simulation, Bestellung oder Freigabe.
+    Worst-Case-2-A, OFF/RECOVERY und Mess-Shunts. Eine eigenständige KiCad-
+    Schaltplandatei liegt jetzt unter
+    `m05-akku-powerpath-entwurf/M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch`;
+    die offenen Interface-Pins sind bewusst als `no_connect` markiert. Die
+    ERC-Prüfung mit KiCad 10.0.8 endet mit 0 Verstößen und ist in
+    `m05-akku-powerpath-entwurf/M05-ERC.json` dokumentiert. Das beseitigt
+    keine der genannten technischen Blocker; es gibt weiterhin kein PCB-
+    Layout, keine Simulation, Bestellung oder Freigabe.

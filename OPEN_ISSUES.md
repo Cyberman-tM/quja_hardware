@@ -351,3 +351,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     physikalisch unplausible Energiefluss ist ein Modell-/Kompatibilitätslimit;
     kein Hersteller- oder Effizienznachweis. Keine weitere Simulation. Details:
     `M05-REGELZELLE-STUFE6E-STATUS-R6.md`.
+
+38. M05 Stufe 6f 13.12.2026: Die vorhandenen Stufe‑6e-Rohdaten wurden ohne
+    neue Simulation mit variablen Zeitschritten und Trapezintegration
+    zeitgewichtet ausgewertet. Im Fenster 450–500 µs ergeben sich 0,93295 A
+    Eingang, 3,00655 A Ausgang, 11,1954 W Eingang und 10,0039 W Ausgang
+    (89,36 % Verhältnis); ein auf ganze Schaltperioden abgestimmtes Fenster
+    ergibt 89,78 %. Der frühere 20,538-µA-Wert war ein Momentanwert und kein
+    belastbarer Bilanzmittelwert. Die stationäre externe Bilanz ist damit für
+    diesen Modellarbeitspunkt plausibel, bleibt aber wegen nicht exportierter
+    interner Zweige und gespeicherter Energieänderungen kein vollständiger
+    Hardware-/Effizienznachweis. Details:
+    `M05-REGELZELLE-STUFE6F-STATUS-R6.md`.

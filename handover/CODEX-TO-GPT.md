@@ -361,3 +361,25 @@ aus.
 - Bericht und Artefakte: `M05-REGELZELLE-STUFE6E-STATUS-R6.md` und
   `m05-regelzelle-test/stufe6e/`. Keine Schaltungs-, Architektur- oder
   Anforderungsänderung.
+
+## M05 – Stufe 6f: zeitgewichtete TPS62130-Rohdatenauswertung – 13.12.2026
+
+- Der vorhandene Stufe‑6e-Rohdatensatz wurde ausschließlich nachausgewertet;
+  es gab keine neue Simulation, keinen `run`, keine Modell- und keine
+  Deckänderung. Archiv und RAW-Eintrag wurden per SHA-256 dokumentiert.
+- Der Rohvektorbestand enthält 1.462.738 Punkte von 0 bis 500 µs und alle 12
+  Vektoren. Die Vorzeichen wurden aus den beiden echten 0-V-Messquellen des
+  korrigierten Decks abgeleitet; keine Betragsbildung.
+- Mit trapezförmiger Zeitgewichtung und interpolierten Fenstergrenzen ergeben
+  sich für 450–500 µs: Iin 0,93295 A, Iout 3,00655 A, Pin 11,1954 W, Pout
+  10,0039 W und Pout/Pin 89,36 %. Das ganzperiodige Nachbarfenster ergibt
+  89,78 %. Die frühere 20,538-µA-Angabe war ein Momentanwert und erklärt den
+  scheinbar unphysikalischen Befund.
+- Der gemeinsame Schaltknoten-/Eingangstromverlauf über 480–490 µs liegt als
+  `m05-regelzelle-test/stufe6f/tps62130_sw_iin_480_490us.svg` und `.csv` vor.
+  Skript und JSON-Ergebnis liegen ebenfalls unter `m05-regelzelle-test/stufe6f/`.
+- Der 6e-Bericht bleibt unverändert. Die Nachauswertung präzisiert nur die
+  Leistungsbilanz: plausibler externer Modellarbeitspunkt, aber kein
+  Hardware-, USB-, Effizienz- oder vollständiger Regelzellennachweis.
+- Betroffene Dateien: `M05-REGELZELLE-STUFE6F-STATUS-R6.md`,
+  `OPEN_ISSUES.md` Punkt 38, `m05-regelzelle-test/stufe6f/`.

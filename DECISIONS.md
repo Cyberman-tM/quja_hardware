@@ -139,6 +139,10 @@ Review-Statusdatei.
 - Einwände/Abweichungen: Chemie, Packspannung, Kapazität, PCM, Lade-/Entlade-
   strom, 2-A-JST-PH-Eignung, Kabel, NTC, PowerPath-IC und M14-Integration sind
   nicht freigegeben. Keine Nutzer-Parallelschaltung loser Lithiumzellen.
+- Austauschbarkeit: Mehrere Hersteller, unterschiedliche Kapazitäten und
+  langfristige Ersatzteilverfügbarkeit sind wünschenswert, aber keine
+  Ausschlusskriterien für einen heute geeigneten Pack. Sicherheits- und
+  Kompatibilitätsnachweise bleiben zwingend.
 - Erneute Betrachtung: nach Lastbudget, Pack-/PCM-/Steckerqualifikation,
   NTC-/Ladesperrtests und gemeinsamer Architekturentscheidung.
 

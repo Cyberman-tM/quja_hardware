@@ -464,3 +464,29 @@ aus.
 - `OPEN_ISSUES.md` Punkt 41 dokumentiert die verbleibenden Fragen. Keine neue
   Simulation, kein Schaltplan, keine Firmware, keine Bestellung und keine
   Freigabe. Der M05-Machbarkeitsbericht bleibt indikativ.
+
+## Ergebnis – M05 erster zusammenhängender Schaltungsentwurf – 13.12.2026
+
+- `origin/main` wurde vor Beginn erfolgreich gefetcht und per Fast-Forward auf
+  `9aa05f0` abgeglichen. Der lokale Stand war sauber; keine Fremdänderungen
+  wurden überschrieben.
+- Der erste zusammenhängende Entwurf liegt in
+  `M05-AKKU-POWERPATH-ENTWURF-R6.md`, die textuelle Netzliste in
+  `m05-akku-powerpath-entwurf/NETLIST.md`. Enthalten sind USB-C mit
+  TPS25947-Eingangspfad, D+/D−-MUX, MAX77757HEFG360+, austauschbarer
+  LiFePO₄-1S-Pack, TPS63802DLAR und INA3221.
+- MAX77757-Pinmapping, TPS63802-Pinmapping, Netze, Referenzpassive,
+  Feedbackrechnung 560 kΩ/100 kΩ = nominal 3,30 V, Zustände, Teil-BOM und
+  Prüfplan sind dokumentiert. `IFAST=24,9 kΩ` bleibt ausdrücklich
+  Referenz/DNP, bis Pack-/PCM-/Steckergrenzen feststehen.
+- Der Entwurf ist **BLOCKIERT für Freigabe**: fail-safe THM-/NTC-Latch,
+  USB-ILIM vor/nach Enumeration und Suspend, D+/D−-Umschaltung,
+  Verpolungs-/Fehlsteckschutz, 2-A-JST-PH-/PCM-/Kabelnachweis, TPS63802-
+  Worst-Case-2-A, OFF/RECOVERY und Mess-Shunts sind offen.
+- KiCad ist lokal nicht installiert. Deshalb wurde keine `.kicad_sch`-Datei
+  und kein PCB-Layout erzeugt; die Netzliste ist für spätere Übertragung und
+  ERC strukturiert. Keine Simulation, Bestellung, Firmware oder Freigabe.
+- `REQUIREMENTS.md` und `DECISIONS.md` präzisieren die gewünschte Akku-
+  Austauschbarkeit: mehrere Hersteller/Kapazitäten sind wünschenswert, aber
+  keine Ausschlusskriterien; Sicherheits- und Kompatibilitätsnachweise bleiben
+  zwingend. `OPEN_ISSUES.md` Punkt 42 ergänzt die Blocker.

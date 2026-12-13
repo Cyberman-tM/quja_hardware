@@ -401,3 +401,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     der Nachweis, ob ein 2-A-JST-PH-Pfad tatsächlich genügt. Die früheren
     Dreiquellen-/AA-Tests bleiben historische Referenzen. Details:
     `POWER-BUDGET-R6.md`, `SAFETY-TESTPLAN-R6.md`.
+
+42. M05 erster zusammenhängender Schaltungsentwurf 13.12.2026:
+    `M05-AKKU-POWERPATH-ENTWURF-R6.md` und die textuelle Netzliste unter
+    `m05-akku-powerpath-entwurf/NETLIST.md` verbinden USB-C, TPS25947-
+    Eingangspfad, MAX77757HEFG360+, austauschbaren 1S-Pack, TPS63802 und
+    INA3221. Der Entwurf ist **BLOCKIERT für Freigabe**. Kritische offene
+    Punkte sind fail-safe THM-/NTC-Ladesperre ohne MCU, konkrete USB-ILIM-
+    Zustände vor/nach Enumeration und Suspend, D+/D−-MUX, IFAST/Packgrenze,
+    Verpolungs-/Fehlsteckschutz, 2-A-JST-PH-/PCM-/Kabelnachweis, TPS63802-
+    Worst-Case-2-A, OFF/RECOVERY und Mess-Shunts. KiCad ist lokal nicht
+    installiert; daher keine `.kicad_sch` und kein PCB-Layout. Keine
+    Simulation, Bestellung oder Freigabe.

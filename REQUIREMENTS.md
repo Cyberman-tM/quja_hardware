@@ -41,6 +41,11 @@ ausgelegt. Das Pack muss geschützt, konfektioniert, benutzerseitig
 austauschbar und möglichst herstellerunabhängig ersetzbar sein. Eine
 Nutzer-Parallelschaltung loser Lithiumzellen ist ausgeschlossen.
 
+Mehrere Hersteller, unterschiedliche Kapazitäten und langfristige
+Ersatzteilverfügbarkeit sind wünschenswerte Ziele, aber keine Ausschlusskriterien
+für einen heute geeigneten Pack. Elektrische und mechanische Kompatibilität,
+Fehlsteckschutz und Sicherheitsnachweise bleiben zwingend.
+
 Der Pack erhält einen akkuspezifischen, austauschbaren Träger mit definiertem
 Sitz für einen externen NTC. Chemie, Packspannung, Kapazitätsbereich,
 Lade-/Entladestrom, PCM, Kabel, Steckverbinder, Abmessungen und NTC müssen vor

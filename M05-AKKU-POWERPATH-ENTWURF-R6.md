@@ -1,0 +1,201 @@
+# M05 – erster zusammenhängender Schaltungsentwurf R6
+
+Stand: 13.12.2026  
+Status: reviewfähiger Entwurfsstand, **BLOCKIERT für Freigabe**. Kein
+Produktionslayout, keine Sicherheits- oder Fertigungsfreigabe.
+
+## 1. Entwurfsumfang und Entscheidungslage
+
+Dieser Entwurf verbindet erstmals die USB-C-Eingangsseite, den
+`MAX77757HEFG360+`-PowerPath/Lader, den austauschbaren LiFePO₄-1S-Pack, den
+`TPS63802DLAR`-3,3-V-Buck-Boost und die dreikanalige Energiemessung. Der
+`MAX77787HEWX+` wird in diesem Arbeitspaket nicht parallel entworfen, sondern
+bleibt Rückfallkandidat. `ISL91127IRNZ-T7A` bleibt Alternative zum TPS63802.
+
+Der Entwurf ist als textuelle Netzliste unter
+`m05-akku-powerpath-entwurf/NETLIST.md` abgelegt. KiCad ist in der
+Arbeitsumgebung nicht installiert; deshalb gibt es noch keine `.kicad_sch`-
+Datei und kein PCB-Layout. Die Netzliste ist für eine spätere Übertragung in
+KiCad strukturiert und enthält Pinmapping, Grundzustände und offene
+Sicherheitsannahmen.
+
+## 2. Vereinfachtes Schaltbild
+
+```text
+J_USB-C
+  VBUS ── ESD/TVS ── U1 TPS25947 ── CHGIN  U2 MAX77757HEFG360+
+  CC1/CC2 ──────────────────────────────── CC1/CC2
+  D+/D− ── U3 MAX4906 / USB-DP-DN-MUX ─── DP/DN
+       └────────────────────────────────── ESP32-S3 USB D+/D−
+
+J_PACK (+) ── Verpol-/Packschutz ── BAT_SENSE ── BATT U2
+J_PACK (−) ────────────────────────────────────── GND
+J_NTC ── 10 kΩ NTC + Bias ── THM U2
+FAULT_LATCH / NTC_WINDOW ── Open-Drain THM-KILL ── THM
+
+U2 SYS ── SYS_SENSE ── VIN U4 TPS63802DLAR ── 3V3
+U4 L1 ── L ── L2; FB 560 kΩ / 100 kΩ; PG ── M01 PG input
+
+U5 INA3221:
+  CH1 = USB_IN_SENSE, CH2 = BAT_BIDIR_SENSE, CH3 = 3V3_LOAD_SENSE
+```
+
+## 3. Verbindliche beziehungsweise vorläufige Netze
+
+| Netz | Quelle/Ziel | Funktion und Grundzustand |
+|---|---|---|
+| `USB_VBUS_RAW` | J_USB-C VBUS → ESD/TVS | 5 V nominal, kein USB-PD; TVS/ESD und Leitungskapazität noch zu qualifizieren |
+| `USB_IN_PROTECTED` | U1 OUT → U2 CHGIN | hardwareseitig strombegrenzter Eingang; Default vor Enumeration niedrig |
+| `USB_CC1`, `USB_CC2` | J_USB-C → U2 CC1/CC2 | USB-C-Sink-Erkennung gemäß Herstellerreferenz |
+| `USB_DP_HOST`, `USB_DN_HOST` | J_USB-C → U3 → ESP32 USB | Datenpfad; bei Charger-Erkennung zunächst nicht parallel treiben |
+| `USB_DP_CHG`, `USB_DN_CHG` | U3 → U2 DP/DN | BC1.2-Erkennung; nach Erkennung hochohmig vom Hostdatenpfad trennen |
+| `USB_ILIM_DEFAULT` | U1 ILIM/EN-Logik | Reset-/fehlende-Firmware-Zustand: konservative niedrige Stromstufe |
+| `USB_RUN_PERMIT` | M01/Hardware-Qualifikationslogik → U1 | darf erst nach gültigem USB-Zustand erhöhen; genaue Logik offen |
+| `CHGIN` | U2 pins 23,24 | 2,2 µF/16 V nach Referenz; Reverse-Boost wird nicht über diesen Eingang zugelassen |
+| `SYS` | U2 pins 15,16 → U4 VIN | PowerPath-Systemausgang; 2×10 µF/10 V nach U2-Referenz |
+| `BATT` | U2 pins 13,14 → Packschutz/Sense → Pack+ | LiFePO₄-1S; 10 µF nach Referenz; Pack-/PCM-Strom offen |
+| `THM` | U2 pin 11 | externer 10-kΩ-NTC an PVL; Hardware-Kill zieht bei Fehler low |
+| `CHG_KILL_L` | NTC-Fenster, Pack-Präsenz, Latch → THM | fail-safe zu qualifizieren; MCU allein darf nicht freigeben |
+| `ENBST` | U2 pin 8 → definierter Low-Pull-down | Reverse Boost/OTG dauerhaft deaktiviert; kein Firmware-only-Zustand |
+| `VDD`/`PVL` | U2 pins 10/17 → je 2,2 µF | lokale Bypasskondensatoren nach Referenz |
+| `3V3` | U4 VOUT → M01/M03/M04/M06/M08/M09 | zentrale 3,3-V-Schiene; 2 A Dauer plus Transientenreserve bleibt Systemziel |
+| `3V3_EN` | Hardware-Enable → U4 pin 1 | definierter Aus-Zustand für OFF/Recovery; konkrete Schalterlogik offen |
+| `3V3_PG` | U4 pin 5 open drain → M01 | Pull-up erst auf gültigem 3,3-V-Netz; kein Power-Good-Nachweis für Packschutz |
+| `USB_IN_SENSE` | U5 channel 1 | Shunt vor PowerPath; positive Richtung zum System |
+| `BAT_BIDIR_SENSE` | U5 channel 2 | Shunt im Akkuweg; Vorzeichen trennt Laden und Entladen |
+| `3V3_LOAD_SENSE` | U5 channel 3 | Shunt am zentralen 3,3-V-Ausgang; Lastleistung getrennt erfassen |
+
+## 4. Pin- und Referenzbeschaltung
+
+### U2 MAX77757HEFG360+
+
+Pinmapping aus dem MAX77757-Datenblatt Rev. 2:
+
+| Pins | Name | Entwurfsanschluss |
+|---|---|---|
+| 1 | BST | 0,1 µF nach LX |
+| 2 | INOKB | Open-drain zu M01 über Pull-up; Erkennung abgeschlossen/Power-good |
+| 3 | STAT | Open-drain Status, optional M04/Debug |
+| 4,5 | CC2, CC1 | direkt zu USB-C CC2/CC1 |
+| 6,7 | DP, DN | über U3 zum USB-Daten-/BC1.2-MUX |
+| 8 | ENBST | definierter Low-Grundzustand, Reverse Boost gesperrt |
+| 9 | GND | Signal-/Analogmasse |
+| 10 | VDD | 2,2 µF nach GND |
+| 11 | THM | NTC-Bias und Hardware-THM-Kill |
+| 12 | IFAST | Referenz zunächst 24,9 kΩ nach GND; tatsächlichen Pack-Ladestrom vor Bestückung festlegen |
+| 13,14 | BATT | Pack-Plus über BAT_SENSE; 10 µF nach GND |
+| 15,16 | SYS | gemeinsamer SYS-Ausgang; 2×10 µF nach GND |
+| 17 | PVL | 2,2 µF nach GND; THM-Biasreferenz |
+| 18,19 | PGND | Power-GND, kurze Stromschleife |
+| 20,21 | LX | gemeinsamer Schaltknoten, 0,47 µH nach SYS |
+| 22 | BYP | 10 µF + 22 µF nach GND |
+| 23,24 | CHGIN | `USB_IN_PROTECTED`, 2,2 µF/16 V nach GND |
+
+`MAX77757HEFG360+` ist die H-/LiFePO₄-/3,60-V-Variante. Der 24,9-kΩ-
+`IFAST`-Wert ist aus der Herstellerreferenz übernommen, aber für den
+konkreten Pack **nicht freigegeben**. Ein nicht nachgewiesener Pack- oder
+JST-PH-Strom darf nicht durch diesen Referenzwert erzwungen werden.
+
+### U4 TPS63802DLAR
+
+| Pin | Name | Entwurfsanschluss |
+|---:|---|---|
+| 1 | EN | `3V3_EN`, nicht floating; Hardware-Aus-Zustand |
+| 2 | MODE | LOW für PFM/Power-Save als Arbeitsannahme; PWM-Vergleich offen |
+| 3 | AGND | Analogmasse, sternnah an U4 |
+| 4 | FB | Teiler `R_TOP=560 kΩ` von 3V3, `R_BOT=100 kΩ` nach AGND; nominal 3,30 V |
+| 5 | PG | Open-drain `3V3_PG`, Pull-up auf 3V3 |
+| 6 | VOUT | 3V3; Ausgangskondensatoren gemäß TI-Referenz |
+| 7 | L2 | eine Seite der 0,47-µH-Induktivität |
+| 8 | GND | Power-GND |
+| 9 | L1 | andere Seite der 0,47-µH-Induktivität |
+| 10 | VIN | `SYS`; Eingangsabblockung nahe U4 |
+
+Die Feedbackrechnung lautet `VOUT = 0,5 V × (1 + 560 kΩ/100 kΩ) = 3,30 V`
+nominal. TI nennt 2 A bei 3,3 V ab 2,3 V Eingang nach dem Start unter einer
+spezifischen Bedingung; daraus folgt keine garantierte M05-Worst-Case-Freigabe.
+Induktorsättigung, wirksame Kapazität, Thermik, UVLO und Lastsprung bleiben zu
+prüfen.
+
+### U5 INA3221
+
+U5 wird als High-Side-Dreikanalmonitor mit I²C eingesetzt. `IN1+/IN1−` liegen
+am USB-Shunt, `IN2+/IN2−` am bidirektionalen Akku-Shunt und `IN3+/IN3−` am
+3V3-Lastshunt. Die Shuntpolaritäten sind im Netzlistenfile festgelegt. Die
+I²C-Adresse, Shuntwerte, Kelvinführung, ALERT-Leitungen und die Grenzwerte
+für kleine Ruheströme bleiben vor dem Layout zu qualifizieren. Der INA3221
+misst Laden und Entladen nur dann sinnvoll getrennt, wenn Vorzeichen,
+Shuntposition und Offset geprüft sind.
+
+## 5. Sicherheitslogik und bewusste Blocker
+
+1. `CHG_KILL_L` wird als Hardware-Open-Drain-Sammelsignal aus NTC-Fenster,
+   Pack-Präsenz/Steckerprüfung und verriegelndem Fehlerzustand geplant. Ein
+   hochohmiger oder fehlender MCU-Pin darf keine Ladefreigabe erzeugen.
+2. Der exakte NTC-Bias und die Fenstergrenzen müssen zur MAX77757H-
+   `VCHGR_EN`-Kennlinie, zum verwendeten NTC und zur Kabeltoleranz gerechnet
+   werden. Bis dahin ist der Entwurf **BLOCKIERT** für Laden.
+3. U1 muss vor Enumeration/Suspend eine sichere niedrige USB-Stromstufe
+   erzwingen. `USB_RUN_PERMIT` darf nicht als alleinige Sicherheitsfunktion
+   gelten; Default-Pull-down, Timeout und Rückfall auf die niedrige Stufe sind
+   auszuarbeiten.
+4. `ENBST` bleibt hardwareseitig Low. Die BYP-/OTG-Funktion darf weder durch
+   Reset noch durch Firmwarefehler versehentlich aktiviert werden.
+5. Packschutz außerhalb und innerhalb des Packs werden getrennt betrachtet.
+   Der MAX77757-PowerPath ersetzt weder PCM noch Verpolungs-/Fehlsteckschutz.
+6. OFF, Recovery und USB-only müssen mit geladenen SYS-Kondensatoren getestet
+   werden. Der PowerPath allein beweist keine vollständige Akkuabtrennung.
+
+## 6. Vorläufige Teil-BOM
+
+| Ref | Bauteil | Status/Kosten |
+|---|---|---|
+| U1 | TPS25947 | bestehender Arbeitskandidat; genaue Variante, ILIM-Werte und Preis offen |
+| U2 | MAX77757HEFG360+ / LCSC C25108177 | Primärkandidat, keine Freigabe |
+| U3 | MAX4906 oder funktional geeigneter D+/D−-Schalter | Referenzhinweis aus EV-Kit; MPN/Bestückbarkeit offen |
+| U4 | TPS63802DLAR / LCSC C2845237 | Primärkandidat, keine 2-A-Worst-Case-Zusage |
+| U5 | INA3221 | Messkandidat; Shunts/Kelvin/Adresse offen |
+| L1 | 0,47 µH, Strom-/Sättigungswert nach U4-Referenz und Lastfall | noch nicht ausgewählt |
+| C_SYS | 2×10 µF am U2 SYS plus lokale U4-Kapazität | DC-Bias/ESR qualifizieren |
+| C_BATT | 10 µF am U2 BATT | Pack-/Transientenfall qualifizieren |
+| R_FB | 560 kΩ / 100 kΩ, 1 % Arbeitswerte | nominal 3,30 V, Toleranz/Ripple offen |
+| NTC | bedrahteter 10-kΩ-NTC im Träger | Kennlinie/Toleranz/Sitz offen |
+| J_PACK | verpolungs-/codierter zweipoliger Packanschluss | JST-PH nur Kandidat; 2-A-Eignung offen |
+
+Kostenbandbreiten werden erst nach U1/U3/NTC/Pack-/Steckerauswahl belastbarer.
+Der vollständige Packpreis und die 50-%-Zielanrechnung bleiben gemäß
+`REQUIREMENTS.md` getrennt. Keine neue Gesamt-BOM.
+
+## 7. Zustände für Review und spätere Tests
+
+| Zustand | USB | Akku | Laden | 3V3 | Erwartete Schutzaktion |
+|---|---|---|---|---|---|
+| Reset/kein MCU | unbekannt | vorhanden/fehlend | gesperrt durch `CHG_KILL_L`-Default | aus oder sicherer Hardwarestart | keine hohe USB-Freigabe, kein Reverse Boost |
+| USB-only | gültig | fehlt | nicht relevant | nach USB-Freigabe | tatsächliche USB-Stufe messen |
+| USB + Akku, geringe Last | gültig | vorhanden | erlaubt nur bei gültigem NTC/Pack | an | Restleistung darf laden |
+| USB + Lastsprung | gültig | vorhanden | Ladestrom muss sinken | an | Supplement innerhalb Pack-/PCM-Grenzen |
+| Akku-only | fehlt | vorhanden | aus | BLE/Matrix/Status/Audio | WLAN/NFC/Pyramide gesperrt |
+| NTC offen/kurz | beliebig | vorhanden | gesperrt | Entladeverhalten separat | Hardware-THM-Kill, kein Firmwarevertrauen |
+| USB-Abzug bei Last | fällt ab | vorhanden | aus | Akku übernimmt oder Lastabwurf | SYS/3V3/Packstrom und Reset messen |
+| OFF/RECOVERY | USB ggf. vorhanden | isoliert gemäß Schalterlogik | entsprechend gesperrt/freigegeben | Recovery nur USB | definierter Reset trotz Kondensatorladung |
+
+## 8. Prüfplan für die nächste Stufe
+
+Vor einer Bauteilfreigabe: statische Netz-/Pinprüfung, ERC nach KiCad-
+Übertragung, NTC-Fensterrechnung, U1-ILIM-/USB-Zustandsprüfung, U4-
+Induktor-/Kondensator-/Thermikrechnung und INA3221-Shuntfehlerrechnung.
+
+Danach ausschließlich nichtdestruktive Prüfungen am EV-Kit/Testaufbau:
+USB-only ohne Akku, Akku-only, Laden mit kleiner Last, Supplement mit
+Lastsprung, NTC offen/kurz, falscher Pack/Verpolung, USB-Abzug, Suspend/Resume,
+OFF/RECOVERY und Messung der drei Energiekanäle. Keine Lithium-Fehlbestückung
+und keine Fertigungsfreigabe in dieser Stufe.
+
+## 9. Quellen
+
+- [MAX77757 Datenblatt Rev. 2](https://www.analog.com/media/en/technical-documentation/data-sheets/max77757.pdf), Pinbelegung und Referenzwerte
+- [MAX77757HEVKIT360-Unterlage](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX77757HEVKIT360-MAX77757JEVKIT435.pdf)
+- [TPS63802 Datenblatt Rev. D](https://www.ti.com/lit/ds/symlink/tps63802.pdf), Pins, Feedback und Lastbedingung
+- [INA3221 Datenblatt Rev. C](https://www.ti.com/lit/ds/symlink/ina3221.pdf)
+- `M05-AKKU-POWERPATH-MACHBARKEIT-R6.md`, `POWER-BUDGET-R6.md`, `REQUIREMENTS.md`
+

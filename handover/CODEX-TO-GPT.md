@@ -490,3 +490,27 @@ aus.
   Austauschbarkeit: mehrere Hersteller/Kapazitäten sind wünschenswert, aber
   keine Ausschlusskriterien; Sicherheits- und Kompatibilitätsnachweise bleiben
   zwingend. `OPEN_ISSUES.md` Punkt 42 ergänzt die Blocker.
+
+## Ergebnis – M05 Review-Nacharbeit Arbeitspaket 2: USB-Eingang – 13.12.2026
+
+- Vor Arbeitsbeginn wurde `origin/main` erfolgreich gefetcht und der lokale
+  Stand per Fast-Forward auf `83d6d63` abgeglichen; danach waren keine fremden
+  Änderungen im Arbeitsbaum vorhanden.
+- Die vorhandene KiCad-10.0.8-Installation unter `C:\Program Files\KiCad\10.0\bin\kicad-cli.exe`
+  wurde verwendet. Keine Neuinstallation und keine Toolchain-Änderung.
+- AP2 ist in `M05-AKKU-POWERPATH-ENTWURF-R6.md`,
+  `m05-akku-powerpath-entwurf/NETLIST.md`, der KiCad-Schaltplandatei und dem
+  KiCad-Symbolbestand dokumentiert. U1 ist als TPS25200-Arbeitskandidat mit
+  TPS2553-Vergleich eingetragen; TPS25947 ist für die USB-Zustandsbegrenzung
+  ausgeschlossen, TPS2554 verworfen. D+/D− gehen als Arbeitsvariante direkt
+  zum Host; U3 bleibt Alternative, MAX77757-DP/DN sind ausdrücklich offen.
+- U7/U8 markieren CC-Schwellen- und USB-Zustandslogik als TBD; R6/R7 bilden den
+  vorläufigen VBUS_DET-Teiler vor U1. Offene Blöcke wurden nicht durch erfundene
+  Beschaltungen ersetzt.
+- KiCad ERC/Netlist wurden erneut ausgeführt: 0 ERC-Fehler, 33 nicht
+  unterdrückte `isolated_pin_label`-Warnungen; 38 Bauteile, 65 Netze und 157
+  verbundene Pins. PDF, ERC-JSON und XML wurden aktualisiert.
+- AP2 bleibt BLOCKIERT bis EV-Kit-/Testaufbau-Nachweise zu MAX77757-DP/DN,
+  CC/BC1.2, DCD/AICL/UVLO, Kabelabfall, Suspend/Resume, VBUS_DET/Back-Power,
+  exaktem MPN, Toleranzen, Thermik und Kosten vorliegen. Keine Änderung an
+  `REQUIREMENTS.md` oder `DECISIONS.md`, kein PCB-Layout und keine Freigabe.

@@ -26,12 +26,12 @@ PATH, der absolute Aufruf funktioniert. Die Sandbox kann den KiCad-HKCU-
 Registry-Schlüssel nicht schreiben; für die endgültige Prüfung wurde deshalb
 der vorhandene CLI-Aufruf mit zusätzlichen Berechtigungen wiederholt.
 
-Der überarbeitete Teilschaltplan enthält 34 Bauteile, 58 exportierte Netze
-und 140 verbundene Pins. Der echte KiCad-Netzlistenexport liegt in
+Der überarbeitete AP2-Teilschaltplan enthält 38 Bauteile, 65 exportierte Netze
+und 157 verbundene Pins. Der echte KiCad-Netzlistenexport liegt in
 `m05-akku-powerpath-entwurf/M05-netlist.xml`; zusätzlich wurde ein PDF für
 die Reviewgrundlage erzeugt. Die ERC-Prüfung in
 `m05-akku-powerpath-entwurf/M05-ERC.json` enthält **keine ERC-Fehler**, aber
-29 Warnungen „Label connected to only one pin“. Diese betreffen ausschließlich
+33 Warnungen „Label connected to only one pin“. Diese betreffen ausschließlich
 externe beziehungsweise noch als `TBD` markierte Gegenstellen und werden nicht
 unterdrückt. Die beiden INA3221-NC15/NC16-Pins bleiben als sichtbare
 `NC15`/`NC16`-Labels dokumentiert; es gibt keine pauschalen
@@ -45,10 +45,10 @@ OFF/RECOVERY bleiben BLOCKIERT/TBD.
 
 ```text
 J_USB-C
-  VBUS ── ESD/TVS ── U1 TPS25947 ── CHGIN  U2 MAX77757HEFG360+
+  VBUS ── ESD/TVS ── U1 TPS25200/TPS2553 TBD ── CHGIN  U2 MAX77757HEFG360+
   CC1/CC2 ──────────────────────────────── CC1/CC2
-  D+/D− ── U3 MAX4906 / USB-DP-DN-MUX ─── DP/DN
-       └────────────────────────────────── ESP32-S3 USB D+/D−
+  D+/D− ── ESD ─────────────────────────── ESP32-S3 USB D+/D−
+       └── U3 MUX alternative only ─────── MAX77757 DP/DN OPEN/TBD
 
 J_PACK (+) ── Verpol-/Packschutz ── BAT_SENSE ── BATT U2
 J_PACK (−) ────────────────────────────────────── GND
@@ -173,7 +173,9 @@ Shuntposition und Offset geprüft sind.
 
 | Ref | Bauteil | Status/Kosten |
 |---|---|---|
-| U1 | TPS25947 | bestehender Arbeitskandidat; genaue Variante, ILIM-Werte und Preis offen |
+| U1 | TPS25200 bevorzugt / TPS2553 Vergleich; TPS25947 historischer Platzhalter | ILIM-Werte, Variante und Preis offen |
+| U7/U8 | CC-Komparator und USB-Zustandslogik | MPN, Schwellen, Toleranzen und Hardware-Implementierung offen |
+| R6/R7 | 100 kΩ / 150 kΩ, 1 % für VBUS_DET | Arbeitswerte; ESP32-VIH/Back-Power noch zu prüfen |
 | U2 | MAX77757HEFG360+ / LCSC C25108177 | Primärkandidat, keine Freigabe |
 | U3 | MAX4906 oder funktional geeigneter D+/D−-Schalter | Referenzhinweis aus EV-Kit; MPN/Bestückbarkeit offen |
 | U4 | TPS63802DLAR / LCSC C2845237 | Primärkandidat, keine 2-A-Worst-Case-Zusage |
@@ -215,7 +217,53 @@ Lastsprung, NTC offen/kurz, falscher Pack/Verpolung, USB-Abzug, Suspend/Resume,
 OFF/RECOVERY und Messung der drei Energiekanäle. Keine Lithium-Fehlbestückung
 und keine Fertigungsfreigabe in dieser Stufe.
 
-## 9. Quellen
+## 9. Review-Nacharbeit AP2 – USB-Eingang (13.12.2026)
+
+AP2 bearbeitet ausschließlich den USB-Eingang (F1–F3, A1, A9, V1/V2 sowie
+die USB-Anteile von N4/N5). Der frühere TPS25947-Arbeitsplatz wird für die
+USB-Zustandsbegrenzung nicht übernommen: sein ILIM-Bereich beginnt laut
+Hersteller bei etwa 0,5 A und deckt damit weder das Ziel eines sicheren
+USB-Defaults bis 100 mA noch die enge 500-mA-Stufe ab. U1 ist daher als
+`TPS25200 preferred / TPS2553 alternative` mit offenem MPN und offenem
+Toleranz-/ILIM-Nachweis eingetragen.
+
+Die Arbeitsvariante führt J1/D1 mit D+/D− direkt als `M01_USB_D+/-` zum Host.
+U3 bleibt nur eine dokumentierte MUX-Alternative; `MAX77757_DP/DN` sind als
+`MAX77757_*_OPEN_TBD` offen. Der offene DP/DN-Fall bei angeschlossenem CC ist
+vor einer Auswahl auf einem EV-Kit zu messen. U7 ist ein noch nicht
+ausgewählter CC-Schwellenkomparator, U8 eine ausdrücklich offene
+USB-Zustandslogik. R6 = 100 kΩ und R7 = 150 kΩ, jeweils 1 %, bilden vor U1
+vorläufig `VBUS_DET` (nominal 0,6 · VBUS; etwa 2,62–3,33 V bei 4,4–5,5 V).
+ESP32-VIH, Leck-/Back-Power und konkrete Schwellen bleiben zu prüfen.
+
+| Kandidat | Herstellerdaten / Arbeitswert | AP2-Bewertung |
+|---|---|---|
+| TPS25200 | 2,5–6,5 V; 85 mA–2,9 A; 60 mΩ; OVP/Soft-Start; vorläufig ca. 196 kΩ für 0,5 A bzw. 65,6 kΩ für 1,5 A | bevorzugter Arbeitskandidat; ≤100 mA nicht garantiert, 3-A-Stufe und Toleranzen offen |
+| TPS2553 | 2,5–6,5 V; 75 mA–1,7 A typisch; z. B. 210 kΩ = 110/130/150 mA und 49,9 kΩ = 475/520/565 mA | Vergleichsoption, Default und alle Type-C-Zustände offen |
+| TPS2554 | 4,5–5,5 V; niedrigste programmierbare Stufe etwa 0,5 A | für sicheren Default ungeeignet, verworfen |
+| TPS25947 | ILIM etwa 0,5–6 A | für USB-Zustandsbudget ungeeignet, historische AP1-Referenz |
+
+Default/Reset, Power-only und unbekannter Host bleiben hardwareseitig niedrig
+begrenzt; Suspend schaltet U1 vollständig ab; eine höhere Freigabe erfordert
+die noch offene Zustandslogik. USB-Verbrauch und Hardware-Limit werden
+getrennt gemessen. Zu prüfen bleiben MAX77757-CC/BC1.2/DCD/AICL/UVLO,
+Kabelabfall bis 4,4 V, Inrush/Reverse/Kurzschluss/OVP/Thermik, VBUS-Verlust,
+USB-only ohne Pack, Akku/OFF/RECOVERY, Powerbank/A-to-C/Legacy-DCP sowie
+Back-Power über GPIO/ESD.
+
+Der AP2-KiCad-Stand meldet 0 ERC-Fehler und 33 nicht unterdrückte
+`isolated_pin_label`-Warnungen. Die XML-Netzliste enthält 38 Bauteile, 65
+Netze und 157 verbundene Pins. Die USB-Blöcke sind ausdrücklich offen und
+keine erfundene Beschaltung. AP2 bleibt BLOCKIERT, bis EV-Kit-/Testaufbau-,
+MPN-, Kosten- und Toleranznachweise vorliegen. Kein PCB-Layout und keine
+Fertigungsfreigabe.
+
+## 10. Quellen
+
+- [TPS25200 Produktseite](https://www.ti.com/product/TPS25200)
+- [TPS2553 Produktseite](https://www.ti.com/product/TPS2553)
+- [TPS2554 Datenblatt](https://www.ti.com/lit/ds/symlink/tps2554.pdf)
+- [TPS25947 Produktseite](https://www.ti.com/product/TPS25947)
 
 - [MAX77757 Datenblatt Rev. 2](https://www.analog.com/media/en/technical-documentation/data-sheets/max77757.pdf), Pinbelegung und Referenzwerte
 - [MAX77757HEVKIT360-Unterlage](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX77757HEVKIT360-MAX77757JEVKIT435.pdf)

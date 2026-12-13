@@ -428,3 +428,18 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     TPS63070-Angabe. Das Originalreview bleibt unverändert. Sicherheits-,
     USB-, UVLO-, Latch-, Packstrom-, Thermik- und Recovery-Befunde bleiben
     **Noch nicht bewertet/BLOCKIERT** und sind den Folgepaketen 2–5 zugeordnet.
+
+44. M05 Review-Nacharbeit Arbeitspaket 2 – USB-Eingang 13.12.2026:
+    `M05-AKKU-POWERPATH-ENTWURF-R6.md`,
+    `m05-akku-powerpath-entwurf/NETLIST.md` und der KiCad-Entwurf enthalten
+    eine ausdrücklich vorläufige USB-Arbeitsvariante. TPS25947 wurde für die
+    USB-Zustandsbegrenzung nicht übernommen; TPS25200 ist bevorzugter
+    Arbeitskandidat, TPS2553 Vergleich, TPS2554 wegen der niedrigsten
+    Stromstufe verworfen. Direkter D+/D−-Pfad zum Host ist bevorzugt, U3 bleibt
+    Alternative, MAX77757-DP/DN bleiben offen. U7/U8 und R6/R7 markieren
+    CC-/Zustandslogik und VBUS_DET als offene Blöcke. ERC: 0 Fehler, 33 nicht
+    unterdrückte `isolated_pin_label`-Warnungen; Netlist: 38 Bauteile, 65 Netze,
+    157 verbundene Pins. Offen sind EV-Kit-Nachweise für DP/DN/CC/BC1.2,
+    Zustandslogik, ESP32-VIH/Back-Power, AICL/UVLO/Kabelabfall, exaktes MPN,
+    Toleranzen, Thermik und Kosten. Keine REQUIREMENTS-/DECISIONS-Änderung,
+    kein PCB-Layout und keine Freigabe.

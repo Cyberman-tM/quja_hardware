@@ -539,4 +539,71 @@
         (at -10.16 -1.27 0) (length 5.08)
         (name "B" (effects (font (size 1 1))))
         (number "2" (effects (font (size 1 1)))))))
+(symbol "M05:CC_HARDWARE"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 8.89 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CC_HARDWARE" (at 0 -8.89 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "CC_HARDWARE_1_1"
+            (rectangle (start -5.08 7.62)
+                (end 5.08 -7.62)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "CC1" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "CC2" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "VBUS" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "USB_CC_1P5A_TBD" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "USB_CC_3A_TBD" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))))
+(symbol "M05:USB_STATE"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 10.16 0)
+            (effects (font (size 1 1))))
+        (property "Value" "USB_STATE" (at 0 -10.16 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "USB_STATE_1_1"
+            (rectangle (start -5.08 8.89)
+                (end 5.08 -8.89)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 7.62 0) (length 5.08)
+        (name "CC_1P5A" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 5.08 0) (length 5.08)
+        (name "CC_3A" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 2.54 0) (length 5.08)
+        (name "VBUS_DET" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 0.00 0) (length 5.08)
+        (name "USB_CONFIGURED_TBD" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -2.54 0) (length 5.08)
+        (name "USB_SUSPEND_TBD" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -5.08 0) (length 5.08)
+        (name "USB_ILIM_DEFAULT_TBD" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -7.62 0) (length 5.08)
+        (name "USB_RUN_PERMIT_TBD" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))))
 )

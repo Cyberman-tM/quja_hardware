@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\Users\chris\Documents\ChatGPT\quja_hardware\m05-akku-powerpath-entwurf\M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch</source>
-    <date>2026-12-13T22:43:41</date>
+    <date>2026-12-13T22:56:37</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -561,6 +561,48 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R6">
+      <value>VBUS_DET high-side 100 kOhm 1%</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="M05" part="PASSIVE2" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13d1ee15-7c6b-5bde-b258-d606a6da1cfd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>VBUS_DET low-side 150 kOhm 1%</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="M05" part="PASSIVE2" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76bc0526-481a-5458-b1d8-853ad9fdf219</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="RSH1">
       <value>USB shunt, value/Kelvin TBD</value>
       <fields>
@@ -625,7 +667,7 @@
       </units>
     </comp>
     <comp ref="U1">
-      <value>TPS25947 / exact variant TBD</value>
+      <value>TPS25200 preferred / TPS2553 alternative; exact variant TBD</value>
       <fields>
         <field name="Footprint"/>
         <field name="Datasheet"/>
@@ -697,7 +739,7 @@
       </units>
     </comp>
     <comp ref="U3">
-      <value>MAX4906 or suitable DP/DM MUX / TBD</value>
+      <value>DP/DM MUX alternative only; direct host data preferred / TBD</value>
       <fields>
         <field name="Footprint"/>
         <field name="Datasheet"/>
@@ -810,12 +852,80 @@
         </unit>
       </units>
     </comp>
+    <comp ref="U7">
+      <value>CC threshold comparator / exact MPN TBD</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="M05" part="CC_HARDWARE" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>58f19f3b-3865-57b1-9921-d31cac589e16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U8">
+      <value>USB current-state logic / hardware TBD</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="M05" part="USB_STATE" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1946d0ad-bab0-5f7a-be4a-68f03081ee25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
   </components>
   <libparts>
+    <libpart lib="M05" part="CC_HARDWARE">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CC_HARDWARE</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CC1" type="passive"/>
+        <pin num="2" name="CC2" type="passive"/>
+        <pin num="3" name="VBUS" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="USB_CC_1P5A_TBD" type="passive"/>
+        <pin num="6" name="USB_CC_3A_TBD" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="M05" part="DPDM_MUX">
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">MAX4906 or suitable DP/DM MUX / TBD</field>
+        <field name="Value">DP/DM MUX alternative only; direct host data preferred / TBD</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -982,7 +1092,7 @@
     <libpart lib="M05" part="TPS25947">
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">TPS25947 / exact variant TBD</field>
+        <field name="Value">TPS25200 preferred / TPS2553 alternative; exact variant TBD</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -1038,6 +1148,24 @@
         <pin num="6" name="D-" type="passive"/>
         <pin num="7" name="SHIELD" type="passive"/>
         <pin num="8" name="VBUS2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="M05" part="USB_STATE">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USB_STATE</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CC_1P5A" type="passive"/>
+        <pin num="2" name="CC_3A" type="passive"/>
+        <pin num="3" name="VBUS_DET" type="passive"/>
+        <pin num="4" name="USB_CONFIGURED_TBD" type="passive"/>
+        <pin num="5" name="USB_SUSPEND_TBD" type="passive"/>
+        <pin num="6" name="USB_ILIM_DEFAULT_TBD" type="passive"/>
+        <pin num="7" name="USB_RUN_PERMIT_TBD" type="passive"/>
       </pins>
     </libpart>
   </libparts>
@@ -1116,6 +1244,7 @@
       <node ref="R2" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="R3" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="R5" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="dVdt_6" pintype="passive"/>
       <node ref="U2" pin="16" pinfunction="SYS_16" pintype="passive"/>
       <node ref="U2" pin="6" pinfunction="DP_6" pintype="passive"/>
@@ -1126,6 +1255,7 @@
       <node ref="U4" pin="9" pinfunction="L1_9" pintype="passive"/>
       <node ref="U5" pin="10" pinfunction="ALERT1_10" pintype="passive"/>
       <node ref="U6" pin="2" pinfunction="CHG_KILL_L_2" pintype="passive"/>
+      <node ref="U7" pin="3" pinfunction="VBUS_3" pintype="passive"/>
     </net>
     <net code="14" name="/IFAST_TBD" class="Default">
       <node ref="R2" pin="2" pinfunction="B_2" pintype="passive"/>
@@ -1157,62 +1287,75 @@
       <node ref="U5" pin="8" pinfunction="SCL_8" pintype="passive"/>
     </net>
     <net code="22" name="/M01_USB_D+" class="Default">
+      <node ref="D1" pin="2" pinfunction="CC1_2" pintype="passive"/>
       <node ref="U3" pin="2" pinfunction="GND_2" pintype="passive"/>
     </net>
     <net code="23" name="/M01_USB_D-" class="Default">
+      <node ref="D1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="VCC_1" pintype="passive"/>
     </net>
     <net code="24" name="/M01_USB_DET" class="Default">
       <node ref="U2" pin="23" pinfunction="CHGIN_23" pintype="passive"/>
     </net>
-    <net code="25" name="/M04_DEBUG_STAT_TBD" class="Default">
+    <net code="25" name="/M01_VBUS_DET_TBD" class="Default">
+      <node ref="R6" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="U8" pin="5" pinfunction="USB_SUSPEND_TBD_5" pintype="passive"/>
+    </net>
+    <net code="26" name="/M04_DEBUG_STAT_TBD" class="Default">
       <node ref="U2" pin="22" pinfunction="BYP_22" pintype="passive"/>
     </net>
-    <net code="26" name="/NC15" class="Default">
+    <net code="27" name="/MAX77757_DN_OPEN_TBD" class="Default">
+      <node ref="U2" pin="18" pinfunction="PGND_18" pintype="passive"/>
+    </net>
+    <net code="28" name="/MAX77757_DP_OPEN_TBD" class="Default">
+      <node ref="U2" pin="19" pinfunction="PGND_19" pintype="passive"/>
+    </net>
+    <net code="29" name="/NC15" class="Default">
       <node ref="U5" pin="2" pinfunction="IN1-_2" pintype="passive"/>
     </net>
-    <net code="27" name="/NC16" class="Default">
+    <net code="30" name="/NC16" class="Default">
       <node ref="U5" pin="1" pinfunction="IN1+_1" pintype="passive"/>
     </net>
-    <net code="28" name="/NTC_SENSE" class="Default">
+    <net code="31" name="/NTC_SENSE" class="Default">
       <node ref="J3" pin="3" pinfunction="SHIELD_TBD_3" pintype="passive"/>
       <node ref="R1" pin="1" pinfunction="A_1" pintype="passive"/>
     </net>
-    <net code="29" name="/NTC_SHIELD_TBD" class="Default">
+    <net code="32" name="/NTC_SHIELD_TBD" class="Default">
       <node ref="J3" pin="1" pinfunction="NTC_SENSE_1" pintype="passive"/>
     </net>
-    <net code="30" name="/PACK_FUSED+" class="Default">
+    <net code="33" name="/PACK_FUSED+" class="Default">
       <node ref="F1" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="Q2" pin="4" pinfunction="REV_FAULT_TBD_4" pintype="passive"/>
     </net>
-    <net code="31" name="/PACK_GND" class="Default">
+    <net code="34" name="/PACK_GND" class="Default">
       <node ref="J2" pin="2" pinfunction="PACK-_2" pintype="passive"/>
       <node ref="Q2" pin="2" pinfunction="BAT_PROTECTED+_2" pintype="passive"/>
     </net>
-    <net code="32" name="/PACK_ID_TBD" class="Default">
+    <net code="35" name="/PACK_ID_TBD" class="Default">
       <node ref="J2" pin="1" pinfunction="PACK+_1" pintype="passive"/>
     </net>
-    <net code="33" name="/PACK_RAW+" class="Default">
+    <net code="36" name="/PACK_RAW+" class="Default">
       <node ref="F1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="J2" pin="3" pinfunction="ID_TBD_3" pintype="passive"/>
     </net>
-    <net code="34" name="/PVL" class="Default">
+    <net code="37" name="/PVL" class="Default">
       <node ref="C8" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="R1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U2" pin="8" pinfunction="ENBST_8" pintype="passive"/>
     </net>
-    <net code="35" name="/REV_FAULT_TBD" class="Default">
+    <net code="38" name="/REV_FAULT_TBD" class="Default">
       <node ref="Q2" pin="1" pinfunction="PACK_FUSED+_1" pintype="passive"/>
     </net>
-    <net code="36" name="/SW_3V3_A" class="Default">
+    <net code="39" name="/SW_3V3_A" class="Default">
       <node ref="L1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U4" pin="2" pinfunction="MODE_2" pintype="passive"/>
     </net>
-    <net code="37" name="/SW_3V3_B" class="Default">
+    <net code="40" name="/SW_3V3_B" class="Default">
       <node ref="L1" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U4" pin="4" pinfunction="FB_4" pintype="passive"/>
     </net>
-    <net code="38" name="/SYS" class="Default">
+    <net code="41" name="/SYS" class="Default">
       <node ref="C10" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="C4" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="C5" pin="2" pinfunction="B_2" pintype="passive"/>
@@ -1221,87 +1364,103 @@
       <node ref="U2" pin="9" pinfunction="GND_9" pintype="passive"/>
       <node ref="U4" pin="1" pinfunction="EN_1" pintype="passive"/>
     </net>
-    <net code="39" name="/THM_NODE" class="Default">
+    <net code="42" name="/THM_NODE" class="Default">
       <node ref="U2" pin="14" pinfunction="BATT_14" pintype="passive"/>
       <node ref="U6" pin="4" pinfunction="FAULT_LATCH_TBD_4" pintype="passive"/>
     </net>
-    <net code="40" name="/U1_NC10_TBD" class="Default">
+    <net code="43" name="/U1_NC10_TBD" class="Default">
       <node ref="U1" pin="1" pinfunction="IN_1" pintype="passive"/>
     </net>
-    <net code="41" name="/U2_BYP" class="Default">
+    <net code="44" name="/U2_BYP" class="Default">
       <node ref="C2" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="C3" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U2" pin="3" pinfunction="STAT_3" pintype="passive"/>
     </net>
-    <net code="42" name="/U2_VDD" class="Default">
+    <net code="45" name="/U2_VDD" class="Default">
       <node ref="C7" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U2" pin="15" pinfunction="SYS_15" pintype="passive"/>
     </net>
-    <net code="43" name="/USB_CC1" class="Default">
+    <net code="46" name="/USB_CC1" class="Default">
       <node ref="D1" pin="3" pinfunction="D+_3" pintype="passive"/>
       <node ref="J1" pin="6" pinfunction="D-_6" pintype="passive"/>
       <node ref="U2" pin="20" pinfunction="LX_20" pintype="passive"/>
+      <node ref="U7" pin="6" pinfunction="USB_CC_3A_TBD_6" pintype="passive"/>
     </net>
-    <net code="44" name="/USB_CC2" class="Default">
+    <net code="47" name="/USB_CC2" class="Default">
       <node ref="J1" pin="5" pinfunction="D+_5" pintype="passive"/>
       <node ref="U2" pin="21" pinfunction="LX_21" pintype="passive"/>
+      <node ref="U7" pin="5" pinfunction="USB_CC_1P5A_TBD_5" pintype="passive"/>
     </net>
-    <net code="45" name="/USB_CT_TBD" class="Default">
+    <net code="48" name="/USB_CC_1P5A_TBD" class="Default">
+      <node ref="U7" pin="2" pinfunction="CC2_2" pintype="passive"/>
+      <node ref="U8" pin="7" pinfunction="USB_RUN_PERMIT_TBD_7" pintype="passive"/>
+    </net>
+    <net code="49" name="/USB_CC_3A_TBD" class="Default">
+      <node ref="U7" pin="1" pinfunction="CC1_1" pintype="passive"/>
+      <node ref="U8" pin="6" pinfunction="USB_ILIM_DEFAULT_TBD_6" pintype="passive"/>
+    </net>
+    <net code="50" name="/USB_CONFIGURED_TBD" class="Default">
+      <node ref="U8" pin="4" pinfunction="USB_CONFIGURED_TBD_4" pintype="passive"/>
+    </net>
+    <net code="51" name="/USB_CT_TBD" class="Default">
       <node ref="U1" pin="4" pinfunction="EN_4" pintype="passive"/>
     </net>
-    <net code="46" name="/USB_D+_RAW" class="Default">
-      <node ref="D1" pin="2" pinfunction="CC1_2" pintype="passive"/>
+    <net code="52" name="/USB_D+_RAW" class="Default">
       <node ref="J1" pin="4" pinfunction="CC2_4" pintype="passive"/>
       <node ref="U3" pin="6" pinfunction="CHG_D-_6" pintype="passive"/>
     </net>
-    <net code="47" name="/USB_D-_RAW" class="Default">
-      <node ref="D1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
+    <net code="53" name="/USB_D-_RAW" class="Default">
       <node ref="J1" pin="3" pinfunction="CC1_3" pintype="passive"/>
       <node ref="U3" pin="5" pinfunction="CHG_D+_5" pintype="passive"/>
     </net>
-    <net code="48" name="/USB_DN_CHG" class="Default">
-      <node ref="U2" pin="18" pinfunction="PGND_18" pintype="passive"/>
+    <net code="54" name="/USB_DN_CHG" class="Default">
       <node ref="U3" pin="3" pinfunction="COM_D+_3" pintype="passive"/>
     </net>
-    <net code="49" name="/USB_DP_CHG" class="Default">
-      <node ref="U2" pin="19" pinfunction="PGND_19" pintype="passive"/>
+    <net code="55" name="/USB_DP_CHG" class="Default">
       <node ref="U3" pin="4" pinfunction="COM_D-_4" pintype="passive"/>
     </net>
-    <net code="50" name="/USB_DVDT_TBD" class="Default">
+    <net code="56" name="/USB_DVDT_TBD" class="Default">
       <node ref="U1" pin="5" pinfunction="GND_5" pintype="passive"/>
     </net>
-    <net code="51" name="/USB_FAULT_TBD" class="Default">
+    <net code="57" name="/USB_FAULT_TBD" class="Default">
       <node ref="U1" pin="3" pinfunction="ILIM_3" pintype="passive"/>
     </net>
-    <net code="52" name="/USB_ILIM_DEFAULT_TBD" class="Default">
+    <net code="58" name="/USB_ILIM_DEFAULT_TBD" class="Default">
       <node ref="U1" pin="8" pinfunction="FAULT_8" pintype="passive"/>
+      <node ref="U8" pin="2" pinfunction="CC_3A_2" pintype="passive"/>
     </net>
-    <net code="53" name="/USB_IN_PROTECTED" class="Default">
+    <net code="59" name="/USB_IN_PROTECTED" class="Default">
       <node ref="RSH1" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U1" pin="9" pinfunction="PG_9" pintype="passive"/>
       <node ref="U5" pin="16" pinfunction="NC16_16" pintype="passive"/>
     </net>
-    <net code="54" name="/USB_PG_TBD" class="Default">
+    <net code="60" name="/USB_PG_TBD" class="Default">
       <node ref="U1" pin="2" pinfunction="OUT_2" pintype="passive"/>
     </net>
-    <net code="55" name="/USB_RUN_PERMIT_TBD" class="Default">
+    <net code="61" name="/USB_RUN_PERMIT_TBD" class="Default">
       <node ref="U1" pin="7" pinfunction="CT_7" pintype="passive"/>
+      <node ref="U8" pin="1" pinfunction="CC_1P5A_1" pintype="passive"/>
     </net>
-    <net code="56" name="/USB_SENSE_AFTER_SHUNT" class="Default">
+    <net code="62" name="/USB_SENSE_AFTER_SHUNT" class="Default">
       <node ref="C9" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="RSH1" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="U2" pin="1" pinfunction="BST_1" pintype="passive"/>
       <node ref="U2" pin="2" pinfunction="INOKB_2" pintype="passive"/>
       <node ref="U5" pin="15" pinfunction="NC15_15" pintype="passive"/>
     </net>
-    <net code="57" name="/USB_SHIELD_TBD" class="Default">
+    <net code="63" name="/USB_SHIELD_TBD" class="Default">
       <node ref="J1" pin="2" pinfunction="GND_2" pintype="passive"/>
     </net>
-    <net code="58" name="/USB_VBUS_RAW" class="Default">
+    <net code="64" name="/USB_SUSPEND_TBD" class="Default">
+      <node ref="U8" pin="3" pinfunction="VBUS_DET_3" pintype="passive"/>
+    </net>
+    <net code="65" name="/USB_VBUS_RAW" class="Default">
       <node ref="D1" pin="4" pinfunction="D-_4" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
       <node ref="J1" pin="8" pinfunction="VBUS2_8" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="NC10_10" pintype="passive"/>
+      <node ref="U7" pin="4" pinfunction="GND_4" pintype="passive"/>
     </net>
   </nets>
 </export>

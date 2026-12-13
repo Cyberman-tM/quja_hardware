@@ -443,3 +443,17 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Zustandslogik, ESP32-VIH/Back-Power, AICL/UVLO/Kabelabfall, exaktes MPN,
     Toleranzen, Thermik und Kosten. Keine REQUIREMENTS-/DECISIONS-Änderung,
     kein PCB-Layout und keine Freigabe.
+
+45. M05 AP2a – begrenzter Integrationsvergleich USB/Ladecontroller 13.12.2026:
+    `M05-USB-INTEGRATIONSVERGLEICH-R6.md` vergleicht ausschließlich A:
+    MAX77757HEFG360+ + TUSB320 + TPS25200 und B: MAX77787HEWX+ mit nur
+    erforderlichen externen USB-Komponenten. A ist wegen der doppelten
+    CC/Rd-Eigentümerschaft von MAX77757 und TUSB320 in der genannten Form
+    nicht plausibel und wird nicht in KiCad umgesetzt. B ist die plausiblere
+    Arbeitsbasis, bleibt aber blockiert: MAX77787-Default/SDP liegen bei
+    500 mA, `INLIM` ist für unbekannte Adapter und kein 100-mA-Nachweis;
+    `STBY`/`CHGENB`, AICL/UVLO, D+/D−, VBUS_DET, NTC-/CHG-KILL und
+    Rückspeisung müssen am EV-Kit/Testaufbau geprüft werden. Zehnerpreise für
+    MAX77787 und Zusatzkomponenten fehlen; keine fehlenden Positionen als 0 EUR.
+    Keine REQUIREMENTS-/DECISIONS-Änderung, kein KiCad-Update, kein PCB-Layout
+    und keine Freigabe.

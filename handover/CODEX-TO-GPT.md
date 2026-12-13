@@ -514,3 +514,21 @@ aus.
   CC/BC1.2, DCD/AICL/UVLO, Kabelabfall, Suspend/Resume, VBUS_DET/Back-Power,
   exaktem MPN, Toleranzen, Thermik und Kosten vorliegen. Keine Änderung an
   `REQUIREMENTS.md` oder `DECISIONS.md`, kein PCB-Layout und keine Freigabe.
+
+## Ergebnis – M05 AP2a: begrenzter Integrationsvergleich USB/Ladecontroller – 13.12.2026
+
+- `origin/main` wurde erfolgreich gefetcht und per Fast-Forward abgeglichen;
+  Basis war Commit `d24cb84`.
+- Der begrenzte Vergleich steht in `M05-USB-INTEGRATIONSVERGLEICH-R6.md`.
+  Variante A (`MAX77757HEFG360+` + TUSB320 + TPS25200) ist wegen doppelter
+  CC/Rd-Eigentümerschaft in der genannten Form nicht integrationsplausibel.
+  Variante B (`MAX77787HEWX+`) ist die plausiblere Arbeitsbasis, weil CC,
+  BC1.2, AICL, `STBY`, `CHGENB`, `INLIM`, PowerPath und 3,60-V-LiFePO₄-
+  Option im Ladecontroller liegen.
+- B bleibt BLOCKIERT: 500-mA-Default/SDP, `INLIM`-Geltungsbereich,
+  Suspend-/Resume-, AICL-/UVLO-, D+/D−-, VBUS_DET-, NTC-/CHG-KILL- und
+  Rückspeisungsnachweise fehlen. Keine neue Schaltung, kein KiCad-Update,
+  kein PCB-Layout.
+- `OPEN_ISSUES.md` Punkt 45 ergänzt; `REQUIREMENTS.md` und `DECISIONS.md`
+  bleiben unverändert. Keine fehlenden Kostenpositionen wurden als 0 EUR
+  angesetzt. Warten auf gemeinsame Auswahl/EV-Kit-Auftrag.

@@ -78,3 +78,13 @@ mit TPS25200/TPS2553-Vergleich, direktem Host-Datenpfad, offenem MAX77757-DP/DN,
 U7/U8 sowie R6/R7. Offen bleiben insbesondere EV-Kit-Messungen für DP/DN,
 CC/BC1.2, DCD/AICL/UVLO, Kabelabfall und Suspend; außerdem die konkrete
 Zustandslogik, ESP32-VIH/Back-Power, MPN/Toleranzen, Thermik und Kosten.
+
+## AP2a USB/Ladecontroller – technischer Bearbeitungsstand
+
+AP2a vergleicht ausschließlich zwei Integrationen und trifft keine
+Nutzerentscheidung. Variante A mit MAX77757HEFG360+, TUSB320 und TPS25200
+bleibt wegen der doppelten CC/Rd-Eigentümerschaft in der genannten Form
+zurückgestellt. Variante B mit MAX77787HEWX+ ist als plausiblere Arbeitsbasis
+dokumentiert, aber wegen 500-mA-Default/SDP, `INLIM`-Geltungsbereich,
+Suspend-/AICL-/UVLO-/D+/D−-/VBUS_DET-/NTC-/Back-Power-Nachweisen blockiert.
+Der bestehende KiCad-Entwurf wurde in AP2a nicht geändert.

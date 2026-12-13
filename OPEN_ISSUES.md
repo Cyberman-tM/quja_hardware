@@ -363,3 +363,14 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     interner Zweige und gespeicherter Energieänderungen kein vollständiger
     Hardware-/Effizienznachweis. Details:
     `M05-REGELZELLE-STUFE6F-STATUS-R6.md`.
+
+39. M05 Stufe 7a 13.12.2026: Drei getrennte CV-Referenzläufe mit dem
+    unveränderten originalen TPS62130-Transientenmodell wurden abgeschlossen:
+    5 V/0,3 A, 5 V/3 A und 4 V/3 A. Alle drei regeln im Modell auf etwa
+    3,327 V; die zeitgewichteten Pout/Pin-Verhältnisse liegen bei 98,36 %,
+    89,80 % und 90,40 %. Bei 4 V steigt die Ausgangswelligkeit auf etwa
+    3,38 mVpp und die erkannte Schaltperiode auf etwa 2,261 µs, ohne sichtbaren
+    Regelverlust an diesem Punkt. Kein USB-, Kabelabfall-, Stromlimit-,
+    Thermik- oder Hardware-Nachweis; keine externe Stromregelung oder
+    Rückstromsperre untersucht. Details:
+    `M05-REGELZELLE-STUFE7A-STATUS-R6.md`.

@@ -1,0 +1,28 @@
+* TI TPS62130 original transient model, Stufe 7a case A.
+.title TPS62130 USB-near CV reference, VIN=5 V, VOUT~3.328 V, IOUT=0.3 A
+.include m05-regelzelle-test/stufe7a/vendor_extract/TPS62130_PSPICE_TRANS/tps62130_trans.lib
+V_IN_SRC VIN_SRC 0 5
+V_IN_SENSE VIN_SRC PVIN 0
+V_EN EN 0 5
+V_DEF DEF 0 0
+V_FSW FSW 0 0
+C_IN PVIN 0 22u
+C_SS SS_TR 0 0.5n
+L_OUT SW VOUT 4.7u
+C_OUT VOUT 0 12.5u
+V_LOAD_SENSE VOUT LOAD_SENSE 0
+R_LOAD LOAD_SENSE 0 11.0933
+R_FBT VOUT FB 31.6k
+R_FBB FB 0 10k
+V_PG VPG 0 5
+R_PG VPG PG 100k
+* PVIN1 PVIN2 AVIN EN SS_TR DEF FSW PGND2 PGND1 ETPAD AGND PG FB VOS SW3 SW2 SW1
+XU1 PVIN PVIN PVIN EN SS_TR DEF FSW 0 0 0 0 PG FB VOUT SW SW SW TPS62130_TRANS
+.tran 20n 500u 0 20n
+.control
+run
+write m05-regelzelle-test/stufe7a/tps62130_5v_03a.raw time v(PVIN) v(EN) v(SS_TR) v(DEF) v(FSW) v(FB) v(VOUT) v(SW) v(PG) i(V_IN_SENSE) i(V_LOAD_SENSE)
+print v(PVIN) v(EN) v(FB) v(VOUT) v(SW) v(PG) i(V_IN_SENSE) i(V_LOAD_SENSE)
+quit
+.endc
+.end

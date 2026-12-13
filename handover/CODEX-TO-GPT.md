@@ -383,3 +383,25 @@ aus.
   Hardware-, USB-, Effizienz- oder vollständiger Regelzellennachweis.
 - Betroffene Dateien: `M05-REGELZELLE-STUFE6F-STATUS-R6.md`,
   `OPEN_ISSUES.md` Punkt 38, `m05-regelzelle-test/stufe6f/`.
+
+## M05 – Stufe 7a: TPS62130 bei USB-nahen Eingangsspannungen – 13.12.2026
+
+- Der lokale `main` wurde auf `origin/main` / `394eb3f` aktualisiert. Das
+  unveränderte TI-Originalmodell `SLVM436C.ZIP` wurde erneut aus der
+  offiziellen Quelle bezogen; der dokumentierte ZIP-SHA-256 lautet
+  `2E2E8ABE16D4EDFB3712487CC78BAF418510928E7358470B7C1517637EF5CACA`.
+- Genau drei getrennte ngspice-47-Läufe mit der korrigierten 17-Pin-Zuordnung
+  und `set ngbehavior=psa` vor dem Netlist-Parsing wurden abgeschlossen:
+  A 5 V/0,3 A, B 5 V/3 A, C 4 V/3 A. Alle Logs bestätigen `ps a` und
+  `ngspice-47 done`; keine Modellwarnungen oder Abbrüche.
+- Zeitgewichtete stationäre Ergebnisse im Fenster 450–500 µs: A
+  VOUT 3,32734 V, Ripple 1,01 mVpp, Iin 0,20294 A, Pin 1,01468 W, Pout
+  0,99801 W; B VOUT 3,32735 V, Ripple 1,17 mVpp, Iin 2,22285 A, Pin
+  11,11423 W, Pout 9,98012 W; C VOUT 3,32735 V, Ripple 3,38 mVpp, Iin
+  2,75990 A, Pin 11,03960 W, Pout 9,98011 W.
+- Die komprimierten vollständigen Rohdaten/Logs, Decks und die ZIP-lesende
+  Auswertung liegen unter `m05-regelzelle-test/stufe7a/`. Keine externe
+  Stromregelung, Rückstromsperre, USB-Logik, Architektur-, BOM- oder
+  Anforderungsänderung. Der 4-V-Punkt zeigt in diesem Modell Regelung, ist
+  aber kein USB-, Kabelabfall-, Thermik- oder Hardware-Nachweis.
+- Bericht: `M05-REGELZELLE-STUFE7A-STATUS-R6.md`; OPEN_ISSUES Punkt 39.

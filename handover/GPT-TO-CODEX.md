@@ -255,3 +255,12 @@ Nutzer bestätigt WLAN/Web neben BLE auch ohne USB; NFC/Pyramide bleiben aus.
 15 dBm und Recovery unverändert. Akku-only-Lastbudget neu qualifizieren;
 250 mA bisher nur Grundbetrieb ohne WLAN. Keine neue Stromdimensionierung,
 kein Implementierungsauftrag, A/B unverändert. REQUIREMENTS und OPEN_ISSUES 61 maßgeblich.
+
+## D-R6-022 – erweiterter Akkubetrieb
+
+NFC am Akku zugelassen; Pyramidenbetrieb am Akku als Untersuchungsziel,
+noch nicht endgültig festgelegt. Recovery weiterhin zwingend USB auch als
+bewusste physische Handlung. Gesamtlast und Topologien neu bewerten;
+frühere USB-only-Zusatzversorgung nicht als verbindlich ansehen.
+REQUIREMENTS und OPEN_ISSUES 62 maßgeblich; 2 A unverändert, kein neuer
+Implementierungsauftrag oder Schaltplanänderung.

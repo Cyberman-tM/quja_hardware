@@ -284,3 +284,12 @@ Audio/NFC, physische Bedienelemente, Dock-Sicherheit und M07 beachten.
 REQUIREMENTS und OPEN_ISSUES 64 maßgeblich; frühere Vorschlagskennzeichnung
 überholt. Konfigurationsformat und Übernahmelogik offen. Kein neuer
 Implementierungsauftrag, keine Schaltplanänderung.
+
+## D-R6-025 – NFC-Nahbereich
+
+Nutzer bestätigt Reichweitenziel für aufgelegte Datensteine/Pyramiden;
+keine zusätzliche Fernreichweite. Softwareseitige HF-Leistungsregelung
+bevorzugt, feste ausreichend niedrige Leistung zulässig. Type 2/4,
+Schreiben/Readback, reale Geometrie, Metall und vier Orientierungen
+qualifizieren. REQUIREMENTS, NFC-SELECTION und OPEN_ISSUES 65 maßgeblich.
+Kein neuer Implementierungsauftrag, keine Bauteilfreigabe.

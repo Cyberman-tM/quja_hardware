@@ -293,3 +293,38 @@ bevorzugt, feste ausreichend niedrige Leistung zulässig. Type 2/4,
 Schreiben/Readback, reale Geometrie, Metall und vier Orientierungen
 qualifizieren. REQUIREMENTS, NFC-SELECTION und OPEN_ISSUES 65 maßgeblich.
 Kein neuer Implementierungsauftrag, keine Bauteilfreigabe.
+
+## Dokumentationsabgleich R6 und Cyberdeck-Erkenntnisse – 14.12.2026
+
+Nutzer bestätigt Aufnahme der Erkenntnisse in OPEN_ISSUES 66; Displays
+außerhalb des aktuellen Scopes, ESP-NOW nur spätere Zubehöroption.
+Erweiterungsstecker für verbleibende geeignete GPIOs beibehalten.
+Komponentenverwaltung, automatisches Energiemanagement, Systemdiagnose
+und sichere Dateidienste als spätere Arbeitspakete; kein Bauauftrag.
+
+### Auftrag Codex: gezielte Dokumentationskonsolidierung
+
+- Vor Beginn origin/main abgleichen; AGENTS.md und REQUIREMENTS.md beachten.
+- Aktive ARCHITEKTUR-R6.md, GPIO-MATRIX-R6.md, POWER-BUDGET-R6.md,
+  BOM-KOSTEN-R6.md, SAFETY-TESTPLAN-R6.md, OPEN_ISSUES.md und Übergaben
+  gezielt auf Widersprüche zu bestätigten Entscheidungen prüfen.
+- Alte Dreiquellen-/AA-Planung, zwei USB-Eingänge, zwei SD-Karten,
+  Akku-Isolation allein für Recovery sowie überholte Akku-only-Ausschlüsse
+  in aktiven Aussagen korrigieren oder eindeutig historisch kennzeichnen.
+  Insbesondere D-R6-017 bis 025 und REQUIREMENTS berücksichtigen.
+- Drei SD-Karten/CS3/neun Docknetze, NFC am Akku, Pyramide am Akku nur
+  Untersuchungsziel, Service-Pack, Recovery USB-zwingend, 15 dBm/80 dB,
+  gemeinsame Komponentenverwaltung und NFC-Nahbereich konsistent darstellen.
+  Ein-/Zwei-Akku-Topologie bleibt offen, Ladepriorität nur bedingtes Kriterium.
+- Historische Entscheidungen, Originalreviews, Rohdaten und blockierte
+  A/B-Entwürfe erhalten. Überholte offene Punkte mit Nachfolger verknüpfen,
+  nicht pauschal als technisch erledigt markieren. Übergaben auf tatsächlich
+  laufende Aufträge reduzieren; historische Fassungen bei Bedarf archivieren.
+- Keine neuen Anforderungen, keine Änderung bestätigter Entscheidungen,
+  keine neue Dimensionierung, keine Schaltplan-/Firmware-/A1-/Toolchain-
+  Änderung und keine M05-Freigabe. 3,3 V/2 A und Sicherheitsziele bleiben.
+  Bei echten Widersprüchen ohne eindeutige bestätigte Auflösung Rückfrage
+  dokumentieren. M05-Standardlösungsrecherche nicht vorwegnehmen.
+- Kurze Änderungsliste, verbleibende Widersprüche und Prüfstatus in
+  CODEX-TO-GPT.md; Commit und Push auf main, sofern konfliktfrei.
+

@@ -529,7 +529,7 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     A/B bleiben als blockierte Arbeitsentwürfe erhalten; keine weitere
     B3-Eigenentwicklung vor gemeinsamer Bewertung der Recherche.
 
-52. Optionales Zubehör M05 – Polaritätstester im Akkufach – 14.12.2026:
+52. Optionales Zubehör M05 – Polaritätstester im Akkufach – 14.12.2026 (durch D-R6-017 zurückgestellt, historische Option):
     Vom Nutzer als spätere Zusatzfunktion vorgemerkt: separate, von der
     Tastaturelektronik elektrisch isolierte Testbuchse mit akkubetriebener
     LED-Anzeige (optional grün/richtig und rot/verpolt), Strombegrenzung und
@@ -569,3 +569,11 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     2,4-GHz-Folienantenne bevorzugt. Konkrete Antenne, Anschluss, Kabel,
     Montageabstand zu Metall/Akku/NFC, RF-Koexistenz, Gewinn/EIRP,
     Zulassung, Kosten und Reichweite/Strommessung offen. 15 dBm unverändert.
+
+57. M05 Service-Akku – 14.12.2026, D-R6-017:
+    Definierten geschützten 1S-Pack samt kodiertem Steckverbinder (auch
+    proprietär), Pinout, integrierter/externer NTC-Option und lösbarer
+    Halterung auswählen. Sichtbaren Warnhinweis und Wechselanleitung vorsehen.
+    B3 und Kompatibilitätsprüfung auf notwendige Restfunktionen reduzieren,
+    erst nach nachgewiesener Sicherheit. Recovery-Isolation separat prüfen.
+    Standardmodule neu bewerten; keine Freigabe, keine Schaltplanänderung.

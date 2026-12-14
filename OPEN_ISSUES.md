@@ -594,3 +594,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Kapazität/ESR, Inrush, Reglerstabilität, OFF/Recovery-Reset, Dock-Abschaltung
     und Rückspeisung prüfen. 2 A unverändert, M07 unabhängig. Keine RAID-
     Erweiterung, keine Implementierungsfreigabe.
+
+60. M05 aktive Entladung bei OFF – D-R6-020:
+    Hardwaregesteuerte Widerstandsentladung aller relevanten Pufferdomänen,
+    sichere Quellentrennung und Reset vor Brownout, auch bei defekter Firmware
+    und schnellem OFF/ON/RECOVERY. Restspannungs-/Zeitgrenzen, ESR,
+    Impulsleistung, Rückspeisung und Entladung nach Quellenabzug prüfen.
+    M07 bei unbeabsichtigtem Versorgungsausfall erhalten; bewusstes OFF
+    einschließlich separater Reserve untersuchen. Begrenzte geordnete
+    SD-Schreibbeendigung prüfen. Keine Abschalteffekte, keine Freigabe.

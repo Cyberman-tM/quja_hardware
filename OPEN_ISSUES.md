@@ -522,3 +522,24 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     unterdrückten ERC-Verstößen, offenen M1–M15-Nachweisen, WLP-/MPN-/Kosten-
     lücken und fehlender Gleichwertigkeit weiterhin BLOCKIERT. A wurde nicht
     verändert; REQUIREMENTS.md und DECISIONS.md bleiben unverändert.
+
+51. M05 Standardlösungen statt weiterer B3-Eigenentwicklung – 14.12.2026:
+    Nach Nutzerzustimmung zunächst konkrete bestehende Lösungen für USB-C,
+    1S-Akkupack, PowerPath/Supplement und bidirektionalen Verpolungsschutz
+    recherchieren. Zenode: integrierte Schutz-/Lade-ICs und Hersteller-
+    referenzschaltungen (u.a. ADI AN-171 und Reverse Battery Charger Protection);
+    Gemini: beschaffbare Fertigmodule mit technischen Nachweisen, Abmessungen,
+    Preisen bei 1/10 Stück und Restaufwand. MAX77787 ist keine Suchvorgabe;
+    LiFePO₄ bevorzugt, Li-Ion Alternative. Anforderungen unverändert.
+    A/B bleiben als blockierte Arbeitsentwürfe erhalten; keine weitere
+    B3-Eigenentwicklung vor gemeinsamer Bewertung der Recherche.
+
+52. Optionales Zubehör M05 – Polaritätstester im Akkufach – 14.12.2026:
+    Vom Nutzer als spätere Zusatzfunktion vorgemerkt: separate, von der
+    Tastaturelektronik elektrisch isolierte Testbuchse mit akkubetriebener
+    LED-Anzeige (optional grün/richtig und rot/verpolt), Strombegrenzung und
+    geeignetem LED-Rückwärtsspannungsschutz. Kein Firmware-/USB-Bedarf.
+    Keine Anzeige ist kein gültiger Polaritätsnachweis. Test prüft weder
+    Chemie noch Ladegrenzen, ersetzt keinen automatischen Verpolungsschutz.
+    Dimensionierung, Stecksystem, Mechanik und Kosten offen. Kein M05-Blocker,
+    kein Implementierungsauftrag.

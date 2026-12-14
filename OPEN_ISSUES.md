@@ -562,3 +562,10 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     zugesicherte Stromgrenze. Sprachspitzen, Verstärker-Ruhestrom und
     Hardware-/Firmware-Lautstärkebegrenzung prüfen. M07 unverändert;
     M05 2-A-Zentralziel und bisheriges Strombudget bis Nachweis unverändert.
+
+55. M01 WLAN-Leistungsoptimierung – 14.12.2026:
+    Nutzer bestätigt 15 dBm als maximale konfigurierte WLAN-HF-Sendeleistung.
+    AP/STA, Initialisierung, Wiederverbindung, PHY-Modi, tatsächliche
+    Sendeleistung, Reichweite und elektrische Lastspitzen qualifizieren.
+    80/160 MHz CPU-Takt bleiben Untersuchungskandidaten; kein neues
+    Strombudget ohne Nachweis. M05-Zentralziel 2 A unverändert.

@@ -195,3 +195,11 @@ Anforderungen einschließlich Supplement, hardwareseitiger Ladesicherheit
 und 3,3 V/2 A bleiben bestehen; MAX77787 ist nur Arbeitskandidat.
 Optionale isolierte LED-Testbuchse für Akkupolarität siehe OPEN_ISSUES 52;
 kein Ersatz für automatischen Schutz und kein aktueller Bauauftrag.
+
+## Ergänzung Verbrauchsoptimierung – 14.12.2026
+
+Bestätigt: M06 maximal 80 dB (Messbedingungen offen), WLAN maximal 15 dBm
+konfigurierte HF-Sendeleistung; zwei microSD-Karten bleiben. Siehe
+REQUIREMENTS, D-R6-014/015 und OPEN_ISSUES 53–55. CPU-Takt 80/160 MHz und
+reduzierte Strombudgets sind nur Untersuchungskandidaten. Kein neuer
+Implementierungsauftrag; B3-Pause und bisherige 2-A-Auslegung bleiben.

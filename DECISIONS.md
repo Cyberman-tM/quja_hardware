@@ -217,3 +217,11 @@ Review-Statusdatei.
 - ESP32-S3-WROOM-1U-N16R8 mit separater 2,4-GHz-Folienantenne für WLAN/BLE bevorzugt; WROOM-1 bleibt Rückfalloption.
 - Motivation: flexible Antennenposition unabhängig vom Controller, geringere Abschirmung und gute Reichweite bei begrenzter Sendeleistung (15 dBm nach D-R6-015).
 - Konkrete Antenne, Kabel/Stecker, Modul-MPN/Bestückbarkeit, Kosten, Montage, Antennengewinn, Zulassung/EIRP und RF-Messung offen. Keine zugesicherte Stromeinsparung oder Layoutfreigabe.
+
+## D-R6-017 – M05 Service-Akku statt Schnellwechselakku
+
+- Datum: 2026-12-14; Status: **Bestätigt**. Präzisiert D-R6-012 hinsichtlich Austausch und Pack-Schnittstelle.
+- Geschützter konfektionierter 1S-Pack intern, gesteckt, lösbar gehalten, hinter verschraubtem Gehäuse; kein Schnellwechsel und keine Verklebung. Definierter Ersatztyp und proprietärer codierter Stecker zulässig. Herstellerunabhängigkeit kein Muss.
+- Motivation: selten benötigten Wechselkomfort zugunsten einfacherer Mechanik, Modulwahl und Schutzarchitektur aufgeben, Reparierbarkeit erhalten.
+- Wechsel ausgeschaltet und USB getrennt; sichtbarer Hinweis im Akkubereich und Anleitung. Integrierter NTC als Option. Polaritätstester nicht mehr aktives Entwicklungsziel.
+- B3-Vereinfachung erst nach Nachweis der mechanischen/elektrischen Schnittstelle, vorhersehbarer Fehler, Pack-/NTC-Sicherheit und erforderlicher Recovery-Isolation. Keine pauschale Streichung von Schutzfunktionen. Supplement, Chemiepräferenz und 2-A-Zentralziel unverändert.

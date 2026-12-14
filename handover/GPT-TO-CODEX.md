@@ -238,3 +238,13 @@ in der Tastatur bevorzugt, Dimensionierung offen. REQUIREMENTS,
 POWER-BUDGET und OPEN_ISSUES 59 maßgeblich; ältere Zwei-Karten-Entwürfe
 sind in diesem Punkt überholt. Kein neuer Implementierungsauftrag,
 2-A-Ziel und M07 unverändert.
+
+## D-R6-020 – aktive Entladung bei OFF
+
+Nutzer bestätigt hardwaregesteuerte Widerstandsentladung statt Nutzung
+von Restenergie für Abschalteffekte. Definierter Reset, sichere Sequenz
+Quellentrennung/Entladung, alle relevanten Pufferdomänen und Service-
+Restspannung prüfen; M07-Ausfallwarnung erhalten. OFF ersetzt nicht
+USB-/Akku-Abzug. Geordnete SD-Schreibbeendigung mit begrenzter Frist
+untersuchen. REQUIREMENTS und OPEN_ISSUES 60 maßgeblich; kein neuer
+Implementierungsauftrag oder Schaltplanänderung.

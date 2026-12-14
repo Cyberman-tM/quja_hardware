@@ -255,3 +255,9 @@ Review-Statusdatei.
 - Datum: 2026-12-14; NFC im Akkubetrieb zugelassen; Pyramidenbetrieb am Akku als Untersuchungsziel (Nutzer: eventuell), keine endgültige Freigabe. Bisherige pauschale USB-Bindung dieser Funktionen entsprechend überholt.
 - Recovery weiterhin zwingend USB, auch als bewusste physische Bedienhandlung bei sonst kabelloser Verwendung; D-R6-018 unverändert.
 - Gesamtlast, Pack-/PowerPath-Grenzen, Energiereserve für Schreibabschluss, Lastabwurf und Laufzeit neu bewerten. Rein USB-gespeiste Zusatzversorgung nicht mehr als alleinige Lösung für NFC geeignet; Pyramide ebenfalls bei entsprechender Freigabe. 2-A-Zentralziel unverändert; keine Architekturfreigabe.
+
+## D-R6-023 – Wählbare Ladepriorität als bedingtes Auswahlkriterium
+
+- Datum: 2026-12-14; Status: **Bestätigt als bedingtes Auswahlkriterium**, nicht als Architekturentscheidung. Falls zwei unabhängige Akkupfade gewählt werden, soll der Nutzer die Ladepriorität von Haupt- und Zusatzakku softwareseitig bestimmen können. Entladepriorität der Tastatur bleibt davon getrennt.
+- Motivation: gezielte Vorbereitung auf Zusatzfunktionen bei ungleich geladenen Packs. Externe Ladefreigabe als einfache Möglichkeit, programmierbarer Ladestrom optional; gemeinsame USB-Stromgrenze und alle Lade-/Packschutzfunktionen hardwareseitig sicherstellen. Keine Unterbrechung der Systemversorgung durch Ladefreigabe.
+- Ein-/Zwei-Akku-Architektur, Kapazitäten, Reserveumschaltung, UI-Details und Modulwahl bleiben offen; OPEN_ISSUES 63. REQUIREMENTS unverändert, keine Freigabe.

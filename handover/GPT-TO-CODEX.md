@@ -274,3 +274,13 @@ Auswahlkriterium; Tastatur-Entladepriorität unabhängig. OPEN_ISSUES 63.
 Web-Komponentenverwaltung Audio/NFC und Bedienkonflikte als Vorschlag
 in OPEN_ISSUES 64; Dock-Sicherheit und M07 unverändert. Keine neue
 Architekturentscheidung, kein Implementierungsauftrag, A/B und 2 A unverändert.
+
+## D-R6-024 – gemeinsame Komponentenverwaltung
+
+Nutzer bestätigt unabhängige softwareseitige Deaktivierung optionaler
+Verbraucher und beide Konfigurationszugänge (Webinterface und USB-Laufwerk)
+mit gemeinsamer Firmware-Logik, einschließlich bedingter Ladepriorität.
+Audio/NFC, physische Bedienelemente, Dock-Sicherheit und M07 beachten.
+REQUIREMENTS und OPEN_ISSUES 64 maßgeblich; frühere Vorschlagskennzeichnung
+überholt. Konfigurationsformat und Übernahmelogik offen. Kein neuer
+Implementierungsauftrag, keine Schaltplanänderung.

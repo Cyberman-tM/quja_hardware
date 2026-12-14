@@ -89,3 +89,18 @@ Für FM17580 ist eine JLCPCB-Teileseite mit Symbol/Footprint auffindbar; für
 die vollständige Baugruppe und die konkret genannten LCSC-Nummern fehlen noch
 Bestückbarkeits-, Preis-, Fracht- und USt.-Nachweise. Das Ziel von 2–6 EUR je
 Tastatur bleibt daher ein Entwicklungsziel, keine Kostenzusage.
+
+## D-R6-025 – Reichweitenziel und HF-Leistung (14.12.2026)
+
+Ziel ist zuverlässiger Betrieb aufgelegter Datensteine und Pyramiden,
+keine zusätzliche Fernreichweite. Reale Geometrie, Metallkontakte,
+SD-Karten, Gewichte und vier Orientierungen prüfen; frühere Magnetangabe
+im Qualifikationstest ist für das magnetlose Dock überholt. Lesen,
+Schreiben und Verifizieren mit Type 2 sowie Type 4A/B bleiben erforderlich.
+Softwareseitige HF-Leistungsregelung bevorzugt, keine Pflicht: ST25R3916/B
+bietet DPO (https://www.st.com/en/nfc/st25r3916.html und
+https://www.st.com/en/nfc/st25r3916b.html), PN7160 DPC
+(https://docs.nxp.com/bundle/PN7160_PN7161_SDS/page/topics/general_description.html).
+Konkrete Einstellbarkeit im Modul/Stack, günstige Kandidaten, minimal
+zuverlässige Leistung mit Reserve, Stromprofil und Feldabschaltung prüfen.
+Keine Einsparung oder Auswahl bestätigt.

@@ -110,3 +110,12 @@ WLAN/Web zusätzlich im reinen Akkubetrieb erlaubt, NFC/Pyramide weiterhin
  ohne WLAN, nicht als maximale Akku-only-Last. WLAN-Lastprofile bei maximal
 15 dBm einschließlich BLE-Koexistenz und Audio messen; Akkupfad und Laufzeit
 neu bewerten. CPU-Takt und Stromgrenzen bleiben offen, Zentralziel 2 A unverändert.
+
+## D-R6-022 – erweiterter Akkubetrieb
+
+NFC im Akkubetrieb zugelassen, Pyramide am Akku als noch zu qualifizierendes
+Ziel. Frühere pauschale Ausschlüsse überholt. Grundbetriebswert 250 mA
+bleibt lediglich ungemessener Wert ohne Zusatzlasten. Bei drei Karten
+600 mA summierte vorläufige Spitzenannahme zusätzlich berücksichtigen;
+NFC, WLAN, Audio und gemeinsame Lastprofile sowie Schreibreserve prüfen.
+2-A-Zentralziel unverändert. Keine neue Packstromgrenze bestätigt.

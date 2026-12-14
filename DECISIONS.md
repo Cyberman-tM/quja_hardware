@@ -244,3 +244,8 @@ Review-Statusdatei.
 - Datum: 2026-12-14; Status: **Bestätigt**. Restenergie der Puffer bei bewusstem Ausschalten über Widerstände in Wärme umwandeln, keine Abschalteffekte. Motivation: Servicezugang ohne verbleibende relevante Pufferladung, definierte Controllerabschaltung statt unkontrolliertem Betrieb bei absinkender Spannung.
 - Entladung unabhängig von Anwendungsfirmware; Quellen vom zu entladenden Netz trennen, Reset und Entladung sicher sequenzieren. Restspannung/Entladezeit, alle Pufferdomänen, Impulsbelastbarkeit und Rückspeisung qualifizieren. M07-Ausfallwarnung bei unbeabsichtigtem Quellenverlust bleibt; Entladung der separaten Reserve bei bewusstem OFF/Service prüfen.
 - OFF ersetzt nicht das Abziehen von USB und Akku vor Hardwarearbeiten. Geordnete Schreibbeendigung mit zeitlich begrenztem Abschaltkonzept prüfen; kein garantierter Datenerhalt bei abruptem Abschalten behauptet. Keine Bauteilfreigabe.
+
+## D-R6-021 – WLAN auch im Akkubetrieb
+
+- Datum: 2026-12-14; Status: **Bestätigt**. WLAN/Web neben BLE auch ohne USB verfügbar, über vorhandene Bedienelemente steuerbar; bisheriges WLAN-Verbot im Akkubetrieb aufgehoben. Motivation: wiederaufladbarer Pack, Wahl zwischen Funktionalität und Laufzeit.
+- 15 dBm Obergrenze bleibt; NFC und Pyramide weiterhin nur mit USB. Recovery unverändert USB-abhängig und ohne Funk. Akkupfad, Funk-Koexistenz, Lastspitzen, Laufzeit und geordnetes Lastmanagement neu qualifizieren. Keine neue Stromgrenze, kein konkreter Pack oder CPU-Takt festgelegt.

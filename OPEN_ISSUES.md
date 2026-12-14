@@ -395,7 +395,7 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     AA ist die bevorzugte Planungsbasis; Li-Ion bleibt Rückfalloption. Ein
     gemeinsamer USB-C-Daten-/Energieanschluss und integrierter PowerPath mit
     echtem Supplement Mode werden untersucht. Akku-only umfasst BLE, Matrix,
-    Status und Audio; WLAN/NFC/Pyramide bleiben aus. Das 3,3-V-/2-A-Ziel plus
+    Status und Audio; WLAN gemäß D-R6-021 ebenfalls verfügbar, NFC/Pyramide aus. Das 3,3-V-/2-A-Ziel plus
     Transientenreserve bleibt unverändert. Offen sind die betriebliche
     Minimalspannung, Pack-/PCM-/Kabelströme, Ladeparameter, NTC-Sitz und
     Fehlerkette, USB-/SYS-/Akku-Messung, Lastabwurf, PowerPath-Verhalten sowie
@@ -542,7 +542,7 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
 53. M05 getrennte Stromdimensionierung – 14.12.2026:
     Nutzer hat die Untersuchung eines kleineren Akkupfades vorgemerkt.
     Zentralziel 3,3 V/2 A Dauer plus Transientenreserve unverändert.
-    Akku-only BLE/Matrix/Status/Audio, ohne WLAN/NFC/Pyramide. Akkupfad
+    Akku-only BLE/WLAN/Matrix/Status/Audio, ohne NFC/Pyramide (D-R6-021). Akkupfad
     1–1,5 A lediglich Untersuchungskandidat, nicht festgelegt. Bei Supplement
     zulässige Lastkombinationen, USB-Verlust, minimale Packspannung,
     Wirkungsgrad, Audio-Spitzen und sichere Lastbegrenzung nachweisen.
@@ -603,3 +603,9 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     M07 bei unbeabsichtigtem Versorgungsausfall erhalten; bewusstes OFF
     einschließlich separater Reserve untersuchen. Begrenzte geordnete
     SD-Schreibbeendigung prüfen. Keine Abschalteffekte, keine Freigabe.
+
+61. WLAN im Akkubetrieb – D-R6-021:
+    Akku-only-Lastbudget einschließlich WLAN (AP/STA, Verbindungsaufbau,
+    Wiederverbindung, 15 dBm, BLE-Koexistenz, Audio) neu bestimmen. Pack- und
+    PowerPath-Grenzen, Laufzeit, Puffer und Lastabwurf qualifizieren. NFC und
+    Pyramide bleiben aus; Recovery unverändert. Keine Freigabe.

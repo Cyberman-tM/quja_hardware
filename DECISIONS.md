@@ -232,3 +232,9 @@ Review-Statusdatei.
 - Motivation: stabile Versorgung für Firmware-Wiederherstellung durch zwingend angeschlossenes USB; elektrische Trennung des Akkus ist kein Selbstzweck.
 - Recovery muss mit fehlendem, entladenem oder durch PCM abgeschaltetem Akku funktionieren. Ein angeschlossener Pack darf unter den regulären Sicherheits- und Stromgrenzen laden oder supplementieren. Ohne gültige USB-Versorgung kein Recovery-Start bzw. Weiterbetrieb. Hardwareseitige Freigabe und unabhängiger Bootpfad bleiben erforderlich; BLE/WLAN aus.
 - Eine bidirektionale Akku-Trennstufe ist nicht allein für Recovery erforderlich. Andere Sicherheitsfunktionen bleiben nachzuweisen. USB-Default, Lastabwurf, Reset, Versorgungstransienten und Wiederherstellung nach USB-Verlust prüfen. Keine Bauteilfreigabe oder Änderung des 2-A-Zentralziels.
+
+## D-R6-019 – Drei microSD-Steckplätze und verteilte Kondensatorpufferung
+
+- Datum: 2026-12-14; Status: **Bestätigt als Planungsbasis**. Drei statt zwei unabhängig nutzbare microSD-Steckplätze in passiver Pyramide; Motivation klingonische Dreizahl. Gemeinsamer SPI mit CS3, neun logische Docknetze; bei bisherigem Rotationskonzept 36 Außenpositionen. Mechanik, freier GPIO, Signalqualität und Kontaktbelastbarkeit offen. Keine RAID-Erweiterung beschlossen.
+- Kondensatorpuffer in der Tastatur für mehrere Verbraucher vorsehen, bevorzugt mehrere räumlich verteilte kleinere Bauteile. Lokale Abblockung und gemeinsame Energiereserve unterscheiden. Dimensionierung erst nach Lastprofilen, zulässigem Spannungsabfall, ESR, Regler-/Inrush-/Entladeprüfung. Kein Ersatz für Dauerleistung, M07 oder Dock-Abschaltung.
+- Vorläufig 200 mA zusätzliche SD-Spitzenreserve (600 mA für drei Karten), keine garantierte Kartengrenze. 2-A-Zentralziel bleibt; kein Einfluss auf Akku-only, da Pyramide dort aus bleibt. Keine Layout- oder Bauteilfreigabe.

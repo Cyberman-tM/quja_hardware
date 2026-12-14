@@ -1,18 +1,18 @@
 # quja' · GPIO- und Matrix-Arbeitsstand R6
 
-Vorläufiger Schnittstellenplan, kein Pinplan. M01 ist als ESP32-S3-WROOM-1-
-N16R8 festgelegt; konkrete GPIO-Nummern bleiben bis zur M03-/Carrier-
-Ausarbeitung offen.
+Vorläufiger Schnittstellenplan, kein Pinplan. M01 ist als ESP32-S3-WROOM-1U-
+N16R8 bevorzugt; WROOM-1 bleibt Rückfalloption. Konkrete GPIO-Nummern bleiben
+bis zur M03-/Carrier-Ausarbeitung offen.
 
 ## Festgelegte Aufteilung
 
 | Funktion | Ziel | Status |
 |---|---|---|
-| Matrix | 5×14, vorhandene A1-Dioden, zwei unabhängige Karten später im Dock | festgelegt |
+| Matrix | 5×14, vorhandene A1-Dioden, drei unabhängige Karten später im Dock | festgelegt |
 | Scan-MCU-Matrix | 5 Reihen + 14 Spalten direkt | festgelegt; MCU offen |
 | Scan-MCU↔ESP32 | I²C und IRQ; Heartbeat/Reset/Service noch auszuarbeiten | vorläufig |
 | LED/Status | sieben logische Kanäle, davon eine gemeinsame Pyramidenleitung | verbindlich festgelegt; SN74LVC595A + OE-PWM bevorzugt, ein Ausgang frei, Qualifikation offen |
-| microSD | gemeinsamer SPI-Bus, zwei CS, gemeinsame 3,3-V-Versorgung | festgelegt |
+| microSD | gemeinsamer SPI-Bus, drei CS, gemeinsame 3,3-V-Versorgung | festgelegt |
 | NFC | I²C oder SPI, IRQ optional | Modul-/Buswahl offen |
 | Audio | I²S BCLK/LRCLK/DATA und Verstärkerfreigabe | festgelegt, GPIO offen |
 | Quellen/Spannungen/NTC | Hardwarestatus, ADC/Komparator nach Schutzkonzept | offen |
@@ -36,14 +36,14 @@ müssen qualifiziert werden. Die verbindliche Umstellung gegenüber der
 Kanalzahl ist verbindlich sieben. Die fünf Pyramiden-LEDs werden
 gemeinsam angesteuert.
 
-Der M09-SPI-Bus umfasst fünf Signale: `CLK`, `MOSI`, `MISO`, `CS1` und `CS2`.
+Der M09-SPI-Bus umfasst sechs Signale: `CLK`, `MOSI`, `MISO`, `CS1`, `CS2` und `CS3`.
 
 ## Speicherplanung
 
 Der R4-Partitionierungsrahmen bleibt erhalten: Recovery, OTA0/OTA1,
 Webressourcen, Konfiguration, geschützte Defaults und Diagnose. Die aktive
-Speicherfunktion besteht aus zwei unabhängigen microSD-Karten direkt am
-ESP32-S3 mit gemeinsamem CLK/MOSI/MISO und zwei CS. Es gibt keinen
+Speicherfunktion besteht aus drei unabhängigen microSD-Karten direkt am
+ESP32-S3 mit gemeinsamem CLK/MOSI/MISO und drei CS. Es gibt keinen
 Pyramiden-MCU, zusätzlichen SD-Controller, USB-Kartenleser, USB-Stick oder
 eMMC. JBOD/RAID1 bleiben spätere Optionen. Eine optionale passive NFC-
 Konfiguration beschreibt Pyramiden-ID, Speichermodus und erwartete Karten;

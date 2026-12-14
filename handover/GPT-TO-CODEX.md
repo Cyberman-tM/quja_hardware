@@ -1,6 +1,38 @@
 # ChatGPT → Codex
 
-## Aktueller Arbeitsstand
+## Aktiver Auftrag – Dokumentationsabgleich R6 und Cyberdeck-Erkenntnisse
+
+Stand: 14.12.2026. `origin/main` wurde vor Beginn auf `488514f` abgeglichen.
+`REQUIREMENTS.md`, `DECISIONS.md` und `OPEN_ISSUES.md` sind maßgeblich; die
+bestätigten Entscheidungen D-R6-017 bis D-R6-025 sowie OPEN_ISSUES 66 dürfen
+nicht eigenmächtig erweitert oder geändert werden.
+
+Ziel ist ausschließlich die Konsolidierung der aktiven Dokumentation. Zu
+prüfen und gezielt zu korrigieren sind `ARCHITEKTUR-R6.md`,
+`GPIO-MATRIX-R6.md`, `POWER-BUDGET-R6.md`, `BOM-KOSTEN-R6.md`,
+`SAFETY-TESTPLAN-R6.md`, `NFC-SELECTION-R6.md` und die Übergaben:
+
+- Drei microSD-Steckplätze, `CS3` und neun Docknetze sind der aktuelle Stand;
+  ältere Zwei-/Vier-Karten-Aussagen sind historisch zu kennzeichnen.
+- Es gilt ein gemeinsamer USB-C-Daten-/Energieanschluss plus intern service-
+  weise austauschbarer geschützter Pack. Alte Dreiquellen-/AA- und Zwei-USB-
+  Aussagen bleiben nur als historische Referenz.
+- Recovery benötigt USB als bewusste Voraussetzung, darf ohne funktionsfähigen
+  Pack starten, endet bei USB-Verlust und erfordert keine vollständige
+  Akku-Isolation allein für Recovery. BLE/WLAN bleiben in Recovery aus.
+- Im Akku sind WLAN/Web und NFC zugelassen; Pyramidenbetrieb ist ein
+  Untersuchungsziel. 15 dBm, 80 dB, gemeinsame Komponentenverwaltung,
+  automatische Energieverwaltung, Diagnose und sichere Dateidienste sind
+  dokumentarische Randbedingungen bzw. spätere Arbeitspakete, keine Bauaufträge.
+- Die Ein-/Zwei-Akku-Topologie bleibt offen; Ladepriorität ist nur ein
+  bedingtes Auswahlkriterium. 3,3 V/2 A, M07 und Sicherheitsziele bleiben.
+
+Historische Reviews, Rohdaten, blockierte M05-Varianten A/B, A1 und
+`pcb-toolchain` unverändert lassen. Keine Schaltungs-, Firmware-,
+Anforderungs- oder Dimensionierungsänderung. Bei einem echten Widerspruch
+ohne eindeutige Entscheidung nur dokumentieren und offen lassen.
+
+## Historischer Kontext – abgeschlossene M05-Aufträge
 
 Gemeinsame Quelle: origin/main. Variante A ist der bisherige M05-Entwurf
 am Stand 7baa930 (45 Bauteile, 82 Netze, 86 ERC-Verstöße). Er bleibt
@@ -9,7 +41,7 @@ reviews/M05-ARCHITEKTUR-VEREINFACHUNG-CLAUDE-R6.md, B1–B8.
 Bisherige Validierung: M05-CLAUDE-B1-B8-VALIDIERUNG-R6.md.
 Frühere Aufträge bleiben in Git-Historie und handover/archive erhalten.
 
-## Laufender Auftrag – M05 Variante B: separater vereinfachter Schaltungsentwurf
+## Abgeschlossener Kontext – M05 Variante B: separater vereinfachter Schaltungsentwurf
 
 Product Owner hat einen separaten Alternativentwurf bestätigt, nicht die
 Übernahme einer Architektur oder die Freigabe einzelner Vereinfachungen.
@@ -199,7 +231,7 @@ kein Ersatz für automatischen Schutz und kein aktueller Bauauftrag.
 ## Ergänzung Verbrauchsoptimierung – 14.12.2026
 
 Bestätigt: M06 maximal 80 dB (Messbedingungen offen), WLAN maximal 15 dBm
-konfigurierte HF-Sendeleistung; zwei microSD-Karten bleiben. Siehe
+konfigurierte HF-Sendeleistung; drei microSD-Karten bleiben. Siehe
 REQUIREMENTS, D-R6-014/015 und OPEN_ISSUES 53–55. CPU-Takt 80/160 MHz und
 reduzierte Strombudgets sind nur Untersuchungskandidaten. Kein neuer
 Implementierungsauftrag; B3-Pause und bisherige 2-A-Auslegung bleiben.
@@ -251,7 +283,8 @@ Implementierungsauftrag oder Schaltplanänderung.
 
 ## D-R6-021 – WLAN auch im Akkubetrieb
 
-Nutzer bestätigt WLAN/Web neben BLE auch ohne USB; NFC/Pyramide bleiben aus.
+Nutzer bestätigt WLAN/Web neben BLE auch ohne USB; NFC ist ebenfalls zugelassen,
+der Pyramidenbetrieb bleibt ein Untersuchungsziel (D-R6-022).
 15 dBm und Recovery unverändert. Akku-only-Lastbudget neu qualifizieren;
 250 mA bisher nur Grundbetrieb ohne WLAN. Keine neue Stromdimensionierung,
 kein Implementierungsauftrag, A/B unverändert. REQUIREMENTS und OPEN_ISSUES 61 maßgeblich.

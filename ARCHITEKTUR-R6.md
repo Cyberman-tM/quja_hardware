@@ -15,17 +15,17 @@ zurück.
 
 | Modul | Status | Inhalt |
 |---|---|---|
-| M01 Hauptcontroller | ausgewählt | ESP32-S3-WROOM-1-N16R8, LCSC C2913202; Carrier-/GPIO-/Antennendetails offen |
+| M01 Hauptcontroller | ausgewählt | ESP32-S3-WROOM-1U-N16R8 bevorzugt; WROOM-1 als Rückfall; Carrier-/GPIO-/Antennendetails offen |
 | M02 A1-Matrix | Grundkonzept festgelegt | drei passive A1-Platinen, Matrix 5×14, vorhandene Dioden; A1 unverändert |
 | M03 Scan-MCU | bevorzugter Kandidat vorhanden | separater Scan-MCU; STM32G030K8T6 (C431631) bevorzugt, noch nicht endgültig qualifiziert |
 | M04 Anzeigen | verbindlich festgelegt | sieben logische Kanäle; SN74LVC595A + OE-PWM bevorzugt, ein Ausgang frei; technische Qualifikation offen |
 | M05 Energieversorgung | Grundkonzept festgelegt | gemeinsamer USB-C-Anschluss plus austauschbarer geschützter 1S-Pack; PowerPath-/Ladetopologie und Lastbudget offen |
-| M06 Audio | Grundkonzept festgelegt | MAX98357AETE+T, 3,3 V, I²S ohne MCLK, Mono und austauschbarer 8-Ω-Lautsprecher als bevorzugter Arbeitsstand |
+| M06 Audio | Grundkonzept festgelegt | MAX98357AETE+T, 3,3 V, I²S ohne MCLK, Mono, 80-dB-Obergrenze und austauschbarer 8-Ω-Lautsprecher als bevorzugter Arbeitsstand |
 | M07 Ausfallwarnung | Grundkonzept festgelegt | unabhängiges Warnsystem mit kleiner Kondensatorreserve; Umsetzung offen |
 | M08 NFC | Grundkonzept festgelegt | Type 2/4, NDEF, UID/CC/APDU/Auth soweit Tag unterstützt; Modulqualifikation offen, RP2040-Testprojekt kompiliert |
-| M09 Speicher | Grundkonzept festgelegt | zwei direkt am ESP32-S3 betriebene microSD, gemeinsamer SPI mit zwei CS |
-| M10 Dock | Grundkonzept festgelegt | acht logische Netze einschließlich gemeinsamer LED-Steuerleitung; technische Qualifikation offen |
-| M11 Pyramide | Grundkonzept festgelegt | vorhandenes passives, verschraubtes Hauben-/Sockelkonzept; technische Qualifikation offen |
+| M09 Speicher | Grundkonzept festgelegt | drei direkt am ESP32-S3 betriebene microSD, gemeinsamer SPI mit drei CS |
+| M10 Dock | Grundkonzept festgelegt | neun logische Netze einschließlich gemeinsamer LED-Steuerleitung; technische Qualifikation offen |
+| M11 Pyramide | Grundkonzept festgelegt | passives, verschraubtes Hauben-/Sockelkonzept mit drei Karten; technische Qualifikation offen |
 | M12 Bedienelemente | konzeptionell abgeschlossen | G-Switch SK-23D07/SK12D07 und Omron B3F-4055 bevorzugt; TE MHS22304/MHS12204 als Rückfall; Auswahl/Beschaltung/Qualifikation offen |
 | M13 Erweiterung | Grundkonzept offen | optionaler interner Steckverbinder nur bei freien Ressourcen |
 | M14 Carrier/Backplane | Grundkonzept offen | erst nach M01/M03/M04/M05/M08 und Ressourcenprüfung |
@@ -38,8 +38,8 @@ separate offene Arbeitspakete.
 
 Die direkte ESP32-Matrix mit 74HC154 ist nicht mehr die verbindliche
 Arbeitsarchitektur. Der separate Scan-MCU ist festgelegt. Ebenso ist die
-Pyramide nicht mehr für vier aktive Karten ausgelegt: elektrisch aktiv sind
-maximal zwei; eine dritte microSD darf nur mechanisch im Geheimfach liegen.
+Die frühere Vier-Karten- und Zwei-Karten-Fassung ist überholt; aktuell sind
+drei unabhängig nutzbare microSD-Steckplätze in der passiven Pyramide vorgesehen.
 
 Die frühere RGB-Pyramidenbeleuchtung und überholte Registervarianten sind
 überholt. Der verbindliche M04-Stand führt sieben logische Kanäle: drei
@@ -55,9 +55,9 @@ bleiben erhalten. Optimierungen können in Revision 2 erfolgen.
 
 ## M01 und Scan-MCU
 
-M01 ist das extern bestückte ESP32-S3-WROOM-1-N16R8 (LCSC C2913202), bevorzugt
-direkt auf M14. Das WROOM-1U bleibt nur eine Alternative bei mechanischen oder
-funktechnischen Problemen; ein kompatibles N16R8-Entwicklungsboard ist
+M01 ist als ESP32-S3-WROOM-1U-N16R8 mit innenliegender 2,4-GHz-Folienantenne
+bevorzugt, extern bestückt und bevorzugt direkt auf M14. Das WROOM-1 mit
+Leiterbahnantenne bleibt Rückfalloption; ein kompatibles N16R8-Entwicklungsboard ist
 ausschließlich für Prototyping/Firmware vorgesehen. Der vorläufige
 Kalkulationswert beträgt 6 EUR inklusive USt. je Modul, exklusive Versand und
 Bestückung. M05 liefert die zentrale 3,3-V-Versorgung; ein separater M01-Regler
@@ -89,19 +89,24 @@ SYS, 3,3-V-Last und Batteriestrom geführt. M07 verwendet vorläufig einen
 entkoppelten 3-V-Piezo und etwa 6,8 mF Puffer; Details bleiben zu qualifizieren.
 
 Der dreistufige Hauptschalter führt nicht den Laststrom. ON gibt den normalen
-Pfad frei, OFF schaltet hardwareseitig ab, RECOVERY startet eine unabhängige
-Recovery-Anwendung ausschließlich über USB; Bluetooth und WLAN bleiben dabei
-deaktiviert. DPDT ist bevorzugt, geeignete DP3T-Schalter mit unbeschaltetem
-Mittelkontakt sind zulässig. Auswahl und Beschaltung werden gemeinsam mit
-M05/M07 ausgearbeitet. Kondensatorentladung, Reset und Ausfallwarnung beim
-bewussten OFF bleiben zu entwerfen und zu testen.
+Pfad frei, OFF schaltet hardwareseitig ab, RECOVERY setzt als bewusste
+Bedienhandlung eine gültige USB-Versorgung voraus und funktioniert auch ohne
+funktionsfähigen Akku; ein angeschlossener Akku darf innerhalb der Grenzen
+laden oder supplementieren. USB-Verlust beendet RECOVERY; Bluetooth und WLAN
+bleiben dabei deaktiviert und der Start muss unabhängig von der
+Anwendungsfirmware möglich sein. Eine vollständige Akku-Isolation allein für
+RECOVERY ist nicht erforderlich. DPDT ist bevorzugt, geeignete DP3T-Schalter
+mit unbeschaltetem Mittelkontakt sind zulässig. Kondensatorentladung, Reset
+und Ausfallwarnung beim bewussten OFF bleiben zu entwerfen und zu testen.
 
 ## M12 Bedienelemente
 
 Hauptschalter und WLAN-Schalter werden seitlich, der nicht rastende
 Bluetooth-Taster oben montiert. Alle drei Elemente sind separat, kabelgebunden,
 lösbar und einzeln austauschbar; eigene Druckhalter und dekorative Kappen sind
-vorgesehen. WLAN bleibt im reinen Batteriebetrieb deaktiviert. Der
+vorgesehen. WLAN bleibt im reinen Batteriebetrieb verfügbar, innerhalb des
+qualifizierten Leistungsbudgets und mit maximal 15 dBm konfigurierter
+HF-Sendeleistung. Der
 Bluetooth-Taster wird nach exklusiven Zeitfenstern ausgewertet: kurz schaltet,
 3 s startet Pairing, 10 s löscht Kopplungen. Die rote Bluetooth-LED ist aus bei
 Deaktivierung, blinkt langsam bei aktivem/nicht verbundenem Bluetooth, schnell
@@ -133,13 +138,13 @@ Praxistests bleiben offen.
 
 Die Pyramide wird nur durch Eigengewicht gehalten: ohne Magnete und ohne
 mechanische Dockverriegelung. Vier um 90° gedrehte Aufsetzorientierungen sind
-elektrisch identisch. Das Dock führt acht logische Netze: GND, 3,3 V, CLK,
-MOSI, MISO, CS1, CS2 und eine gemeinsame Pyramiden-LED-Steuerung. Bevorzugt
-sind acht isolierte Kontaktkörper mit rotationssymmetrischen Außenflächen und
-acht leichte Phosphorbronze-Federstreifen; die angegebenen Federgeometrien
+elektrisch identisch. Das Dock führt neun logische Netze: GND, 3,3 V, CLK,
+MOSI, MISO, CS1, CS2, CS3 und eine gemeinsame Pyramiden-LED-Steuerung.
+Bevorzugt sind neun isolierte Kontaktkörper mit rotationssymmetrischen Außenflächen und
+neun leichte Phosphorbronze-Federstreifen; die angegebenen Federgeometrien
 sind nur Rechenwerte.
 
-M09 enthält zwei unabhängig nutzbare, horizontal liegende microSD-Sockel
+M09 enthält drei unabhängig nutzbare, horizontal liegende microSD-Sockel
 direkt am ESP32-S3. Es gibt keinen Pyramiden-MCU, keinen zusätzlichen
 SD-Controller, USB-Kartenleser, USB-Stick oder eMMC. JBOD/RAID1 bleiben
 optionale spätere Modi; unbekannte Karten werden nicht automatisch formatiert
@@ -165,14 +170,14 @@ und Platz gemeinsam aktualisieren.
 ## Auswirkungen dieser Aktualisierung
 
 - GPIO: M03 benötigt weiterhin 19 Matrixleitungen plus I²C/IRQ/SWD; M09
-  benötigt fünf SPI-Signale: CLK, MOSI, MISO, CS1 und CS2; M10 ergänzt acht
+  benötigt sechs SPI-Signale: CLK, MOSI, MISO, CS1, CS2 und CS3; M10 ergänzt neun
   Docknetze einschließlich der gemeinsamen LED-Leitung. Konkrete ESP32-GPIOs bleiben
   wegen Strapping, USB, Flash/PSRAM und RF offen.
-- Leistung: Zwei SD-Karten bleiben die relevante Lastspitze; die gemeinsame
+- Leistung: Drei SD-Karten bilden die relevante Lastspitze; die gemeinsame
   Pyramidenbeleuchtung wird als ein Lastkanal budgetiert, nicht als RGB-
   Mehrkanalbeleuchtung. Federkontakt- und Freigabelogik sind noch nicht
   vermessen.
-- Platz: Zwei liegende Sockel, acht Kontaktkörper und die Hauben-/Spitzen-
+- Platz: Drei liegende Sockel, neun Kontaktkörper und die Hauben-/Spitzen-
   Schnittstelle benötigen einen mechanischen Prototyp; zusätzliche
   Tochterplatinen entfallen aus der Vorzugsarchitektur.
 - Kosten: Belastbar dokumentiert sind vorläufig 6 EUR für M01, 2 EUR für M03
@@ -186,8 +191,8 @@ historischen Dreiquellen-/AA-Arbeitswerte: M05 untersucht einen gemeinsamen
 USB-C-Daten-/Energieanschluss plus einen austauschbaren geschützten 1S-Pack.
 LiFePO₄ ist bevorzugt, Li-Ion bleibt Rückfalloption. USB wird vor dem Akku
 priorisiert; ein integrierter PowerPath soll echten Supplement Mode liefern.
-Akku-only umfasst BLE, Matrix, Status und Audio; WLAN, NFC und Pyramide
-bleiben aus. USB-Eingangsleistung, SYS, 3,3-V-Last und Batteriestrom werden
+Akku-only umfasst BLE, WLAN/Web, Matrix, Status, Audio und NFC; Pyramidenbetrieb
+bleibt ein Untersuchungsziel. USB-Eingangsleistung, SYS, 3,3-V-Last und Batteriestrom werden
 getrennt bewertet. 3,3 V/2 A plus Transientenreserve, NTC-/Ladesperre,
 Fehlsteckschutz und Recovery-Anforderungen bleiben erhalten. Das 2-A-JST-PH-
 Konzept ist nur ein zu prüfender Nachweis, keine Freigabe.
@@ -197,4 +202,4 @@ Dreiquellen-/AA-Stand und gelten nicht als aktuelle M05-Planungsbasis:
 
 Die priorisierte Addition aller drei Quellen ist verbindlich; eine reine Quellenumschaltung erfüllt sie nicht. Die Priorität lautet USB-Daten vor USB-Strom vor Batterie, möglichst konfigurierbar und mit abschaltbarer Batterieunterstützung. Beide USB-Eingänge werden hardwareseitig für 5 V/3 A dimensioniert, die tatsächliche Entnahme bleibt durch USB-Freigabe und ILIM begrenzt. Für die zentrale Versorgung gelten 3,3 V/2 A Dauerstrom plus Transientenreserve. Spannungs- und Strommessung aller drei Quellen, adaptive Batteriereduzierung und hardwareverriegelte Sicherheitsabschaltung bleiben zu qualifizieren.
 
-Es sind zwei bedrahtete 10-kΩ-NTCs (optional vier) mit hardwareseitiger Abschaltung und Sensordefekterkennung vorgesehen. Sechs AA-Zellen in Reihe sind die vorläufige elektrische Planungsbasis; Einzelzellüberwachung aller sechs Zellen ist bevorzugt, aber noch nicht als Schaltung festgelegt. Eine manuelle Chemiewahl bleibt ausgeschlossen. Mechanische Anordnung, Halteraufteilung und Position bleiben offen. Bluetooth bleibt im Batteriebetrieb verfügbar, Recovery erfolgt ausschließlich über USB.
+Es sind zwei bedrahtete 10-kΩ-NTCs (optional vier) mit hardwareseitiger Abschaltung und Sensordefekterkennung vorgesehen. Sechs AA-Zellen in Reihe sind die vorläufige elektrische Planungsbasis; Einzelzellüberwachung aller sechs Zellen ist bevorzugt, aber noch nicht als Schaltung festgelegt. Eine manuelle Chemiewahl bleibt ausgeschlossen. Mechanische Anordnung, Halteraufteilung und Position bleiben offen. Bluetooth bleibt im Batteriebetrieb verfügbar; die damalige Akku-only-Einschränkung und die damalige Recovery-Isolation sind historische Aussagen.

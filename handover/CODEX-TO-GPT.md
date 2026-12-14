@@ -1,5 +1,32 @@
 # Codex → ChatGPT
 
+## Dokumentationsabgleich R6 und Cyberdeck-Erkenntnisse – 14.12.2026
+
+`origin/main` wurde vor Beginn per Fast-forward auf `488514f` abgeglichen.
+Die aktiven R6-Übersichten wurden gezielt konsolidiert, ohne
+`REQUIREMENTS.md`, `DECISIONS.md`, Schaltungsentwürfe, Firmware, A1 oder
+`pcb-toolchain` zu ändern:
+
+- Drei microSD-Steckplätze mit `CS3` und neun Docknetzen sind jetzt in
+  Architektur, GPIO, Leistungsbudget, BOM und Prüfplan einheitlich; ältere
+  Zwei-/Vier-Karten-Aussagen sind als überholt/historisch abgegrenzt.
+- Gemeinsamer USB-C-Anschluss, interner Service-Akku, USB-zwingende Recovery
+  ohne Pflicht zur Akku-Isolation, Akku-WLAN/NFC und Pyramidenbetrieb als
+  Untersuchungsziel sind in den aktiven Übersichten synchronisiert.
+- Recovery-, WLAN- und Akku-only-Prüfziele sowie die 15-dBm-Grenze sind im
+  Prüfplan und Leistungsbudget aktualisiert; 3,3 V/2 A und Sicherheitsziele
+  bleiben unverändert.
+- Die alte NFC-Magnetreferenz wurde auf das magnetlose Dock korrigiert.
+- `handover/GPT-TO-CODEX.md` führt den Dokumentationsabgleich jetzt als
+  aktiven Auftrag; abgeschlossene M05-Entwürfe sind dort nur historischer
+  Kontext. Cyberdeck-Erkenntnisse bleiben gemäß OPEN_ISSUES 66 spätere
+  Arbeitspakete, Displays und ESP-NOW außerhalb des aktuellen Scopes.
+
+Offen bleiben insbesondere Akku-/PowerPath-Nachweise, Pyramidenbetrieb am
+Akku, reale Drei-Karten-Lastprofile, Recovery-/USB-Tests und die Ein-/Zwei-
+Akku-Topologie. Keine technische Weiterentwicklung oder Freigabe wurde
+vorgenommen.
+
 ## Aktueller Stand
 
 - Gemeinsamer Branch: `main`; Arbeitsbaum nach Abschlussprüfung sauber.

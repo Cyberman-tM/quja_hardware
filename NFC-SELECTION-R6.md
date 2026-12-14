@@ -29,7 +29,7 @@ Je Modul: Type-2-NTAG216 sowie echte Type-4A- und Type-4B-Karten; UID,
 Capability Container, NDEF lesen, NDEF schreiben, Readback/CRC prüfen,
 Roh-APDU und unterstützte Authentifizierung protokollieren, Modulstrom und
 Feldabschaltung messen. Die
-Antenne wird im Datenstein-Dock mit Magneten, Federkontakten, Masseflächen und
+Antenne wird im magnetlosen Datenstein-Dock mit Federkontakten, Masseflächen und
 Metallteilen in allen vier Orientierungen geprüft. Card Emulation, P2P und
 Wireless Charging werden nicht implementiert.
 

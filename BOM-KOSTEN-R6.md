@@ -1,8 +1,8 @@
 # quja' · BOM- und Kostenrahmen R6 modular
 
-Stand: 11.12.2026. M01 ist mit dem ESP32-S3-WROOM-1-N16R8 festgelegt. Die
+Stand: 14.12.2026. M01 ist mit dem ESP32-S3-WROOM-1U-N16R8 bevorzugt. Die
 übrigen bisherigen R6-Kostenwerte bleiben historische Planwerte und werden
-wegen der festgelegten Scan-MCU, zwei statt vier Karten und offenen
+wegen der festgelegten Scan-MCU, drei statt vier Karten und offenen
 M03/M04/M05/M08/M14-Auswahl nicht ungeprüft summiert.
 
 ## Kostenbasis
@@ -23,7 +23,7 @@ dies kein Angebot; 17,25 EUR je Tastatur ist nur eine lineare Orientierung.
 
 | Modul | Zählstatus | Kostenstatus |
 |---|---|---|
-| M01 ESP32-S3-Hauptcontroller | ESP32-S3-WROOM-1-N16R8, LCSC C2913202, SMD auf M14 bevorzugt; Devboard nur Prototyping; WROOM-1U Alternative | **6 EUR inkl. USt.** je Modul, Versand/Bestückung offen |
+| M01 ESP32-S3-Hauptcontroller | ESP32-S3-WROOM-1U-N16R8 mit Folienantenne bevorzugt, WROOM-1 Rückfall; SMD auf M14 bevorzugt; Devboard nur Prototyping | Preis, Antenne, Versand/Bestückung offen; der frühere 6-EUR-Wert bezog sich auf WROOM-1 |
 | M02 drei A1-Platinen | unverändert; Schalter/FFC-Kabel außerhalb des Angebots | 17,25 EUR Orientierung plus Staffel/USt. offen |
 | M03 separater Scan-MCU | STM32G030K8T6, LCSC C431631, LQFP32, SMD auf M14 bevorzugt; CH32V203C8T6 Alternative | **ca. 2 EUR** MCU, Bestückung/Versand offen; noch nicht freigegeben |
 | M04 sieben logische LED-Kanäle | 3× rot für USB/Bluetooth/WLAN, 2× choH Amber/Blau, 1× Num Amber, 1× gemeinsame Pyramidenleitung; SN74LVC595A + OE-PWM bevorzugt, ein Ausgang frei, TLC59282 Alternative | technische Qualifikation offen |
@@ -32,9 +32,9 @@ dies kein Angebot; 17,25 EUR je Tastatur ist nur eine lineare Orientierung.
 | M06 Audio | MAX98357AETE+T, 3,3 V, I²S ohne MCLK, Mono, austauschbarer 8-Ω-Lautsprecher bevorzugt | vorläufig 4 EUR Planwert; keine bestätigte Einkaufssumme, Lautsprechervariante kann teurer sein |
 | M07 Ausfallwarnung | aktiver oder passiver Piezo getrennt ausweisen; beim passiven Piezo ggf. separaten Oszillator berücksichtigen; entkoppelter Puffer | Mehrkosten offen |
 | M08 NFC | MFRC522/WS1850S/FM17550/FM17580 zusätzlich untersucht; ST25R3916B/PN7160 als Rückfall | vollständiges Subsystem für 10 Stück, JLCPCB-Bestückbarkeit und Type-4-Nachweis offen; Ziel 2–6 EUR je Tastatur nicht belegt |
-| M09 zwei aktive microSD | ESP32-direkt, gemeinsamer SPI, zwei CS; keine Zusatzcontroller | Karten ausgeschlossen; Sockel separat |
-| M10 Dockseite | acht leichte Federstreifen, Panasonic ESE16J001 C79140, Freigabelogik, Load-Switch, SPI-/LED-Schutz | Schalter **ca. 0,50 EUR**; Federstreifen, Logik, Schutz nicht belastbar |
-| M11 Pyramide separat | Grundplatine, 2× liegender TF-01A C91145, 8 Kontaktkörper, Leitkleber, NFC-Tag, 4 Seiten-LEDs, Spitzen-LED, 2 SMD-Federkontakte, Gegenkontakte, Widerstände, Schrauben, Gewichte, optionale Kristalle | **separate Übersicht; nicht im 75-EUR-Ziel**. CNC, Leitkleber, Federkontakte und Zusatzgewichte unbestätigt |
+| M09 drei aktive microSD | ESP32-direkt, gemeinsamer SPI, drei CS; keine Zusatzcontroller | Karten ausgeschlossen; Sockel separat |
+| M10 Dockseite | neun leichte Federstreifen, Panasonic ESE16J001 C79140, Freigabelogik, Load-Switch, SPI-/LED-Schutz | Schalter **ca. 0,50 EUR**; Federstreifen, Logik, Schutz nicht belastbar |
+| M11 Pyramide separat | Grundplatine, 3× liegender TF-01A C91145, 9 Kontaktkörper, Leitkleber, NFC-Tag, 4 Seiten-LEDs, Spitzen-LED, Gegenkontakte, Widerstände, Schrauben, Gewichte, optionale Kristalle | **separate Übersicht; nicht im 75-EUR-Ziel**. CNC, Leitkleber, Federkontakte und Zusatzgewichte unbestätigt |
 | M12 Schalter/Taster | G-Switch SK-23D07/SK12D07 und Omron B3F-4055 bevorzugt; TE-Rückfalloptionen; JST-PH bevorzugt | Planwert 3,00 EUR je Tastatur: 0,30 + 0,30 + 0,70 + 1,20 + 0,50; Auswahl/Beschaltung/Qualifikation offen |
 | M13/M14 Erweiterung/Carrier | optional/offen | nicht einpreisen |
 
@@ -47,7 +47,7 @@ werden:
 
 - Scan-MCU und direkte ESP32-/74HC154-Matrix;
 - der RGB-/10-Kanal-Ansatz; verbindlicher M04-Stand sind sieben logische Kanäle, ein Registerausgang bleibt frei;
-- vier Kartenversorgung/CS und die neue Zwei-Karten-Architektur;
+- vier Kartenversorgung/CS sowie die frühere Zwei-Karten-Architektur;
 - senkrechte SD-Tochterplatinen, deren Steckverbinder und die alte zwingende UND-Verriegelung;
 - PowerPath, Batterie-OV/UV/NTC und Audio-/Warnversorgung, wenn sie im Carrier
   bereits enthalten sind;
@@ -61,7 +61,7 @@ positionen erstellt. Sie muss mindestens getrennt ausweisen:
 
 1. A1-Angebot und Hochrechnung für 30 Platinen;
 2. Scan-MCU/Controller und tatsächliche Bestückungspositionen;
-3. zwei aktive Karten, liegende Sockel, Dockkontakte und Schutz;
+3. drei aktive Karten, liegende Sockel, Dockkontakte und Schutz;
 4. USB-/PowerPath-/Ladepfad einschließlich akkuspezifischem Träger, NTC-
    Anschluss und Packstecker; Akkuchemie, Pack und Halterdetails bleiben offen;
 5. LED-Treiber, Audio und unabhängige Ausfallwarnung;

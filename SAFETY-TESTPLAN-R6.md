@@ -11,7 +11,7 @@ Erfüllungsnachweis:
 
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
-| Akku-only-Lastbudget | BLE, Matrix, Status, Audio; WLAN/NFC/Pyramide gesperrt; Grundlast und Audio-Spitzen | zulässige Pack-/PCM-/Kabelströme, 3,3-V-Regelung und Transientenreserve; keine unkontrollierte Abschaltung |
+| Akku-only-Lastbudget | BLE, WLAN/Web, Matrix, Status, Audio und NFC; Pyramidenbetrieb als Untersuchungsziel; Grundlast und Spitzen | zulässige Pack-/PCM-/Kabelströme, 3,3-V-Regelung, 15-dBm-WLAN, NFC, Laufzeit und Transientenreserve; keine unkontrollierte Abschaltung |
 | USB-only und Supplement | USB vor Akku; zulässige Vor-Enumeration-/Konfigurations-/Suspend-Fälle; Lastsprung und USB-Verlust | tatsächliche USB-Aufnahme innerhalb der Freigabe; PowerPath ergänzt nur innerhalb nachgewiesener Pack- und SYS-Grenzen |
 | Pack-/Steckergrenzen | 2-A-JST-PH-Kandidat mit Kabel, Pack-PCM und NTC; Spannungsabfall und Temperatur | 2-A-Eignung nicht voraussetzen; Dauer-/Spitzenstrom, Kontakt- und Kabelerwärmung nachweisen |
 | Ladepfad | Pack einsetzen, Laden mit Last, Ladeende, Timer, NTC normal/offen/kurz, USB-Abzug | sichere Hardware-Ladesperre, kein Laden bei Sensorfehler/inkompatiblem Pack, kein gefährliches Wiederanlaufen |
@@ -25,7 +25,7 @@ Diese Ergänzungen prüfen die neue Arbeitsvariante; sie sind keine Freigabe:
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
 | SYS-UVLO/Latch | SYS langsam absenken/anheben, Lastsprung, USB-only, Pack-only, leerer/inkompatibler Pack | definierte Abschaltung oberhalb der nachgewiesenen PCM-Grenze; nach Brownout kein periodischer Neustart; Wiederfreigabe nur durch USB-validen Zustand oder OFF→ON/RECOVERY |
-| ON–OFF–RECOVERY | schnelle ON↔OFF↔RECOVERY-Bewegung mit geladenen C, USB-Verlust, Pack vorhanden/fehlend | OFF hält `PWR_CLR_N=0`; RECOVERY ist USB-only; keine Rückspeisung aus 3V3 oder Akku über den Steuerpfad |
+| ON–OFF–RECOVERY | schnelle ON↔OFF↔RECOVERY-Bewegung mit geladenen C, USB-Verlust, Pack vorhanden/fehlend | OFF hält `PWR_CLR_N=0`; RECOVERY startet nur mit gültigem USB, endet bei USB-Verlust und funktioniert ohne funktionsfähigen Pack; Akku-Isolation allein ist nicht erforderlich |
 | Reset/PG | U4-PG, 3V3-Brownout, CHIP_PU/Straps, fehlende MCU | kein direkter ungeprüfter PG-Reset; Resetzeit, Strap-Setup/Hold und Restladung gemessen |
 | Quellenverlust | USB und Pack einzeln/gemeinsam entfernen, M07-Puffer aktivieren, SD-Schreibvorgang | `M07_SUPPLY_FAIL_N` nur bei echter Gesamtversorgungslücke; SD-Schreibschutz vor Unterspannung; Zeit-/Energiebilanz dokumentiert |
 | NTC/Latch-Fehler | NTC offen/kurz, Lade-Latch ohne MCU, Rückkehr der SYS-Spannung | Ladepfad bleibt sicher gesperrt; UVLO-Erholung setzt 3V3 nicht selbsttätig wieder frei |
@@ -62,6 +62,13 @@ Diese Ergänzungen prüfen die neue Arbeitsvariante; sie sind keine Freigabe:
 Alle M1–M15 sind offene Prüfaufgaben; keine reale Lithium-Fehlbestückung und
 keine Messung wurde in diesem Arbeitspaket behauptet.
 
+## Ergänzende Prüfziele und historische Referenzen
+
+Die folgende ältere Übersicht bleibt als Prüfziel-/Referenzsammlung erhalten.
+Ihre Dreiquellen-/AA-Fälle und die frühere Quellenkombination sind historisch;
+der aktuelle M05-Prüfumfang steht ausschließlich in den Tabellen oben und in
+`OPEN_ISSUES.md`.
+
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
 | Scan-MCU | Reset, Boot, alle 14 Spalten/5 Reihen, mehrere Tasten, Busverlust | keine Gegentreiber/Fehlscans; veraltete Zustände verworfen, all keys released |
@@ -72,13 +79,13 @@ keine Messung wurde in diesem Arbeitspaket behauptet.
 | AA-Sicherheit | sechs Alkaline, NiMH, ungleich geladen, gemischte Chemie, offene/umgepolte Zelle, 6,0–9,6 V nur als Arbeitsbereich | keine gefährliche Erwärmung, OV/UV/NTC und Latch hardwareseitig sicher; bevorzugte Einzelzellmessung nicht stillschweigend als umgesetzt voraussetzen |
 | Lithium-Fehlbestückung | einzelne/mehrere 14500, sechs 4,2-V-Zellen bis mindestens 25,2 V; 24 V allein ist nicht ausreichend | kein Brand, keine zerstörerische SOA, sichere Abschaltung; Schutz- und Messpfad bis 25,2 V qualifiziert |
 | Powerbank | geringe Last, Abschaltung, Wake-up, Kabelabzug | Tastaturzustand klar; kein periodisches gefährliches Einschalten |
-| SD-Pyramide/Dock | vier Orientierungen, Eigengewicht, acht Netze, zwei liegende Karten, schräges Ein-/Aussetzen | keine Signalrückspeisung; Hardwarefreigabe unabhängig von Firmware und Kartenfunktion |
+| SD-Pyramide/Dock | vier Orientierungen, Eigengewicht, neun Netze, drei liegende Karten, schräges Ein-/Aussetzen | keine Signalrückspeisung; Hardwarefreigabe unabhängig von Firmware und Kartenfunktion |
 | NFC | Type 2/4, NDEF read/write/verify, UID/CC/APDU, Dock-Metall | alle verbindlichen NFC-Funktionen mit Zielmodul |
 | Audio/Warnung | Quelle komplett/teilweise verlieren, Lastspitze, Verstärker aus, bewusster OFF, schneller Quellenwechsel | M07-Warnung nur bei echter Gesamtversorgungslücke, 0,5–1 s hörbar, kein ESP32/MAX98357A nötig, Puffer lädt kontrolliert nach |
 | Reset/Recovery | Brownout, WDT, Flash-/SD-Schreibvorgang, Bootstraps | kein Datenverlust durch unkontrollierte Freigabe, Recovery erhalten |
-| M12 Bedienelemente | ON–OFF–RECOVERY, DPDT/DP3T-Mittelkontakt, WLAN im Batteriebetrieb, BT kurz/3 s/10 s, exklusive Zeitfenster, Steckerverwechslung einschließlich M06 | hardwareseitige Abschaltung und USB-only-Recovery; keine WLAN-/BT-Aktivität in Recovery bzw. Batterie; Bedienzeiten eindeutig; keine Verwechslung oder Kontaktunterbrechung |
+| M12 Bedienelemente | ON–OFF–RECOVERY, DPDT/DP3T-Mittelkontakt, WLAN im Batteriebetrieb bis 15 dBm, BT kurz/3 s/10 s, exklusive Zeitfenster, Steckerverwechslung einschließlich M06 | hardwareseitige Abschaltung und USB-zwingende Recovery; keine WLAN-/BT-Aktivität in Recovery; Bedienzeiten eindeutig; keine Verwechslung oder Kontaktunterbrechung |
 | Dockfreigabe/Haube | Anwesenheitsschalter, Prellen, Schalt-/Rückschaltpunkt, Hardware-Latch, Haubenöffnung, Kartenabstand | Abschaltung trotz abgestürzter Firmware; keine erneute Freigabe durch Prellen; Karten und Haube zugänglich |
 | Dockkontakte | Federkraft, Kontaktwiderstand, Oxidation, Verschmutzung, Alterung, Leitkleber, vier Orientierungen | Kontaktierung und SPI bei Zielgewicht und Toleranzen nachgewiesen |
 | NFC/Mechanik | Kontaktkörper, Grundplatine, SD-Sockel, Gewichte, vollständig montierte Pyramide | Type 2/4A/4B, NDEF read/write/verify und APDU ohne unzulässige RF-Dämpfung |
-| SD-Schnittstelle | beide Karten, unterschiedliche Kartentypen, 10/20/40 MHz, überraschende Entnahme während Lesen/Schreiben | definierter Fehlerzustand; keine unkoordinierten Dateisystemzugriffe oder automatische Formatierung |
+| SD-Schnittstelle | alle drei Karten, unterschiedliche Kartentypen, 10/20/40 MHz, überraschende Entnahme während Lesen/Schreiben | definierter Fehlerzustand; keine unkoordinierten Dateisystemzugriffe oder automatische Formatierung |
 | Spitzen-LED | Haubenmontage, zwei Federkontakte, Leitungen, Schraubverbindung | sichere Kontaktierung ohne Kurzschluss oder mechanische Beschädigung |

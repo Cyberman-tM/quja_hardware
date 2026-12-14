@@ -2,129 +2,137 @@
 
 ## Aktueller Arbeitsstand
 
-Gemeinsame Quelle: origin/main. AP5 be05c7b ist ein unvollständiger
-Arbeitsentwurf (87 ERC-Verstöße), keine Freigabe. Der unabhängige
-Lösungsvorschlag von Claude steht in
-reviews/M05-ARCHITEKTUR-VEREINFACHUNG-CLAUDE-R6.md (Originalbericht).
-MAX77787HEWX+ bleibt vorläufige Arbeitsbasis D-R6-013, MAX77757 Rückfall.
-Die Zustimmung zur Fortsetzung ist keine Genehmigung der Vereinfachungen
-oder der Nutzerentscheidungen E1–E8. Insbesondere E2 OFF-Laden und E7
-Suspend ohne Pack wurden noch nicht beantwortet.
+Gemeinsame Quelle: origin/main. Variante A ist der bisherige M05-Entwurf
+am Stand 7baa930 (45 Bauteile, 82 Netze, 86 ERC-Verstöße). Er bleibt
+unverändert und für Freigabe BLOCKIERT. Claude-Lösungsvorschlag:
+reviews/M05-ARCHITEKTUR-VEREINFACHUNG-CLAUDE-R6.md, B1–B8.
+Bisherige Validierung: M05-CLAUDE-B1-B8-VALIDIERUNG-R6.md.
+Frühere Aufträge bleiben in Git-Historie und handover/archive erhalten.
 
-## Laufender Auftrag – M05: gezielte Validierung und Umsetzung der Claude-Blöcke B1–B8
+## Laufender Auftrag – M05 Variante B: separater vereinfachter Schaltungsentwurf
 
-Vor Beginn origin/main tatsächlich abgleichen, AGENTS.md, REQUIREMENTS.md,
-OPEN_ISSUES.md und relevante aktive M05-Unterlagen lesen. Grundlage ist
-der konkrete neue Claude-Bericht, nicht eine weitere allgemeine
-Architekturrecherche oder Wiederholung der AP2–AP5-Aufträge. Originalbericht
-unverändert erhalten. Ziel: die belegbaren, anforderungsgerechten Teile
-der vorgeschlagenen Vereinfachung als konkrete Schaltung realisieren;
-kritische oder noch nicht entscheidbare Änderungen getrennt halten.
+Product Owner hat einen separaten Alternativentwurf bestätigt, nicht die
+Übernahme einer Architektur oder die Freigabe einzelner Vereinfachungen.
+Ziel ist ein konkreter, zusammenhängender, überprüfbarer KiCad-Entwurf
+nach Claude B1–B8 als Gegenentwurf zu A. **Entwurfsfähigkeit und
+Freigabefähigkeit sind getrennt.** Begründete, klar gekennzeichnete
+Arbeitsannahmen und unbestätigte Bauteilkandidaten sind im Gegenentwurf
+zulässig. Messnachweise sind keine Voraussetzung für das Zeichnen
+einer hypothetischen Schaltung. Kein Ersatz der aktiven Schutzfunktionen
+in A, keine Abschwächung der Anforderungen, keine Fertigungsfreigabe.
 
-### 1. Kurze technische Validierung vor Umsetzung
+### 0. Start und Artefakte
 
-- MAX77787 Rev 1 und EVK: CHGENB=HIGH / Q_BAT aus bei CHGIN,
-  Kombination CHGENB=1/STBY=1 invalid, STBY-Strom (typisch vs garantiert),
-  THM unter V_CHGR_EN, INLIM/VSET/IFAST, interne Schutzfunktionen und
-  exakte H-Variante verifizieren. CHGENB als dauerhafte Ladesperre kann
-  Supplement verhindern; keine Übernahme ohne Zustandsprüfung. M1/M2
-  als prioritäre physische Nachweise erhalten, M3 für CC mit offenen DP/DN.
-- Keine Entfernung U1/U3/U6/U7/U8 ohne dokumentierten
-  Gleichwertigkeitsnachweis für ihre tatsächlich erforderlichen
-  Schutz-/Funktionsziele. Integrierte 500-mA-Grenze beweist nicht
-  zulässigen USB-Strom vor Enumeration; 100-mA-Kaltstart Wunschziel,
-  tatsächliche USB-Konformität zwingend. Einschaltstrom, Reset/Brownout,
-  VBUS_DET/CC-ADC bei abgeschalteter MCU, Rückspeisung, Suspend mit/ohne
-  Pack, CHGENB/STBY-Reihenfolge und tatsächlich erlaubten Strom prüfen.
-  Keine Freigabe älterer DCP/A-Netzteile nur durch Zeitablauf oder
-  fehlende SOF/Enumeration. BC1.2/andere belastbare Erkennung oder
-  sichere Alternative; bei Funktionsverlust konkrete Nutzerfrage.
-- B3–B5: Back-to-back-P-FET-Ansatz und Gate-Kette auf tatsächliche
-  Packpolarität, Packwechsel unter USB, fehlende/negative Versorgung,
-  Body-Dioden, Rückspeisung, SOA, VGS, Gate-Abschaltzeit und Fehlerfälle
-  prüfen. VBUS-Bypass Q5 darf weder OFF/RECOVERY noch UV-Schutz
-  unkontrolliert überbrücken; Wiederladung eines UV-abgeschalteten Packs
-  vom Entladen/Supplement trennen. 5-A-Sicherung ist kein Nachweis
-  für Schutz des 2-A-JST-PH-Pfades. Pack-/PCM-/Kabel-/Steckergrenzen
-  anhand Lastbudget, IFAST-Fehlerfall und Quellenverlust festlegen,
-  fehlende Packdaten als konkrete Grenzen/Herstellerfragen ausweisen.
-  Keine Auswahl des Steckers oder Ladeendstroms ohne Nachweis.
-- B4: zweiter NTC und TLV7032, THM-Kill, Bias 9,09 kOhm und Fenster
-  mit garantierten Toleranzen inkl. Offset, Ausgangs-/Versorgungszustand
-  und NTC-Daten prüfen. Offener NTC-B, fehlender Träger, Kurzschluss,
-  thermischer Kontaktverlust und Versorgungsausfall dürfen nicht
-  zur Ladefreigabe führen. Mechanischer Sitz nicht allein durch
-  Widerstand bewiesen. Bestehende verriegelnde Hardware-Ladesperre
-  nicht ohne Gleichwertigkeitsnachweis entfernen. MCU darf zusätzlich
-  sperren, keine alleinige Sicherheitsfunktion.
-- B5: Claude nennt ~160 µA NTC-B-Teilerstrom in PACK_SW, aber 1–5 µA
-  nach UVLO trotz Schalter ON. Vollständigen Ruhestrom nach UVLO/OFF
-  berechnen; falls nötig Teiler/Komparator abschalten, ohne Latch-
-  Zustand oder sichere Wiederfreigabe zu verlieren. TPS3840/74LVC1G74
-  tatsächliche Bestellnummern/Pinouts, PRE/CLR gleichzeitig low,
-  Power-up, RC-Toleranzen, Packverpolung und Restladung prüfen.
-- B6: reale DPDT-Kontaktmatrix mit kontaktlosem OFF, getrennte ON/
-  RECOVERY-Zustände, Akkuisolation, PG-Sinkfähigkeit, CHIP_PU-
-  Mindestreset, GPIO0-Strap und schnelles OFF→RECOVERY, Versorgung
-  bei RECOVERY ohne Pack. PG/RC nicht ungeprüft als Resetnachweis.
-- B7/B8: TPS63802 2 A plus Reserve unverändert; tatsächlichen
-  SYS-Bereich, Induktor/effektive C/Thermik und bisheriges >=6-A-
-  Arbeitskriterium prüfen. Vier Messstellen gemäß REQUIREMENTS,
-  Claude-Kanalzuordnung (INA3221 USB/BAT/SYS, INA219 3V3) als
-  Arbeitsvorschlag. Shuntwerte, Kelvin, I2C-Adressen, Gleichtakt,
-  kleine Ströme, OFF-/Suspend-/Back-Power und Pinouts verifizieren.
-  INA219 hat keinen ALERT-Ausgang; keine erfundenen Signale.
-- E1 wirtschaftliche Prüfung: konkrete Beschaffbarkeit/Preis des
-  MAX77787HEWX+ (nicht J-Variante), WLP-Fan-out/Fertigungsregeln
-  und Zusatzkosten bei zehn Stück anhand verfügbarer Anbieterangaben.
-  Claudes zwingende 4-Lagen-/Via-in-Pad-/Röntgen-Aussage nicht
-  ungeprüft übernehmen. MAX77757-QFN als Kostenvergleich, aber
-  funktionale Unterschiede (STBY/CHGENB/THM) berücksichtigen.
-  Kein Angebot vortäuschen, keine Bestellung/Anfrage absenden.
-  Bei konkretem Ausschlussgrund STOP mit Entscheidungsvorlage.
+origin/main tatsächlich abgleichen; AGENTS.md, REQUIREMENTS.md,
+OPEN_ISSUES.md, relevante M05-Unterlagen, Claude B1–B8 und die bisherige
+Validierung lesen. Kein vollständiger Archivscan, keine allgemeine
+Bauteil-/Architekturrecherche. Bestehende Variante A, ihre Symbole,
+NETLIST.md, ERC/XML/PDF und Originalreviews nicht verändern.
+Separates Verzeichnis z.B. m05-vereinfachter-entwurf/ mit eigenem
+KiCad-Schema, lokalen Symbolen/Bibliotheken, NETLIST.md, BOM,
+ERC-JSON, XML und PDF. Bestehende Bauteile dürfen kopiert werden,
+keine globalen Bibliotheksänderungen; A1/pcb-toolchain unverändert.
+KiCad 10.0.8 via C:\Program Files\KiCad\10.0\bin\kicad-cli.exe;
+bei Berechtigungsproblem eskalieren. Bei nicht behebbarer Umgebung
+konkreten Blocker melden statt Markdown als Ersatz abzuliefern.
 
-### 2. Konkrete Umsetzung in kleinen Schritten
+### 1. Entwurf B konkret zeichnen
 
-Zuerst B2/B7/B8 und belegbare B6-Teile (Pin-/Symbolkorrekturen,
-Referenzpassive, Messung, Schalter/Reset), danach die validierten
-Teile B1/B3/B4/B5. Keine unsicheren Schutzpfade überbrücken.
-Bei offenen Sicherheitsfragen die jeweilige bisherige Schutzfunktion
-als klar gekennzeichnete TBD-Grenze behalten; nur nachvollziehbar
-gleichwertige Integrationen realisieren. Keine neue Gesamtarchitektur.
+Claude-Beschaltungen B1–B8 als Ausgangspunkt verwenden; keine erneute
+abstrakte Validierungsrunde. MAX77787HEWX+ (H/3,60 V) als Arbeitskandidat,
+MAX77757 bleibt Rückfalloption, keine zweite vollständige Alternative
+in diesem Auftrag. Für jeden Block reale Bauteile, Pins, Netze,
+Arbeitswerte und Grundzustände im Schaltplan. Vorhandene Datenblätter
+und Berechnungen nutzen, gezielt fehlende Pin-/Grenzdaten prüfen.
+Annahmen im Schaltplan und einer kompakten Annahmenliste eindeutig
+kennzeichnen. Dokumentarisch erkennbare Fehler korrigieren, nicht
+blind kopieren. Für nicht auflösbare Sicherheitsprobleme einen konkret
+gezeichneten Lösungskandidaten bzw. klar isolierten offenen Teil mit
+fehlendem Nachweis darstellen; keine gefährliche Überbrückung und keine
+scheinbar funktionsfähige Schaltung als verifiziert ausgeben.
 
-E2 OFF-Laden und E7 Suspend ohne Pack als offene Produktoptionen
-beibehalten; keine der Optionen stillschweigend festlegen. E3/E4/E8
-durch Packdaten/technische Grenzwerte eingrenzen, E5 Trägererkennung
-weiter untersuchen, E6 keine unsichere Heuristik. Keine Entscheidung
-über Anforderungsreduktion. Bei notwendiger Nutzerentscheidung
-betroffene Teilfunktion separat blockieren, unabhängige Teile
-weiter bearbeiten, sofern sicher möglich.
+- B1 USB: vereinfachte Topologie mit integrierter CC/PowerPath,
+  CHGENB/STBY, DP/DN und direktem ESP32-Datenpfad als Entwurfshypothese.
+  500 mA intern sind kein 100-mA-Pre-Enumeration-Nachweis. USB-Konformität
+  zwingend, 100-mA-USB-only-Kaltstart Wunschziel. Keine Firmware-Heuristik
+  aus fehlender USB-Kommunikation zur Freigabe höherer/unkonfigurierter
+  Aufnahme. DCP/Powerbank, Suspend, Inrush/OVP/Rückstrom/Back-Power,
+  Reset/fehlende Firmware, CHGENB=1/STBY=1 invalid berücksichtigen.
+  Wo U1/U3/U7/U8 in B entfallen, funktionalen Ersatz und offene
+  Gleichwertigkeit einzeln kennzeichnen; falls konkreter Ersatz nötig,
+  in B beschalten. M1–M6 bleiben Freigabebedingungen.
+- B2: exaktes MAX77787-H-Ballmapping und Referenzpassive, ENBST low,
+  VSET/INLIM/IFAST mit Fehlerfall offen und Packgrenzen prüfen.
+  Keine J-/Li-Ion-Konfiguration. CHGENB kann Q_BAT trennen; THM-Kill
+  und Supplement sind abhängige Hypothesen M1/M2, nicht bewiesen.
+- B3: Claudes back-to-back-P-FET-/Gate-Kette konkret dimensionieren,
+  MPNs/SOA/VGS/RDS(on), Verpolung auch bei aktivem USB, fehlender
+  Pack, Hotplug und Trägerwechsel, Gate-Abschaltzeit und Recovery-
+  Isolation. Strombegrenzung/Absicherung für tatsächliche Pack-,
+  PCM-, Kabel- und Steckverbindergrenzen auch bei USB-Verlust.
+  5-A-Sicherung allein schützt keinen 2-A-JST-PH. Keine Packfreigabe;
+  konservative Arbeitsgrenzen parametrisch markieren.
+- B4: zwei NTC-Pfade, TLV7032-Arbeitslösung, THM-Kill und tatsächliche
+  fail-safe Hardware-Ladesperre mit Verriegelungsfunktion. Wenn
+  Claudes Weg ohne Latch diese Anforderung nicht erfüllt, ergänzende
+  konkrete Latch-Lösung zeichnen. NTC offen/kurz, fehlende Versorgung,
+  Träger-/Kontaktfehler, Schwellen/Toleranzen/Packtemperatur beachten.
+  Keine Firmware-only-Sicherheit und keine behauptete thermische
+  Kontaktprüfung allein durch elektrische Präsenz.
+- B5: packseitige UVLO/Wiederanlaufsperre und Ruhestromproblem
+  konkret lösen. PACK_SW bleibt bei ON nach UVLO aktiv; NTC-Teiler
+  darf nicht unbemerkt weiter ~160 µA ziehen, falls 1–5 µA behauptet
+  werden. Vollständige Strombilanz und sichere Wiederfreigabe.
+  Q5/VBUS-Bypass darf Entladung/Recovery/Unterspannungsschutz nicht
+  unkontrolliert umgehen; Laden eines UV-abgeschalteten Packs
+  getrennt von Supplement beurteilen. PRE/CLR gleichzeitig low,
+  Power-up, RC- und Pegeltoleranzen prüfen.
+- B6: echter kontaktloser DPDT-OFF, getrennte ON/RECOVERY-Signale,
+  Akku physisch getrennt in Recovery, Reset/PG/CHIP_PU/GPIO0 auch
+  bei schnellem Umschalten und Restladung. M01-/M07-/SD-Schnittstellen
+  konkret, keine Entwicklung anderer Module.
+- B7: TPS63802, zentrale 3,3 V/2 A Dauer plus Transientenreserve
+  unverändert. SYS-/Packgrenzen, geeignete Induktivität (bisheriges
+  >=6-A-Kriterium beachten oder begründet neu bewerten), effektive
+  Kondensatorwerte, Strom-/Thermikrechnung und Lastbudget.
+- B8: vier reale Messstellen USB/BAT/SYS/3V3, INA3221 + INA219,
+  konkrete Shunts, Adressen, Pinout, Kelvin, Versorgung/Back-Power,
+  Auflösung/Verluste. INA219 ohne ALERT. Kein Messmonitor als
+  alleinige Sicherheitsfunktion.
 
-Bestehende KiCad-Datei/NETLIST.md tatsächlich konsistent ändern.
-KiCad 10.0.8 via C:\Program Files\KiCad\10.0\bin\kicad-cli.exe,
-bei Bedarf Berechtigungen wie AP5. Die 87 ERC-Verstöße insbesondere
-unconnected_wire_endpoint, endpoint_off_grid, Symbolabweichungen
-und nicht versorgte Pins ursächlich prüfen/korrigieren. Keine
-Unterdrückung oder pauschale No-Connect-Marker. XML/PDF/ERC neu
-erzeugen, Pin-Netz-Abgleich und Zahlen mit tatsächlichen Artefakten.
-A1/pcb-toolchain unverändert. Keine Layoutentwicklung.
+E2 OFF-Laden und E7 Suspend ohne Pack bleiben offene Nutzerentscheidungen.
+Für die Zeichnung dürfen Claudes O1 und ein explizit unfreigegebener
+Suspend-Arbeitsfall als Variantenannahmen dienen; alternative
+Schnittstellen/Konsequenzen dokumentieren. Nicht als neue Anforderungen
+oder als USB-konforme Abschaltung behaupten. E3/E4/E8 Packdaten/
+technische Grenzen offen, E5 Trägererkennung bevorzugter Kandidat,
+E6 keine unsichere Heuristik. Keine endgültigen Nutzerentscheidungen
+vorwegnehmen.
 
-### 3. Ergebnis und Abschluss
+### 2. Vergleich und Abschluss
 
-- Kurzer Status je B1–B8: belegte Schaltung und Umsetzung,
-  abweichender Lösungsweg mit Begründung oder konkret blockiert
-  (fehlende Herstellerdaten, Nutzerentscheidung, physischer Test).
-  Keine reine Wiederholung des Claude-Berichts; Original unverändert.
-- M1–M15 in vorhandenen Prüfplan integrieren, insbesondere M1/M2/M3
-  vor Freigabe der abhängigen Vereinfachungen. Keine Messung behaupten.
-- Eine aktualisierte M05-BOM mit vollständigen bekannten Komponenten,
-  Preisquellen/Schätzungen getrennt. Claudes 17–44 EUR ohne Pack ist
-  Schätzung, kein Angebot; Vollpreis und 50%* Packziel getrennt.
-  AP5-Teilpreis aus Mengen/Einzelpreisen korrigieren (ca. $2,46).
-- OPEN_ISSUES, Reviewstatus, aktive Entwurfsdokumente, CODEX-TO-GPT
-  aktualisieren. REQUIREMENTS/DECISIONS unverändert. Keine Freigabe,
-  Bestellung, EVK-Beschaffung, Firmware, Simulation oder reale
-  Lithium-Fehlertests. Status BLOCKIERT. Commit/Push und STOP.
+- Neuer tatsächlicher B-Schaltplan und lokale Bibliothek, NETLIST,
+  XML, ERC, PDF; eindeutiger Pin-Netz-Abgleich. Keine künstliche
+  ERC-Bereinigung durch Unterdrückung oder pauschale No-Connects.
+  Offene technische Schnittstellen von Zeichen-/Symbolfehlern
+  unterscheiden und letztere korrigieren. A bleibt unverändert.
+- Kompakte B-Annahmen-/Nachweisliste je B1–B8: konkrete Beschaltung,
+  Annahmen, Abweichungen von Claude, offene Anforderungen,
+  dokumentarische Restarbeit, Nutzer-/Herstellerfragen und physische
+  M1–M15. Keine Messungen behaupten.
+- Vergleich A/B auf demselben Kosten- und Funktionsumfang: tatsächliche
+  Bauteilanzahl, Schutzfunktionen, fehlende Entwicklung, Kosten
+  (10 Stück, konkrete MPN/Preisquellen/Schätzungen, WLP-Bestückung/
+  Beschaffung und 4-Lagen/Via-in-Pad als zu prüfende Kostenannahme).
+  Vollpreis und 50%* des Packs getrennt; fehlende Preise nicht null.
+  Keine verbindlichen Angebote vortäuschen. MAX77757-QFN als
+  wirtschaftliche Rückfalloption erwähnen, nicht parallel entwickeln.
+- Ergebnisbericht z.B. M05-VARIANTENVERGLEICH-R6.md, OPEN_ISSUES und
+  CODEX-TO-GPT aktualisieren; REQUIREMENTS/DECISIONS unverändert.
+  Keine neue Simulationsserie, Firmware, Bestellung, EVK-Beschaffung,
+  PCB-Layout, reale Lithium-Fehlertests oder Fertigungsfreigabe.
+  Beide Varianten BLOCKIERT für Freigabe. Commit/Push und STOP
+  zur gemeinsamen Entscheidung über weitere Entwicklung.
 
 ## Bearbeitungsstand B1–B8 – 14.12.2026
 
@@ -165,3 +173,11 @@ Kostenfragen bleiben offen. `M05-VARIANTENVERGLEICH-R6.md` und Punkt 50 in
 bleiben unverändert. Beide Varianten sind BLOCKIERT; keine Bestellung,
 EVK-Beschaffung, Simulation, Firmware, Lithium-Fehltests, Layout oder
 Fertigungsfreigabe.
+
+Abnahmekriterium: ein eigenständiger, tatsächlich gezeichneter und
+auswertbarer Alternativentwurf, nicht nochmals Validierungsbericht
+mit unverändertem Schaltplan. Bei offenen Detailnachweisen nicht
+den gesamten Entwurf abbrechen; konkrete sichere Grenzen und
+Annahmen dokumentieren. Keine Pflicht, vor Entwurf B dessen
+Gleichwertigkeit vollständig zu beweisen; vor Übernahme/Freigabe
+bleibt dieser Nachweis zwingend.

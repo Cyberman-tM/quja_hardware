@@ -511,3 +511,14 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     belegte Preisindikatoren; fehlende MPNs/Preise werden nicht als null
     angesetzt. Keine REQUIREMENTS-/DECISIONS-Änderung, keine Bestellung,
     Simulation, Firmware, Lithium-Fehltests oder Freigabe.
+
+50. M05 Variante B – separater vereinfachter Schaltungsentwurf 14.12.2026:
+    Unter `m05-vereinfachter-entwurf/` liegt ein eigenständiger KiCad-
+    Gegenentwurf mit lokaler Bibliothek, XML/Netzliste, BOM, PDF/SVG und
+    ERC-JSON. Die integrierte MAX77787-CC/PowerPath-Hypothese sowie der
+    direkte DP/DN-Pfad sind als DNP-Arbeitsmarker gegenüber A sichtbar;
+    Packschutz, NTC, UVLO/Latch, Recovery, 3V3 und vier Messstellen bleiben
+    enthalten. Die Artefakte sind auswertbar, aber B ist mit 86 nicht
+    unterdrückten ERC-Verstößen, offenen M1–M15-Nachweisen, WLP-/MPN-/Kosten-
+    lücken und fehlender Gleichwertigkeit weiterhin BLOCKIERT. A wurde nicht
+    verändert; REQUIREMENTS.md und DECISIONS.md bleiben unverändert.

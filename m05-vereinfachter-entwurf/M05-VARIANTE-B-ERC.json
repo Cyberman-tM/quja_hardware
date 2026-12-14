@@ -1,0 +1,1327 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T04:51:36",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/8f52b7b2-4f42-5792-b4ff-dc1bc42eeaba",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U9 Pin 1 [VDD, Power input, Line]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 55.88
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000101"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U9 Pin 3 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 60.96
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000103"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol U11 Pin 1 [IN+, Passive, Line]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 162.92
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000401"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol U11 Pin 2 [IN-, Passive, Line]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 165.46
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000402"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U11 Pin 6 [VS, Power input, Line]",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 170.54
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000406"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_SHIELD_TBD\"",
+                            "pos": {
+                                "x": 20.32,
+                                "y": 34.29
+                            },
+                            "uuid": "2ad227cd-b8fc-5527-8b7b-87a7f90f65e2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"PACK_ID_TBD\"",
+                            "pos": {
+                                "x": 20.32,
+                                "y": 142.24
+                            },
+                            "uuid": "d18313c7-c01a-5ee7-8399-9257a687b8a5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"NTC_SHIELD_TBD\"",
+                            "pos": {
+                                "x": 20.32,
+                                "y": 205.74
+                            },
+                            "uuid": "87a92d10-6a69-5a02-9484-4ba041b2cabb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Symbol \"USB_C\" stimmt nicht mit Kopie in Bibliothek \"M05\" überein",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [USB_C]",
+                            "pos": {
+                                "x": 45.72,
+                                "y": 40.64
+                            },
+                            "uuid": "87b8a9ec-2d4c-5702-88f6-ab687331cea1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_SUSPEND_TBD\"",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 267.97
+                            },
+                            "uuid": "ca199057-22c4-5ba6-92f9-d1727b98133d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_CONFIGURED_TBD\"",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 270.51
+                            },
+                            "uuid": "dcb05cb3-c72b-5650-9478-7dd2d63d3c17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"U1_NC10_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 29.21
+                            },
+                            "uuid": "942d71f3-719d-5186-8591-5d76a263146a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_PG_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 31.75
+                            },
+                            "uuid": "9e77e4f0-4650-5c11-b37c-81456e5f6fd8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_FAULT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 34.29
+                            },
+                            "uuid": "75804473-0f37-5558-af97-9c94c0a4d75b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_CT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 36.83
+                            },
+                            "uuid": "ac2508f8-1d32-53f8-890f-7b4336a08595"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_DVDT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 39.37
+                            },
+                            "uuid": "b71ab988-2519-5b94-b9bb-cb3a781545f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_DN_CHG\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 107.95
+                            },
+                            "uuid": "99788c2b-e7da-5712-9dfc-5182ae0078d8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_DP_CHG\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 110.49
+                            },
+                            "uuid": "e4997991-7484-5f0c-aeb1-49ec1f253c31"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"REV_FAULT_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 140.97
+                            },
+                            "uuid": "2cef9281-913b-510c-807f-96f5ef9d86d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"BAT_PROTECTED+\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 146.05
+                            },
+                            "uuid": "2ca6e19a-3744-5d0e-9e82-dd5ac54ff2a7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"FAULT_LATCH_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 204.47
+                            },
+                            "uuid": "785ff63f-f6c5-5cfe-b1d2-fa1758ddefc1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"CHG_KILL_L_TBD\"",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 209.55
+                            },
+                            "uuid": "ff3fa3a5-be2f-5a67-afa6-592bfa4931b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Symbol \"TPS25947\" stimmt nicht mit Kopie in Bibliothek \"M05\" überein",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [TPS25947]",
+                            "pos": {
+                                "x": 157.48,
+                                "y": 40.64
+                            },
+                            "uuid": "9c5bbc54-a6dd-578e-9930-0cd321c6cf0b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol \"DPDM_MUX\" stimmt nicht mit Kopie in Bibliothek \"M05\" überein",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [DPDM_MUX]",
+                            "pos": {
+                                "x": 157.48,
+                                "y": 111.76
+                            },
+                            "uuid": "5f19b343-ecca-51db-8641-3f10fd8e0423"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"MAX77787_DN_OPEN_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 64.77
+                            },
+                            "uuid": "e281f4fc-ff4e-5d02-977d-355a21d3f340"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"MAX77787_DP_OPEN_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 67.31
+                            },
+                            "uuid": "8a8f00f7-ab65-5416-b6c6-fdb652dcaecb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M04_DEBUG_STAT_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 74.93
+                            },
+                            "uuid": "eead34ee-11b9-56dc-a607-45e1415f2c34"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"M01_USB_DET\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 77.47
+                            },
+                            "uuid": "dbef5249-0ff6-51e5-9955-e91b5baf485e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"3V3_PG_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 162.56
+                            },
+                            "uuid": "d6e8087d-3f56-57cf-8149-eee604dce025"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"3V3_EN_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 172.72
+                            },
+                            "uuid": "f2ba48ac-bf1b-55e6-b882-331239201342"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"NC16\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 220.98
+                            },
+                            "uuid": "32f07ff4-fad6-5339-8485-d33ea2c359cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"NC15\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 223.52
+                            },
+                            "uuid": "fa7bc433-8e3d-57cd-8d66-d07bd4427e24"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_A1_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 226.06
+                            },
+                            "uuid": "cc1f3818-b2c9-5d92-b049-4eb84a2c8b12"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_A0_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 228.6
+                            },
+                            "uuid": "63c8e434-7f5e-529d-bb00-5e58f49fc3b8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_ALERT2_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 233.68
+                            },
+                            "uuid": "38a6202c-5b83-55e0-833d-ad5d3462f8d5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"INA_ALERT1_TBD\"",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 236.22
+                            },
+                            "uuid": "7fe00a90-096e-5302-84ca-c912698d2ab9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Symbol \"MAX77787\" nicht in Bibliothek \"M05\" gefunden",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [MAX77787]",
+                            "pos": {
+                                "x": 236.22,
+                                "y": 50.8
+                            },
+                            "uuid": "f22152e1-d281-5788-8725-ff5cd9dd801f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"CHG_ENABLE_SAFE\"",
+                            "pos": {
+                                "x": 261.62,
+                                "y": 30.48
+                            },
+                            "uuid": "51111111-1111-4111-8111-111111111111"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"USB_SUSPEND_SAFE\"",
+                            "pos": {
+                                "x": 261.62,
+                                "y": 35.56
+                            },
+                            "uuid": "53333333-3333-4333-8333-333333333333"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"U2_INLIM_TBD\"",
+                            "pos": {
+                                "x": 261.62,
+                                "y": 40.64
+                            },
+                            "uuid": "55555555-5555-4555-8555-555555555555"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"U2_VSET_3V6_TBD\"",
+                            "pos": {
+                                "x": 261.62,
+                                "y": 45.72
+                            },
+                            "uuid": "57777777-7777-4777-8777-777777777777"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"BST\"",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 59.69
+                            },
+                            "uuid": "d4322df4-0c27-5de7-bced-29670d65a513"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 55.88
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000002"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 58.42
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000004"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 60.96
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000006"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 88.9
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000000c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 91.44
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000000e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 93.98
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000010"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 96.52
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000012"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 99.06
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000014"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 127.0
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000001c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 129.54
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000001e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 132.08
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000020"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 134.62
+                            },
+                            "uuid": "d31f320e-54b8-432b-8ed5-600a0adf52f9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 137.16
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000024"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 168.0
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000002c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 170.54
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000002a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 173.08
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000028"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"SW_ON_A\"",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 127.0
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000001b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"SW_OFF_A\"",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 129.54
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000001d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"SW_RECOVERY_A\"",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 132.08
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000001f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"SW_ON_B\"",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 134.62
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000021"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"SW_OFF_B\"",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 137.16
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000023"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U11 Pin 1 [IN+, Passive, Line]",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 162.92
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000401"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 168.0
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000002c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 170.54
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000002a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 320.04,
+                                "y": 173.08
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000028"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol \"TPS3840\" nicht in Bibliothek \"M05\" gefunden",
+                    "items": [
+                        {
+                            "description": "Symbol U9 [TPS3840]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 60.96
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000009"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol \"AP4_LATCH\" nicht in Bibliothek \"M05\" gefunden",
+                    "items": [
+                        {
+                            "description": "Symbol U10 [AP4_LATCH]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 96.52
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000010"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol \"DPDT_CONTROL\" nicht in Bibliothek \"M05\" gefunden",
+                    "items": [
+                        {
+                            "description": "Symbol SW1 [DPDT_CONTROL]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 132.08
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000011"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol \"INA219\" nicht in Bibliothek \"M05\" gefunden",
+                    "items": [
+                        {
+                            "description": "Symbol U11 [INA219]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 168.0
+                            },
+                            "uuid": "a0000000-0000-4000-8000-000000000012"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"SYS_UVLO_N\"",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 58.42
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000007"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"3V3_EN\"",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 91.44
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000015"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Bezeichner \"PWR_LATCH_N\"",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 93.98
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000017"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 165.46
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000032"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 168.0
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000030"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 170.54
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000002e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 58.42
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000008"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 63.5
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000000a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 91.44
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000016"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 93.98
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000018"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 101.6
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000001a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 132.08
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000026"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 165.46
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000032"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 168.0
+                            },
+                            "uuid": "b0000000-0000-4000-8000-000000000030"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unverbundenes Verbindungsende",
+                    "items": [
+                        {
+                            "description": "Horizontale Verbindung, Länge 7,62 mm",
+                            "pos": {
+                                "x": 340.36,
+                                "y": 170.54
+                            },
+                            "uuid": "b0000000-0000-4000-8000-00000000002e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                }
+            ]
+        }
+    ],
+    "source": "M05-VARIANTE-B.kicad_sch"
+}

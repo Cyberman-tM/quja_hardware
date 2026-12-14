@@ -1,0 +1,609 @@
+(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor")
+(symbol "M05:USB_C"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "J" (at 0 11.43 0)
+            (effects (font (size 1 1))))
+        (property "Value" "USB-C receptacle / MPN TBD" (at 0 -11.43 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "USB_C_1_1"
+            (rectangle (start -5.08 10.16)
+                (end 5.08 -10.16)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 8.89 0) (length 5.08)
+        (name "VBUS" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "CC1" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "CC2" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "D+" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "D-" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "SHIELD" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -8.89 0) (length 5.08)
+        (name "VBUS2" (effects (font (size 1 1))))
+        (number "8" (effects (font (size 1 1)))))))
+(symbol "M05:ESD4"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "D" (at 0 6.35 0)
+            (effects (font (size 1 1))))
+        (property "Value" "USB ESD/TVS / MPN TBD" (at 0 -6.35 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "ESD4_1_1"
+            (rectangle (start -5.08 5.08)
+                (end 5.08 -5.08)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "VBUS" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "CC1" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "D+" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "D-" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))))
+(symbol "M05:TPS25947"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 13.97 0)
+            (effects (font (size 1 1))))
+        (property "Value" "TPS25947 / exact variant TBD" (at 0 -13.97 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "TPS25947_1_1"
+            (rectangle (start -5.08 12.70)
+                (end 5.08 -12.70)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 11.43 0) (length 5.08)
+        (name "IN" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 8.89 0) (length 5.08)
+        (name "OUT" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "ILIM" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "EN" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "dVdt" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "CT" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "FAULT" (effects (font (size 1 1))))
+        (number "8" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -8.89 0) (length 5.08)
+        (name "PG" (effects (font (size 1 1))))
+        (number "9" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -11.43 0) (length 5.08)
+        (name "NC10" (effects (font (size 1 1))))
+        (number "10" (effects (font (size 1 1)))))))
+(symbol "M05:MAX77757"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 31.75 0)
+            (effects (font (size 1 1))))
+        (property "Value" "MAX77757HEFG360+" (at 0 -31.75 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "MAX77757_1_1"
+            (rectangle (start -5.08 30.48)
+                (end 5.08 -30.48)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 29.21 0) (length 5.08)
+        (name "BST" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 26.67 0) (length 5.08)
+        (name "INOKB" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 24.13 0) (length 5.08)
+        (name "STAT" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 21.59 0) (length 5.08)
+        (name "CC2" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 19.05 0) (length 5.08)
+        (name "CC1" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 16.51 0) (length 5.08)
+        (name "DP" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 13.97 0) (length 5.08)
+        (name "DN" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 11.43 0) (length 5.08)
+        (name "ENBST" (effects (font (size 1 1))))
+        (number "8" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 8.89 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "9" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "VDD" (effects (font (size 1 1))))
+        (number "10" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "THM" (effects (font (size 1 1))))
+        (number "11" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "IFAST" (effects (font (size 1 1))))
+        (number "12" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "BATT" (effects (font (size 1 1))))
+        (number "13" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "BATT" (effects (font (size 1 1))))
+        (number "14" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "SYS" (effects (font (size 1 1))))
+        (number "15" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -8.89 0) (length 5.08)
+        (name "SYS" (effects (font (size 1 1))))
+        (number "16" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -11.43 0) (length 5.08)
+        (name "PVL" (effects (font (size 1 1))))
+        (number "17" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -13.97 0) (length 5.08)
+        (name "PGND" (effects (font (size 1 1))))
+        (number "18" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -16.51 0) (length 5.08)
+        (name "PGND" (effects (font (size 1 1))))
+        (number "19" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -19.05 0) (length 5.08)
+        (name "LX" (effects (font (size 1 1))))
+        (number "20" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -21.59 0) (length 5.08)
+        (name "LX" (effects (font (size 1 1))))
+        (number "21" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -24.13 0) (length 5.08)
+        (name "BYP" (effects (font (size 1 1))))
+        (number "22" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -26.67 0) (length 5.08)
+        (name "CHGIN" (effects (font (size 1 1))))
+        (number "23" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -29.21 0) (length 5.08)
+        (name "CHGIN" (effects (font (size 1 1))))
+        (number "24" (effects (font (size 1 1)))))))
+(symbol "M05:DPDM_MUX"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 11.43 0)
+            (effects (font (size 1 1))))
+        (property "Value" "MAX4906 or suitable DP/DM MUX / TBD" (at 0 -11.43 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "DPDM_MUX_1_1"
+            (rectangle (start -5.08 10.16)
+                (end 5.08 -10.16)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 8.89 0) (length 5.08)
+        (name "VCC" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "COM_D+" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "COM_D-" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "CHG_D+" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "CHG_D-" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "HOST_D+" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -8.89 0) (length 5.08)
+        (name "HOST_D-" (effects (font (size 1 1))))
+        (number "8" (effects (font (size 1 1)))))))
+(symbol "M05:TPS63802"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 13.97 0)
+            (effects (font (size 1 1))))
+        (property "Value" "TPS63802DLAR" (at 0 -13.97 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "TPS63802_1_1"
+            (rectangle (start -5.08 12.70)
+                (end 5.08 -12.70)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 11.43 0) (length 5.08)
+        (name "EN" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 8.89 0) (length 5.08)
+        (name "MODE" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "AGND" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "FB" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "PG" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "VOUT" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "L2" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "8" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -8.89 0) (length 5.08)
+        (name "L1" (effects (font (size 1 1))))
+        (number "9" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -11.43 0) (length 5.08)
+        (name "VIN" (effects (font (size 1 1))))
+        (number "10" (effects (font (size 1 1)))))))
+(symbol "M05:INA3221"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 21.59 0)
+            (effects (font (size 1 1))))
+        (property "Value" "INA3221 / shunts and address TBD" (at 0 -21.59 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "INA3221_1_1"
+            (rectangle (start -5.08 20.32)
+                (end 5.08 -20.32)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 19.05 0) (length 5.08)
+        (name "IN1+" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 16.51 0) (length 5.08)
+        (name "IN1-" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 13.97 0) (length 5.08)
+        (name "IN2+" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 11.43 0) (length 5.08)
+        (name "IN2-" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 8.89 0) (length 5.08)
+        (name "IN3+" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "IN3-" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "SCL" (effects (font (size 1 1))))
+        (number "8" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "SDA" (effects (font (size 1 1))))
+        (number "9" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "ALERT1" (effects (font (size 1 1))))
+        (number "10" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "ALERT2" (effects (font (size 1 1))))
+        (number "11" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -8.89 0) (length 5.08)
+        (name "PV" (effects (font (size 1 1))))
+        (number "12" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -11.43 0) (length 5.08)
+        (name "A0" (effects (font (size 1 1))))
+        (number "13" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -13.97 0) (length 5.08)
+        (name "A1" (effects (font (size 1 1))))
+        (number "14" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -16.51 0) (length 5.08)
+        (name "NC15" (effects (font (size 1 1))))
+        (number "15" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -19.05 0) (length 5.08)
+        (name "NC16" (effects (font (size 1 1))))
+        (number "16" (effects (font (size 1 1)))))))
+(symbol "M05:PACK"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "J" (at 0 5.08 0)
+            (effects (font (size 1 1))))
+        (property "Value" "Protected 1S pack / JST-PH candidate" (at 0 -5.08 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "PACK_1_1"
+            (rectangle (start -5.08 3.81)
+                (end 5.08 -3.81)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 2.54 0) (length 5.08)
+        (name "PACK+" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 0.00 0) (length 5.08)
+        (name "PACK-" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -2.54 0) (length 5.08)
+        (name "ID_TBD" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))))
+(symbol "M05:NTC"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "J" (at 0 5.08 0)
+            (effects (font (size 1 1))))
+        (property "Value" "External 10 kOhm NTC / MPN TBD" (at 0 -5.08 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "NTC_1_1"
+            (rectangle (start -5.08 3.81)
+                (end 5.08 -3.81)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 2.54 0) (length 5.08)
+        (name "NTC_SENSE" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 0.00 0) (length 5.08)
+        (name "NTC_RETURN" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -2.54 0) (length 5.08)
+        (name "SHIELD_TBD" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))))
+(symbol "M05:THM_KILL"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 6.35 0)
+            (effects (font (size 1 1))))
+        (property "Value" "Hardware THM inhibit / window TBD" (at 0 -6.35 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "THM_KILL_1_1"
+            (rectangle (start -5.08 5.08)
+                (end 5.08 -5.08)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "THM_NODE" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "CHG_KILL_L" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "FAULT_LATCH_TBD" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))))
+(symbol "M05:PACK_PROTECT"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "Q" (at 0 6.35 0)
+            (effects (font (size 1 1))))
+        (property "Value" "Pack reverse-polarity / protection TBD" (at 0 -6.35 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "PACK_PROTECT_1_1"
+            (rectangle (start -5.08 5.08)
+                (end 5.08 -5.08)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "PACK_FUSED+" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "BAT_PROTECTED+" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "PACK_GND" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "REV_FAULT_TBD" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))))
+(symbol "M05:PASSIVE2"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "R" (at 0 3.81 0)
+            (effects (font (size 1 1))))
+        (property "Value" "PASSIVE" (at 0 -3.81 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "PASSIVE2_1_1"
+            (rectangle (start -5.08 2.54)
+                (end 5.08 -2.54)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "A" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))
+(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "B" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))))
+(symbol "M05:CC_HARDWARE"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 8.89 0)
+            (effects (font (size 1 1))))
+        (property "Value" "CC_HARDWARE" (at 0 -8.89 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "CC_HARDWARE_1_1"
+            (rectangle (start -5.08 7.62)
+                (end 5.08 -7.62)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 6.35 0) (length 5.08)
+        (name "CC1" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 3.81 0) (length 5.08)
+        (name "CC2" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 1.27 0) (length 5.08)
+        (name "VBUS" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -1.27 0) (length 5.08)
+        (name "GND" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -3.81 0) (length 5.08)
+        (name "USB_CC_1P5A_TBD" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -6.35 0) (length 5.08)
+        (name "USB_CC_3A_TBD" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))))
+(symbol "M05:USB_STATE"
+        (pin_numbers (hide no)) (pin_names (offset 1.016))
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 10.16 0)
+            (effects (font (size 1 1))))
+        (property "Value" "USB_STATE" (at 0 -10.16 0)
+            (effects (font (size .8 .8))))
+        (property "Footprint" "" (at 0 0 0)
+            (effects (font (size 1 1)) (hide yes)))
+        (symbol "USB_STATE_1_1"
+            (rectangle (start -5.08 8.89)
+                (end 5.08 -8.89)
+                (stroke (width 0.254) (type default)) (fill (type background)))
+            (pin passive line
+        (at -10.16 7.62 0) (length 5.08)
+        (name "CC_1P5A" (effects (font (size 1 1))))
+        (number "1" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 5.08 0) (length 5.08)
+        (name "CC_3A" (effects (font (size 1 1))))
+        (number "2" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 2.54 0) (length 5.08)
+        (name "VBUS_DET" (effects (font (size 1 1))))
+        (number "3" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 0.00 0) (length 5.08)
+        (name "USB_CONFIGURED_TBD" (effects (font (size 1 1))))
+        (number "4" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -2.54 0) (length 5.08)
+        (name "USB_SUSPEND_TBD" (effects (font (size 1 1))))
+        (number "5" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -5.08 0) (length 5.08)
+        (name "USB_ILIM_DEFAULT_TBD" (effects (font (size 1 1))))
+        (number "6" (effects (font (size 1 1)))))(pin passive line
+        (at -10.16 -7.62 0) (length 5.08)
+        (name "USB_RUN_PERMIT_TBD" (effects (font (size 1 1))))
+        (number "7" (effects (font (size 1 1)))))))
+)

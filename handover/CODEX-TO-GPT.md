@@ -106,3 +106,18 @@
 - `OPEN_ISSUES.md` Punkt 49 ergänzt; REQUIREMENTS.md und DECISIONS.md
   unverändert. Keine Bestellung, Simulation, Firmware, Lithium-Fehltests,
   PCB- oder Fertigungsfreigabe.
+
+## M05 Variante B – separater vereinfachter Schaltungsentwurf – 14.12.2026
+
+- Eigenständiger KiCad-Gegenentwurf unter `m05-vereinfachter-entwurf/` mit
+  lokaler Bibliothek, `NETLIST.md`, `BOM.md`, XML/CSV, PDF, SVG und ERC-JSON.
+- MAX77787-CC/PowerPath und direkter DP/DN-Pfad sind als B-Hypothese
+  gezeichnet; U1/U3/U7/U8 sind im B-Schema als DNP-Integrationsmarker
+  gekennzeichnet. Packschutz, NTC/THM, UVLO/Latch, Recovery, TPS63802 und
+  vier Messstellen bleiben erhalten.
+- Vergleich: `M05-VARIANTENVERGLEICH-R6.md`. B ist ein auswertbarer
+  Gegenentwurf, nicht freigegeben; 86 ERC-Verstöße und M1–M15 bleiben offen.
+- `OPEN_ISSUES.md` Punkt 50 ergänzt; `handover/GPT-TO-CODEX.md` aktualisiert.
+  REQUIREMENTS.md und DECISIONS.md unverändert. A1/pcb-toolchain und
+  Variante A unverändert; keine Bestellung, Simulation, Firmware, reale
+  Lithium-Fehltests, Layout- oder Fertigungsfreigabe.

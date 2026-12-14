@@ -142,3 +142,26 @@ als offene Nachweise. `OPEN_ISSUES.md` Punkt 49, `NETLIST.md`,
 REQUIREMENTS.md und DECISIONS.md wurden nicht inhaltlich geändert. Status
 bleibt BLOCKIERT; keine Vereinfachung wurde ohne Gleichwertigkeitsnachweis
 freigegeben.
+
+## Bearbeitungsstatus Variante B – 14.12.2026
+
+Der Auftrag „M05 Variante B: separater vereinfachter Schaltungsentwurf“ ist
+als eigenständiger Arbeitsentwurf umgesetzt. Artefakte liegen unter
+`m05-vereinfachter-entwurf/`: `M05-VARIANTE-B.kicad_sch`, lokale
+`M05-B.kicad_sym`, `NETLIST.md`, `BOM.md`, XML/CSV, PDF, SVG und ERC-JSON.
+Die Variante A unter `m05-akku-powerpath-entwurf/` wurde nicht verändert.
+
+B1/B2 zeichnet MAX77787-CC/PowerPath und den direkten DP/DN-Pfad als
+Arbeitsannahme; B3/B4 behalten Packschutz und NTC-/THM-Block; B5/B6 behalten
+UVLO, Latch und DPDT; B7 bleibt TPS63802; B8 bleibt INA3221 USB/BAT/SYS plus
+INA219 3V3. Die entfallenden A-Arbeitsblöcke U1/U3/U7/U8 sind im B-Schema
+als DNP-Integrationsmarker sichtbar. Das ist keine Gleichwertigkeits- oder
+USB-Konformitätsaussage.
+
+KiCad 10.0.8 erzeugte die B-Exporte; der Arbeitsstand meldet 86 nicht
+unterdrückte ERC-Verstöße. M1–M15, E2/E7, WLP-/MPN-/Pack-/SOA-/NTC- und
+Kostenfragen bleiben offen. `M05-VARIANTENVERGLEICH-R6.md` und Punkt 50 in
+`OPEN_ISSUES.md` dokumentieren den Status. REQUIREMENTS.md und DECISIONS.md
+bleiben unverändert. Beide Varianten sind BLOCKIERT; keine Bestellung,
+EVK-Beschaffung, Simulation, Firmware, Lithium-Fehltests, Layout oder
+Fertigungsfreigabe.

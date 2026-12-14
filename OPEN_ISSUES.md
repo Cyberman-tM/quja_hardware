@@ -646,3 +646,11 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Priorität physischer/Software-Bedienung, Konfigurationsformat,
     Validierung, Übernahmezeitpunkt und gleichzeitige Änderungen offen.
     Keine Implementierungsfreigabe.
+
+65. M08 NFC-Nahbereich – D-R6-025:
+    Reale aufgelegte Datensteine/Pyramiden einschließlich Type 2 und 4A/B,
+    Gehäuseabstand, Metall, SD-Karten, Gewichte und vier Orientierungen
+    für Lesen/Schreiben/Readback qualifizieren. Niedrigste zuverlässige
+    HF-Leistung mit Reserve und Stromprofil ermitteln; softwareseitige
+    Leistungsregelung bevorzugt prüfen, keine Pflicht. Keine feste
+    Reichweite oder Stromeinsparung behauptet.

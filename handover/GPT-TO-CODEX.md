@@ -208,3 +208,13 @@ Ergänzung M01: WROOM-1U-N16R8 mit innenliegender 2,4-GHz-Folienantenne
 ist neue bevorzugte Planungsbasis (D-R6-016, OPEN_ISSUES 56). WROOM-1
 bleibt Rückfalloption. Antennen-/Modulpreis und technische Qualifikation
 noch offen; keine unmittelbare Schaltplanänderung oder Beschaffung.
+
+## Neue M05-Planungsbasis – Service-Akku (D-R6-017)
+
+Nutzer bestätigt intern gesteckten, zerstörungsfrei nach Öffnen des
+verschraubten Gehäuses austauschbaren Pack statt Schnellwechsel. Proprietärer
+codierter Stecker und definierter Ersatztyp zulässig. Standardmodule unter
+neuen Randbedingungen bewerten; B3 nur nach Sicherheitsnachweis vereinfachen,
+Recovery-Isolation separat erhalten. Polaritätstester zurückgestellt.
+REQUIREMENTS und OPEN_ISSUES 57 maßgeblich; A/B unverändert, kein neuer
+Implementierungsauftrag. Supplement und 3,3 V/2 A bleiben.

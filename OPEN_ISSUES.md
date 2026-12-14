@@ -616,3 +616,31 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Gesamtlast, Pack-/PowerPath-Grenzen, Schreibabschluss bei niedriger
     Restenergie, NFC-Bedarfsbetrieb und Versorgungstopologien prüfen.
     Recovery weiterhin USB-zwingend als bewusste Handlung. Keine Freigabe.
+
+63. M05 alternative Versorgungskreise und wählbare Ladepriorität – 14.12.2026:
+    Als Diskussionsvarianten einen Akku/einen PowerPath mit zwei Reglern
+    sowie zwei unabhängige Packs/PowerPaths/Regler vergleichen. Keine
+    Architekturentscheidung. Unterschiedliche Packkapazitäten zulässig als
+    Untersuchungsoption; einseitige Reserveversorgung des Grundsystems nach
+    geordnetem Abwurf der Zusatzlasten prüfen, keine gegenseitige Akkuladung
+    oder direkte Parallelschaltung vorsehen. Nutzer bestätigt als bedingtes
+    Auswahlkriterium für die Zwei-Akku-Variante eine softwareseitig wählbare
+    Ladepriorität (Haupt-/Zusatzakku), unabhängig von Entladepriorität der
+    Tastatur. Externe Ladefreigabe bevorzugt untersuchen, programmierbarer
+    Ladestrom optional. Automatik/gleichmäßiges Laden als UI-Optionen prüfen.
+    Gemeinsames USB-Budget einschließlich Systemlast hardwareseitig sichern;
+    Schutz, Temperaturüberwachung und Ladegrenzen unabhängig von Firmware.
+    Ladefreigabe darf nicht Systemversorgung unterbrechen. Fertigmodule,
+    Gesamtkosten, Restkapazität, Rückspeisung und Abschaltkoordination prüfen.
+    2-A-Zentralziel und Supplement unverändert. Keine Freigabe.
+
+64. Softwareseitige Komponentenverwaltung – Vorschlag zur Bestätigung:
+    Audio-Shutdown bereits gefordert; Webinterface-Bedienung für Audio
+    (global, Töne, Sprache) und NFC (RF aus/Low-Power) ausdrücklich prüfen.
+    Physische WLAN-/BLE-Bedienung und Wiederaktivierung erhalten; Web-Abschaltung
+    von WLAN mit Hinweis auf Verbindungsverlust als Option untersuchen.
+    Dock-Anwesenheitsfreigabe und unabhängige M07-Warnung nicht umgehen.
+    NFC-Abschaltung auf Pyramidenidentifikation und sichere SD-Freigabe
+    abstimmen; keine unbekannte Konfiguration erraten. UI-Persistenz und
+    Priorität physischer/Software-Bedienung offen. Keine neue verbindliche
+    Funktionsanforderung ohne Nutzerbestätigung.

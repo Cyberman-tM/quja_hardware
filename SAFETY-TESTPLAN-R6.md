@@ -18,6 +18,18 @@ Erfüllungsnachweis:
 | Chemie-/Kompatibilitätsschutz | bevorzugter LiFePO₄-Pack, Rückfall-Li-Ion getrennt; falscher Pack/Verpolung/Fehlstecker | keine manuelle Chemiewahl; falscher oder unklarer Pack bleibt hardwareseitig gesperrt |
 | Messkonsistenz | USB-Eingang, SYS, 3,3-V-Last und Akku bidirektional | Lade-/Entladerichtung und Wandlungsverluste unterscheidbar; Messwerte mit Zeitbezug |
 
+## M05 AP4 – UVLO und ON–OFF–RECOVERY
+
+Diese Ergänzungen prüfen die neue Arbeitsvariante; sie sind keine Freigabe:
+
+| Prüfbereich | Testfälle | Bestehensbedingung |
+|---|---|---|
+| SYS-UVLO/Latch | SYS langsam absenken/anheben, Lastsprung, USB-only, Pack-only, leerer/inkompatibler Pack | definierte Abschaltung oberhalb der nachgewiesenen PCM-Grenze; nach Brownout kein periodischer Neustart; Wiederfreigabe nur durch USB-validen Zustand oder OFF→ON/RECOVERY |
+| ON–OFF–RECOVERY | schnelle ON↔OFF↔RECOVERY-Bewegung mit geladenen C, USB-Verlust, Pack vorhanden/fehlend | OFF hält `PWR_CLR_N=0`; RECOVERY ist USB-only; keine Rückspeisung aus 3V3 oder Akku über den Steuerpfad |
+| Reset/PG | U4-PG, 3V3-Brownout, CHIP_PU/Straps, fehlende MCU | kein direkter ungeprüfter PG-Reset; Resetzeit, Strap-Setup/Hold und Restladung gemessen |
+| Quellenverlust | USB und Pack einzeln/gemeinsam entfernen, M07-Puffer aktivieren, SD-Schreibvorgang | `M07_SUPPLY_FAIL_N` nur bei echter Gesamtversorgungslücke; SD-Schreibschutz vor Unterspannung; Zeit-/Energiebilanz dokumentiert |
+| NTC/Latch-Fehler | NTC offen/kurz, Lade-Latch ohne MCU, Rückkehr der SYS-Spannung | Ladepfad bleibt sicher gesperrt; UVLO-Erholung setzt 3V3 nicht selbsttätig wieder frei |
+
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
 | Scan-MCU | Reset, Boot, alle 14 Spalten/5 Reihen, mehrere Tasten, Busverlust | keine Gegentreiber/Fehlscans; veraltete Zustände verworfen, all keys released |

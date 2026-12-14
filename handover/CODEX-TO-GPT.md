@@ -59,3 +59,18 @@
   IFAST/VSET/INLIM-Toleranzen, STBY/OFF/RECOVERY, USB-Default/Suspend und
   reale Messungen. Keine Bestellung, Lithium-Fehlbestückung, Simulation,
   PCB- oder Fertigungsfreigabe.
+
+## M05 AP4 – Systemversorgung, UVLO und ON–OFF–RECOVERY – 14.12.2026
+
+- `M05-SYSTEMVERSORGUNG-RECOVERY-R6.md` ergänzt eine dimensionierte,
+  ausdrücklich blockierte Arbeitsvariante für SYS-UVLO, TPS63802-EN,
+  Hardware-Latch und DPDT ON–OFF–ON/RECOVERY.
+- Arbeitskandidaten: `TPS3840DL26DBVR` als SYS-UVLO und
+  `SN74LVC1G74DCKR` als asynchroner Set/Clear-Latch; U4 bleibt
+  `TPS63802DLAR` mit 511 kOhm/91 kOhm, 0,47-µH-Induktivität und konkreten
+  Murata-Kondensator-Kandidaten.
+- AP3-Q2-Back-to-back-FET, MAX77787-SYS-/Supplement-Grenzen, M01-CHIP_PU/
+  Straps, OFF-Laden sowie M07-/SD-Signale bleiben offene Gegenstellen.
+- `OPEN_ISSUES.md` Punkt 47 ergänzt; REQUIREMENTS.md und DECISIONS.md wurden
+  nicht inhaltlich geändert. Kein PCB, keine Simulation, keine Firmware,
+  keine Lithium-Fehltests und keine Freigabe.

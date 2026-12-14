@@ -476,3 +476,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     WLP-Fan-out und EV-Kit-Nachweis bleiben offen. Keine
     Bauteil-/Chemie-/Architektur- oder Fertigungsfreigabe; kein Lithium-
     Fehlbestückungstest.
+
+47. M05 AP4 Systemversorgung, UVLO und ON–OFF–RECOVERY 14.12.2026:
+    Eine dimensionierte Arbeitsvariante für SYS-UVLO, Hardware-Latch und
+    DPDT-Steuerung liegt in `M05-SYSTEMVERSORGUNG-RECOVERY-R6.md` vor. Die
+    TPS63802-EN-Teilerrechnung, ein TPS3840DL26DBVR-Arbeitskandidat und ein
+    SN74LVC1G74DCKR-Latch sind dokumentiert; die 2-A-Anforderung bleibt
+    unverändert. Der AP3-Back-to-back-Akkupfad ist noch nicht als echte
+    Recovery-Isolation nachgewiesen. MAX77787-SYS-/Supplement-Grenzen,
+    U9-Pinout/Delay, M01-CHIP_PU/Straps, OFF-Laden, M07-Warnung und
+    SD-Schreibschutz bleiben offen. Keine REQUIREMENTS-/DECISIONS-Änderung,
+    kein PCB-Layout, keine Simulation, keine Lithium-Fehltests und keine
+    Freigabe.

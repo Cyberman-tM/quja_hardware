@@ -135,3 +135,14 @@ dokumentarisch möglichen Ausarbeitung.
   BLOCKIERT für Freigabe. AP5 nicht vorziehen. Bei grundlegendem
   Ausschlussgrund konkrete Entscheidungsfrage statt blind weiterbauen.
   Commit/Push und STOP zur gemeinsamen Prüfung.
+
+## M05 AP4 Bearbeitungsstand – 14.12.2026
+
+Der Auftrag „M05 AP4: Systemversorgung, UVLO und ON–OFF–RECOVERY“ wurde auf
+dem abgeglichenen `origin/main`-Stand bearbeitet. Ergebnis und offene
+Gegenstellen stehen in `M05-SYSTEMVERSORGUNG-RECOVERY-R6.md`; Punkt 47 in
+`OPEN_ISSUES.md` hält den Status BLOCKIERT fest. Die Arbeitsvariante umfasst
+TPS63802-EN-Grenzwertrechnung, TPS3840DL26DBVR-SYS-UVLO, einen
+SN74LVC1G74DCKR-Hardware-Latch und DPDT-Steuersignale. Die AP3-Akkuisolation,
+MAX77787-SYS-Grenzen, M01-Reset/Straps, OFF-Laden sowie M07-/SD-Schnittstellen
+sind ausdrücklich nicht als gelöst oder freigegeben dokumentiert.

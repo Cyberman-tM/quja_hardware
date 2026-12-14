@@ -84,13 +84,34 @@ U5.SDA/SCL -> M01_I2C; U5.VS -> 3V3; U5.GND -> GND
 
 ## KiCad-Abgleich
 
-Der KiCad-Teilschaltplan enthält im AP2-Stand 38 Bauteile, 65 exportierte
+### AP4-Arbeitsoverlay
+
+Die AP4-Steuerlogik ist als verbindliche Arbeits-Netzdefinition ergänzt:
+
+| Bauteil/Signal | Verbindung | Grundzustand |
+|---|---|---|
+| U9 `TPS3840DL26DBVR` | SYS überwacht; Open-Drain `SYS_UVLO_N` nach `PWR_CLR_N` | low bei SYS-UVLO |
+| U10 `SN74LVC1G74DCKR` | VCC=SYS, D=GND, CLK=GND, `/CLR=PWR_CLR_N`, `/PRE=PWR_PRE_N`, Q=`3V3_EN` | Q=0 bei OFF/UVLO |
+| SW1 Pole A | ON/RECOVERY offen, OFF nach GND auf `/CLR` | OFF erzwingt Q=0 |
+| SW1 Pole B + C_PRE | ON/RECOVERY nach GND über 100 nF auf `/PRE`; OFF offen | kurzer Setzpuls |
+| RPRE/RCLR | 100 kOhm, 1 %, nach SYS | definiert high außerhalb der Lösch-/Setzimpulse |
+| Q2 AP3-Schnittstelle | `PACK_ISOLATE_RECOVERY_TBD` | Akkuisolation unbewiesen |
+| M01/M07/SD | `M01_CHIP_PU_TBD`, `M07_SUPPLY_FAIL_N`, `SD_WRITE_INHIBIT_TBD` | Schnittstellen, keine Freigabe |
+
+Dies ist ein AP4-Netz- und Pinvertrag; die KiCad-Datei und ihr Export müssen
+noch mit U9/U10/SW1-Symbolen sowie ERC/XML/PDF neu erzeugt werden. Der
+vorhandene AP3-Export bleibt deshalb unverändert und ist kein AP4-Nachweis.
+
+Der KiCad-Teilschaltplan enthält im AP3-Export 38 Bauteile, 65 exportierte
 Netze und 157 verbundene Pins. Die `TBD`-/Fehler-/NC-Netze bleiben sichtbar; die beiden
 INA3221-NC15/NC16 sind als sichtbare NC-Labels dokumentiert; es gibt keine
 pauschalen No-Connect-Marker. `M05-netlist.xml` ist der unveränderte KiCad-
-  Netzlistenexport. ERC meldet derzeit ausschließlich 33 Warnungen
+  Netzlistenexport. Der AP3-ERC meldete 0 Fehler und 39 nicht unterdrückte
+Warnungen/Verstöße
 „Label connected to only one pin“ für externe/TBD-Schnittstellen; es wurden
-keine ERC-Fehler unterdrückt. Die Warnungen sind bis zur Festlegung der
+keine ERC-Fehler unterdrückt. Die AP4-Komponenten sind im lokalen KiCad-Schema
+noch nicht erzeugt, weil in dieser Umgebung kein KiCad-CLI verfügbar ist; ein
+neuer ERC/XML/PDF-Nachweis steht daher noch aus. Die Warnungen sind bis zur Festlegung der
 jeweiligen Gegenstelle erwartbar und kein Freigabenachweis.
 
 ## Default states

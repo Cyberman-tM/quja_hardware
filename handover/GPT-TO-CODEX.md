@@ -215,6 +215,17 @@ Nutzer bestätigt intern gesteckten, zerstörungsfrei nach Öffnen des
 verschraubten Gehäuses austauschbaren Pack statt Schnellwechsel. Proprietärer
 codierter Stecker und definierter Ersatztyp zulässig. Standardmodule unter
 neuen Randbedingungen bewerten; B3 nur nach Sicherheitsnachweis vereinfachen,
-Recovery-Isolation separat erhalten. Polaritätstester zurückgestellt.
+Recovery gemäß nachfolgender Präzisierung D-R6-018. Polaritätstester zurückgestellt.
 REQUIREMENTS und OPEN_ISSUES 57 maßgeblich; A/B unverändert, kein neuer
 Implementierungsauftrag. Supplement und 3,3 V/2 A bleiben.
+
+## Präzisierung Recovery – D-R6-018 (14.12.2026)
+
+Nutzer bestätigt USB als zwingende Voraussetzung für stabile Recovery-
+Versorgung, keine vollständige Akku-Isolation erforderlich. Recovery muss
+auch ohne funktionsfähigen Pack starten und bei USB-Verlust enden; Laden
+und Supplement eines angeschlossenen Packs sind innerhalb der zulässigen
+Grenzen erlaubt. Hardwareseitige USB-Freigabe/Boot/Reset und BLE/WLAN aus
+bleiben. Frühere Forderungen nach physischer BAT-Trennung allein für
+Recovery sind überholt. Andere Schutzfunktionen nur nach Nachweis ändern.
+A/B bleiben unverändert, kein neuer Implementierungsauftrag. 2 A unverändert.

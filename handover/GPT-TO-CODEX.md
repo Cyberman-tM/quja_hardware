@@ -203,3 +203,8 @@ konfigurierte HF-Sendeleistung; zwei microSD-Karten bleiben. Siehe
 REQUIREMENTS, D-R6-014/015 und OPEN_ISSUES 53–55. CPU-Takt 80/160 MHz und
 reduzierte Strombudgets sind nur Untersuchungskandidaten. Kein neuer
 Implementierungsauftrag; B3-Pause und bisherige 2-A-Auslegung bleiben.
+
+Ergänzung M01: WROOM-1U-N16R8 mit innenliegender 2,4-GHz-Folienantenne
+ist neue bevorzugte Planungsbasis (D-R6-016, OPEN_ISSUES 56). WROOM-1
+bleibt Rückfalloption. Antennen-/Modulpreis und technische Qualifikation
+noch offen; keine unmittelbare Schaltplanänderung oder Beschaffung.

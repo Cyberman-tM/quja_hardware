@@ -654,3 +654,37 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     HF-Leistung mit Reserve und Stromprofil ermitteln; softwareseitige
     Leistungsregelung bevorzugt prüfen, keine Pflicht. Keine feste
     Reichweite oder Stromeinsparung behauptet.
+
+66. Cyberdeck-Architekturabgleich – 14.12.2026 (vom Nutzer zur Aufnahme
+    bestätigt; spätere Arbeitspakete, keine Implementierungsfreigabe):
+    Referenzen: https://www.schematik.io/projects/encrypted-keyboard-relay-955v
+    und https://www.schematik.io/blog/what-is-a-cyberdeck sowie
+    https://www.schematik.io/projects/portable-cyberdeck-console-dhsx .
+    Externe Schaltungen/Firmware nicht unabhängig validiert.
+    - D-R6-024 konkretisieren: gemeinsame Komponentenverwaltung mit
+      getrenntem Nutzerwunsch, tatsächlichem Zustand, Sperrgrund,
+      Abhängigkeiten und Leistungsbudget; beide Konfigurationszugänge.
+    - Automatisches Energiemanagement: bedarfsgerechte Audio-/NFC-/SD-
+      Aktivierung, LED-Dimmung, CPU-/Funk-Ruhezustände untersuchen.
+      Matrix-Wakeup ohne Verlust des ersten Tastendrucks, USB/BLE/WLAN-
+      Verbindungen und laufende Transfers erhalten bzw. geordnet beenden.
+      Hardwarevoraussetzungen vor M14-Festlegung prüfen; keine feste
+      Timeout-/Sleep-Strategie, kein reduziertes M05-Strombudget.
+    - Integrierte Systemdiagnose als funktionale Ergänzung vormerken:
+      nichtdestruktiver Starttest, manuelle Funktionstests, exportierbarer
+      Diagnosebericht über vorhandene Schnittstellen. Tatsächlich messbare
+      Rückmeldungen von bloßer Ansteuerung unterscheiden. Keine zusätzliche
+      Diagnosehardware ohne separate Entscheidung.
+    - Punkt 12 ergänzen: sichere Koordination USB-Massenspeicher/WLAN,
+      Besitz/Cache/Unmount für drei Karten, temporäre Dienstfreigaben und
+      Zugangsdaten, unvollständige Uploads, Abbruch/Neustart/Quellenverlust,
+      Authentifizierung und Transportschutz prüfen. Keine unkoordinierten
+      parallelen Schreibzugriffe; keine Übernahme unverschlüsselter HTTP-
+      Passwortlösung ohne Sicherheitsbewertung.
+    - M13: bereits vorgesehene Herausführung verbleibender geeigneter
+      GPIOs auf Erweiterungsstecker beibehalten; Pinout, Versorgung und
+      Schutz erst nach Ressourcenprüfung. Displays (OLED/E-Paper) sind
+      ausdrücklich außerhalb des aktuellen Scopes; ESP-NOW und separate
+      Funk-/Bedienmodule lediglich spätere Zubehöroptionen.
+    M07, Dock-Hardwarefreigabe, Recovery und 3,3 V/2 A bleiben unverändert.
+    Keine externe Schaltung als M05-Ersatz qualifiziert, keine neue BOM.

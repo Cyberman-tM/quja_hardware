@@ -91,3 +91,14 @@ Der bisherige 2-A-JST-PH-Anschluss ist nicht als ausreichend angenommen. Zu
 prüfen sind Kontakt-/Kabelstrom, Pack-PCM-Dauer- und Spitzenstrom,
 Temperaturanstieg, Spannungsabfall und Verhalten bei USB-Verlust während
 gleichzeitiger Last.
+
+## Aktualisierung D-R6-019 – drei Karten und Puffer (14.12.2026)
+
+Frühere Zwei-Karten-Rechnungen sind hinsichtlich Kartenanzahl überholt.
+Je Karte weiterhin vorläufig 20–65 mA aktiv und 200 mA Spitze; drei Karten
+60–195 mA aktiv bzw. 600 mA summierte Spitzenannahme. Sequenziell
+initialisieren; interne Schreibaktivität kann sich überlappen. Akku-only
+unverändert ohne Pyramide. Verteilte Kondensatorpuffer in der Tastatur
+untersuchen, C = Delta-I * t / Delta-V als Idealrechnung; ESR, Toleranzen,
+Nachladung, Inrush, Reglerstabilität und sichere Abschaltung nachweisen.
+Keine Anrechnung als Dauerleistung; 3,3 V/2 A und unabhängiger M07-Puffer bleiben.

@@ -29,7 +29,7 @@ Es gibt zwei funktionale Energiequellen, ohne Rückspeisung in den USB-Port:
 1. ein gemeinsamer USB-C-Daten- und Stromanschluss; er darf auch an einem
    USB-Power-only-Netzteil oder einer Powerbank ohne Datenverbindung betrieben
    werden;
-2. ein austauschbarer, konfektionierter und geschützter wiederaufladbarer
+2. ein intern verbauter, serviceweise austauschbarer, konfektionierter und geschützter wiederaufladbarer
    1S-Akkupack im Gehäuse.
 
 Der separate USB-C-5-V-Versorgungseingang ist gestrichen. Die bisherige
@@ -37,8 +37,12 @@ sechs-AA-/6S-Planungsbasis und die AA-spezifische Detailentwicklung sind
 überholt; historische AA- und Dreiquellenunterlagen bleiben als Referenz
 erhalten. LiFePO₄ ist die bevorzugte Planungschemie. Li-Ion bleibt eine
 Rückfalloption, wird in diesem Arbeitspaket aber nicht parallel detailliert
-ausgelegt. Das Pack muss geschützt, konfektioniert, benutzerseitig
-austauschbar und möglichst herstellerunabhängig ersetzbar sein. Eine
+ausgelegt. Das Pack muss geschützt, konfektioniert und nach Öffnen des
+verschraubten Gehäuses zerstörungsfrei austauschbar sein. Kein Schnellwechsel,
+keine Akkufachklappe, kein Verkleben oder Verlöten des Packs. Ein definierter
+Ersatzpack mit proprietärem, mechanisch codiertem Steckverbinder ist zulässig;
+Herstellerunabhängigkeit ist kein Muss. Wechsel nur ausgeschaltet und ohne
+USB-Verbindung; sichtbarer Hinweis im Akkubereich und Anleitung vorsehen. Eine
 Nutzer-Parallelschaltung loser Lithiumzellen ist ausgeschlossen.
 
 Mehrere Hersteller, unterschiedliche Kapazitäten und langfristige
@@ -46,12 +50,15 @@ Ersatzteilverfügbarkeit sind wünschenswerte Ziele, aber keine Ausschlusskriter
 für einen heute geeigneten Pack. Elektrische und mechanische Kompatibilität,
 Fehlsteckschutz und Sicherheitsnachweise bleiben zwingend.
 
-Der Pack erhält einen akkuspezifischen, austauschbaren Träger mit definiertem
-Sitz für einen externen NTC. Chemie, Packspannung, Kapazitätsbereich,
+Der Pack erhält eine lösbare mechanische Halterung. Ein integrierter
+Pack-NTC oder ein extern thermisch qualifizierter NTC ist zulässig; ein
+Schnellwechselträger ist nicht erforderlich. Chemie, Packspannung, Kapazitätsbereich,
 Lade-/Entladestrom, PCM, Kabel, Steckverbinder, Abmessungen und NTC müssen vor
-einer Auswahl qualifiziert werden. Fehlsteckschutz, Verpolungsschutz,
-Kompatibilitätsprüfung und hardwareseitige Ladesperre dürfen nicht allein von
-Firmware abhängen. Die Ladefunktion ist Bestandteil der neuen Planungsbasis,
+einer Auswahl qualifiziert werden. Fehlsteckschutz, Verpolungsschutz, Kompatibilität und hardwareseitige
+Ladesicherheit bleiben nachzuweisen. Eine qualifizierte mechanisch/elektrisch
+eindeutige Pack-Schnittstelle darf separate elektronische Schutzfunktionen
+ersetzen, soweit die Sicherheitsziele einschließlich vorhersehbarer Fehlanwendung
+nachweislich erfüllt bleiben. Anleitung allein genügt nicht. Die Ladefunktion ist Bestandteil der neuen Planungsbasis,
 aber noch nicht endgültig ausgelegt.
 
 USB wird vor dem Akku priorisiert; der integrierte PowerPath soll bei zulässiger
@@ -122,7 +129,7 @@ Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwares
   keine manuelle Chemiewahl und keine parallele Detailentwicklung beider
   Chemien.
 - Zwei bedrahtete 10-kΩ-NTCs, optional vier, bleiben als Sicherheitskonzept
-  offen; der externe NTC im austauschbaren Akkuträger muss thermisch und
+  offen; integrierte oder externe NTCs am Service-Pack müssen thermisch und
   elektrisch qualifiziert werden.
 - USB-Eingangsleistung, SYS, 3,3-V-Last und Batteriestrom werden getrennt
   gemessen. Typische, garantierte und angenommene Werte sowie Lade-/Entlade-

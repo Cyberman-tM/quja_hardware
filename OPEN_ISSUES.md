@@ -36,12 +36,7 @@ ursprünglichen Pfaden. Die aktuelle M05-Arbeit ist in den Punkten 40–45 erfas
 
 ## Priorität 1 – M01/M03/M04
 
-1. M01 ist entschieden: ESP32-S3-WROOM-1-N16R8, LCSC C2913202, externe
-   SMD-Bestückung bevorzugt direkt auf M14, 6 EUR inkl. USt. je Modul ohne
-   Versand/Bestückung. Offen bleiben Carrier-Ausführung, tatsächliche GPIOs,
-   Bootstraps, USB, PSRAM/Flash-Reservierungen, Service, Antennenfreiraum und
-   Grundbeschaltung. WROOM-1U bleibt Alternative; ein kompatibles N16R8-
-   Entwicklungsboard dient dem Prototyping.
+1. M01: ESP32-S3-WROOM-1U-N16R8 mit innenliegender 2,4-GHz-Folienantenne als bevorzugte Planungsbasis (D-R6-016). SMD-Bestückung bevorzugt auf M14. WROOM-1 bleibt Rückfalloption; dessen bisheriger Preis ist nicht auf 1U übertragbar. Carrier, GPIOs, Bootstraps, USB, PSRAM/Flash, Service, Grundbeschaltung, Antennenauswahl und Position, Beschaffung und Zulassung bleiben offen. N16R8-Entwicklungsboard dient dem Prototyping.
 2. Der bevorzugte, noch nicht freigegebene Scan-MCU ist STM32G030K8T6,
    LCSC C431631, LQFP32, direkte SMD-Bestückung auf M14, vorläufig 2 EUR.
    CH32V203C8T6 bleibt Alternative. Offen bleiben vollständige Pinbelegung,
@@ -569,3 +564,8 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Sendeleistung, Reichweite und elektrische Lastspitzen qualifizieren.
     80/160 MHz CPU-Takt bleiben Untersuchungskandidaten; kein neues
     Strombudget ohne Nachweis. M05-Zentralziel 2 A unverändert.
+
+56. M01 Folienantenne – 14.12.2026: 1U mit separater innenliegender
+    2,4-GHz-Folienantenne bevorzugt. Konkrete Antenne, Anschluss, Kabel,
+    Montageabstand zu Metall/Akku/NFC, RF-Koexistenz, Gewinn/EIRP,
+    Zulassung, Kosten und Reichweite/Strommessung offen. 15 dBm unverändert.

@@ -543,3 +543,13 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Chemie noch Ladegrenzen, ersetzt keinen automatischen Verpolungsschutz.
     Dimensionierung, Stecksystem, Mechanik und Kosten offen. Kein M05-Blocker,
     kein Implementierungsauftrag.
+
+53. M05 getrennte Stromdimensionierung – 14.12.2026:
+    Nutzer hat die Untersuchung eines kleineren Akkupfades vorgemerkt.
+    Zentralziel 3,3 V/2 A Dauer plus Transientenreserve unverändert.
+    Akku-only BLE/Matrix/Status/Audio, ohne WLAN/NFC/Pyramide. Akkupfad
+    1–1,5 A lediglich Untersuchungskandidat, nicht festgelegt. Bei Supplement
+    zulässige Lastkombinationen, USB-Verlust, minimale Packspannung,
+    Wirkungsgrad, Audio-Spitzen und sichere Lastbegrenzung nachweisen.
+    Ladestrom separat aus konkreten Packdaten ableiten. Keine pauschale
+    Ablehnung von Modulen mit kleinerem Akkustrom; keine Freigabe.

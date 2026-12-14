@@ -34,7 +34,7 @@ Statuswerte: Offen, Vorgeschlagen, Bestätigt, Verworfen, Überholt.
 - Alternativen: WROOM-1U; kompatibles Entwicklungsboard nur fürs Prototyping.
 - Nachweise: `REQUIREMENTS.md`, `OPEN_ISSUES.md`
 - Einwände/Abweichungen: Carrier, GPIOs, Antenne und Grundbeschaltung sind offen.
-- Entscheidung und Begründung: **Bestätigt** – WROOM-1-N16R8 ist festgelegt; WROOM-1U bleibt Rückfalloption.
+- Entscheidung und Begründung: **Überholt hinsichtlich Antennenvariante** durch D-R6-016; ESP32-S3 und N16R8 bleiben bestehen.
 - Erneute Betrachtung: bei mechanischen oder funktechnischen Problemen.
 
 ## D-R6-004 – M04 sieben logische LED-Kanäle
@@ -210,3 +210,10 @@ Review-Statusdatei.
 - Datum: 2026-12-14; Status: **Bestätigt** (maximal 15 dBm konfigurierte HF-Sendeleistung).
 - Motivation: Strombedarf begrenzen, ohne die Reichweite durch eine 10-dBm-Obergrenze unnötig einzuschränken.
 - Niedrigere Sendeleistung bleibt zulässig. Reichweite, elektrische Spitzenströme und Wirksamkeit der Begrenzung in allen WLAN-Betriebszuständen sind zu prüfen. CPU-Takt und neues Systemstrombudget bleiben offen.
+
+## D-R6-016 – M01 separate innenliegende Folienantenne
+
+- Datum: 2026-12-14; Status: **Bestätigt als Planungsbasis**.
+- ESP32-S3-WROOM-1U-N16R8 mit separater 2,4-GHz-Folienantenne für WLAN/BLE bevorzugt; WROOM-1 bleibt Rückfalloption.
+- Motivation: flexible Antennenposition unabhängig vom Controller, geringere Abschirmung und gute Reichweite bei begrenzter Sendeleistung (15 dBm nach D-R6-015).
+- Konkrete Antenne, Kabel/Stecker, Modul-MPN/Bestückbarkeit, Kosten, Montage, Antennengewinn, Zulassung/EIRP und RF-Messung offen. Keine zugesicherte Stromeinsparung oder Layoutfreigabe.

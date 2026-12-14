@@ -229,3 +229,12 @@ Grenzen erlaubt. Hardwareseitige USB-Freigabe/Boot/Reset und BLE/WLAN aus
 bleiben. Frühere Forderungen nach physischer BAT-Trennung allein für
 Recovery sind überholt. Andere Schutzfunktionen nur nach Nachweis ändern.
 A/B bleiben unverändert, kein neuer Implementierungsauftrag. 2 A unverändert.
+
+## D-R6-019 – drei microSD-Steckplätze und verteilte Puffer
+
+Nutzer bestätigt drei statt zwei Steckplätze, passive Pyramide, CS3 und
+neun Docknetze als neue Planungsbasis. Verteilte kleinere Kondensatoren
+in der Tastatur bevorzugt, Dimensionierung offen. REQUIREMENTS,
+POWER-BUDGET und OPEN_ISSUES 59 maßgeblich; ältere Zwei-Karten-Entwürfe
+sind in diesem Punkt überholt. Kein neuer Implementierungsauftrag,
+2-A-Ziel und M07 unverändert.

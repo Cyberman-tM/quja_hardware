@@ -266,3 +266,8 @@ Review-Statusdatei.
 
 - Datum: 2026-12-14; Status: **Bestätigt**. Optionale Verbraucher unabhängig softwareseitig deaktivierbar, insbesondere Audio und NFC. Sowohl Webinterface als auch USB-Laufwerk-Interface nutzen dieselbe zentrale Firmware-Konfiguration und Komponentensteuerung; bedingte Ladepriorität D-R6-023 ebenfalls über beide Zugänge.
 - Motivation: Nutzerautonomie, Energieeinsparung und Konfiguration auch ohne WLAN. Physische Bedienelemente bleiben; Sicherheitsfunktionen und Dock-Freigabe unverändert. NFC/Pyramiden-Abhängigkeit, sichere SD-Schreibbeendigung, Konfliktregeln, Dateiformat und Übernahmezeitpunkt qualifizieren. Keine konkreten UI-Modi oder Implementierung freigegeben.
+
+## D-R6-025 – NFC-Nahbereich statt maximaler Reichweite
+
+- Datum: 2026-12-14; Status: **Bestätigt**. Zuverlässiges Lesen/Schreiben/Verifizieren aufgelegter Datensteine und Pyramiden ist Reichweitenziel; keine zusätzliche Fernreichweite gefordert. Motivation: definierte Geometrie, geringerer Energiebedarf. Allgemeine NFC-Funktion Type 2/4 bleibt.
+- Softwareseitige HF-Leistungsregelung bevorzugtes Auswahlkriterium, nicht zwingend; feste niedrige Leistung mit ausreichender Reserve zulässig. Keine feste Millimeter- oder Stromgrenze, kein Modul ausgewählt. Reale Abstände, Tagvarianten, Metall/SD-Karten/Gewichte, vier Orientierungen, Feldabschaltung und Lastprofil qualifizieren.

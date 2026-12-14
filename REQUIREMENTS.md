@@ -91,6 +91,8 @@ Ein dreistufiger Hauptschalter ON–OFF–RECOVERY soll die Versorgung hardwares
 
 ## Leistungsmanagement und Audio
 
+- Optionale Verbraucher sind durch den Nutzer softwareseitig unabhängig deaktivierbar, insbesondere normale Audioausgabe (Verstärker-Shutdown, Töne und Sprache getrennt konfigurierbar) und NFC (RF aus, stromsparender Zustand). Komponentenverwaltung und Einstellungen einschließlich einer gegebenenfalls vorhandenen Zwei-Akku-Ladepriorität verwenden eine gemeinsame Firmware-Logik und sind sowohl über WLAN/Webinterface als auch über das USB-Laufwerk-Interface zugänglich. Physische WLAN-/BLE-Bedienelemente bleiben erhalten. Hardware-Schutz, Dock-Anwesenheitsfreigabe, sichere SD-Schreibbeendigung und unabhängige M07-Ausfallwarnung dürfen nicht umgangen werden. NFC-Deaktivierung darf keine unbekannte Pyramidenkonfiguration freigeben. Konfigurationsformat, Validierung, Übernahmezeitpunkt, Persistenz und Vorrangregeln bleiben zu definieren.
+
 - PC-Versorgung: vollständiger Betrieb innerhalb des nachgewiesenen Budgets.
 - USB-Netzteil/Powerbank ohne PC: BLE, WLAN/Web, NFC, Pyramide, Status und Audio; USB-Datenfunktionen entfallen.
 - Nur Akku: BLE, WLAN/Web, Matrix, erforderliche Statusanzeigen, Audio und NFC sind verfügbar; Pyramidenbetrieb ist ein angestrebtes, noch zu qualifizierendes Ziel. Zusatzverbraucher nur bei ausreichender Leistungs- und Energiereserve freigeben; sichere Beendigung von SD-Schreibvorgängen berücksichtigen.

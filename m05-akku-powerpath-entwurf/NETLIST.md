@@ -32,6 +32,11 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 | U7 | CC1/CC2-Hardwarekomparator, MPN TBD | Type-C-Rp-Stufe ohne Firmware auswerten |
 | U8 | USB-Zustandslogik, MPN/Toleranzen TBD | Default/Konfiguriert/CC/Suspend hardwareseitig abbilden |
 | R6/R7 | 100 kΩ / 150 kΩ, 1 % | VBUS_DET vor U1, 4,4–5,5 V → ca. 2,62–3,33 V |
+| U9 | TPS3840DL26DBVR | SYS-UVLO-Arbeitskandidat, `SYS_UVLO_N` |
+| U10 | SN74LVC1G74DCUR | ON/OFF/RECOVERY-Hardware-Latch, `PWR_PRE_N`/`PWR_CLR_N`/`3V3_EN` |
+| SW1 | SK-23D07 DPDT ON-OFF-ON | getrennte A/B-Steuersignale, Laststrom nicht über Schalter |
+| R8/R9/C13 | 100 kΩ / 100 kΩ / 100 nF | PWR_PRE/PWR_CLR-Pulls und Setzimpuls-Arbeitswerte |
+| U11 | INA219BIDR | vierte Messstelle SYS/SYS_SENSE; U5 bleibt USB/BAT/3V3 |
 
 ## Netze
 
@@ -80,6 +85,8 @@ U5.IN1+/IN1- -> USB_IN_PROTECTED / USB_SENSE_AFTER_SHUNT (positive from source t
 U5.IN2+/IN2- -> BAT_SHUNT_PACK+ / BAT_SENSE_SYS (working sign convention; polarity TBD)
 U5.IN3+/IN3- -> 3V3 / 3V3_LOAD_SENSE+ (load-side sense; exact placement TBD)
 U5.SDA/SCL -> M01_I2C; U5.VS -> 3V3; U5.GND -> GND
+U11.IN+/IN- -> SYS / SYS_SENSE; U11.SDA/SCL -> M01_I2C; U11.VS -> 3V3;
+U11.GND -> GND; U11-Shuntwert, Adresse, ALERT und Kelvinführung TBD
 ```
 
 ## KiCad-Abgleich
@@ -91,16 +98,21 @@ Die AP4-Steuerlogik ist als verbindliche Arbeits-Netzdefinition ergänzt:
 | Bauteil/Signal | Verbindung | Grundzustand |
 |---|---|---|
 | U9 `TPS3840DL26DBVR` | SYS überwacht; Open-Drain `SYS_UVLO_N` nach `PWR_CLR_N` | low bei SYS-UVLO |
-| U10 `SN74LVC1G74DCKR` | VCC=SYS, D=GND, CLK=GND, `/CLR=PWR_CLR_N`, `/PRE=PWR_PRE_N`, Q=`3V3_EN` | Q=0 bei OFF/UVLO |
+| U10 `SN74LVC1G74DCUR` | VCC=SYS, D=GND, CLK=GND, `/CLR=PWR_CLR_N`, `/PRE=PWR_PRE_N`, Q=`3V3_EN` | Q=0 bei OFF/UVLO |
 | SW1 Pole A | ON/RECOVERY offen, OFF nach GND auf `/CLR` | OFF erzwingt Q=0 |
 | SW1 Pole B + C_PRE | ON/RECOVERY nach GND über 100 nF auf `/PRE`; OFF offen | kurzer Setzpuls |
 | RPRE/RCLR | 100 kOhm, 1 %, nach SYS | definiert high außerhalb der Lösch-/Setzimpulse |
 | Q2 AP3-Schnittstelle | `PACK_ISOLATE_RECOVERY_TBD` | Akkuisolation unbewiesen |
 | M01/M07/SD | `M01_CHIP_PU_TBD`, `M07_SUPPLY_FAIL_N`, `SD_WRITE_INHIBIT_TBD` | Schnittstellen, keine Freigabe |
 
-Dies ist ein AP4-Netz- und Pinvertrag; die KiCad-Datei und ihr Export müssen
-noch mit U9/U10/SW1-Symbolen sowie ERC/XML/PDF neu erzeugt werden. Der
-vorhandene AP3-Export bleibt deshalb unverändert und ist kein AP4-Nachweis.
+U9/U10/SW1/U11 sind im tatsächlichen KiCad-Schema als Arbeits-/Review-
+Symbole vorhanden; `M05-netlist.xml`, `M05-ERC.json` und die PDF wurden mit
+KiCad 10.0.8 neu erzeugt. Der Export enthält 45 Bauteile, 82 Netze und 330
+Pins. ERC meldet 87 nicht unterdrückte Verstöße; 41 isolated-pin-label,
+25 unconnected-wire-endpoint, 7 off-grid, 5 Symbolprobleme, 3
+Symbolabweichungen, 3 nicht versorgte Power-Pins, 2 nicht verbundene Pins
+und 1 dangling label. Diese Befunde bleiben bis zur echten Gegenstellen- und
+Herstellerprüfung offen.
 
 Der KiCad-Teilschaltplan enthält im AP3-Export 38 Bauteile, 65 exportierte
 Netze und 157 verbundene Pins. Die `TBD`-/Fehler-/NC-Netze bleiben sichtbar; die beiden

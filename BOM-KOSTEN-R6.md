@@ -27,7 +27,7 @@ dies kein Angebot; 17,25 EUR je Tastatur ist nur eine lineare Orientierung.
 | M02 drei A1-Platinen | unverändert; Schalter/FFC-Kabel außerhalb des Angebots | 17,25 EUR Orientierung plus Staffel/USt. offen |
 | M03 separater Scan-MCU | STM32G030K8T6, LCSC C431631, LQFP32, SMD auf M14 bevorzugt; CH32V203C8T6 Alternative | **ca. 2 EUR** MCU, Bestückung/Versand offen; noch nicht freigegeben |
 | M04 sieben logische LED-Kanäle | 3× rot für USB/Bluetooth/WLAN, 2× choH Amber/Blau, 1× Num Amber, 1× gemeinsame Pyramidenleitung; SN74LVC595A + OE-PWM bevorzugt, ein Ausgang frei, TLC59282 Alternative | technische Qualifikation offen |
-| M05 USB + Akku | gemeinsamer USB-C-Daten-/Energieanschluss, geschützter austauschbarer 1S-Pack, integrierter PowerPath/Lader und 3,3-V-Buck-Boost; MPNs offen | neue Teil-BOM noch nicht belastbar; Packpreis separat, 50 % mit Sternchen auf das Ziel |
+| M05 USB + Akku | gemeinsamer USB-C-Daten-/Energieanschluss, MAX77787-Arbeitsbasis, AP4-UVLO/Latch, TPS63802DLAR, U5+U11 für vier Messstellen, geschützter austauschbarer 1S-Pack | AP5-Teiluntergrenze ca. $2,42 aus belegten IC/Kondensator-Indikatoren; MAX77787/Pack/Schutz/Bestückung/Versand/Steuer offen, Pack separat mit 50 %* |
 | M07 Ausfallwarnung | entkoppelter 3-V-Piezo, TLV3012B-/Komparatorlogik, vorläufig 6,8 mF Puffer | ca. 1–2 EUR Planbandbreite, nicht verifiziert |
 | M06 Audio | MAX98357AETE+T, 3,3 V, I²S ohne MCLK, Mono, austauschbarer 8-Ω-Lautsprecher bevorzugt | vorläufig 4 EUR Planwert; keine bestätigte Einkaufssumme, Lautsprechervariante kann teurer sein |
 | M07 Ausfallwarnung | aktiver oder passiver Piezo getrennt ausweisen; beim passiven Piezo ggf. separaten Oszillator berücksichtigen; entkoppelter Puffer | Mehrkosten offen |
@@ -102,3 +102,15 @@ Akkupackpreis zählt zu den tatsächlichen Gesamtkosten; 50 % werden mit
 Sternchen (*) auf das 75-EUR-Ziel angerechnet. Preise, Schätzungen und fehlende
 Positionen bleiben getrennt. Die frühere 8–13-EUR-Dreiquellenbandbreite ist
 historisch und darf nicht als aktuelle Akku-BOM verwendet werden.
+
+### M05 AP5 Teil-BOM (14.12.2026)
+
+Der tatsächliche Arbeitsstand steht in `M05-INTEGRATION-KOSTEN-R6.md` und im
+KiCad-Netzlistenexport. Belegte Preisindikatoren sind TPS63802DLAR $0,8506
+bei 10 Stück, SN74LVC1G74DCUR $0,4394 bei 10 Stück, INA219BIDR ca. $1,09
+als LCSC-Indikator und zwei 22-µF-Murata-Kondensatoren ab ca. $0,0378/Stück.
+Die rechnerische Teiluntergrenze von ca. $2,42 ist weder eine vollständige
+M05-Summe noch in EUR umgerechnet. TPS3840DL26DBVR, MAX77787HEWX+,
+XFL4015-471ME, Schalter, Shunts, Q2/F1, NTC/Stecker, übrige Passivteile,
+Pack/Träger, PCB/Bestückung, Versand und Steuer bleiben ausdrücklich offen;
+fehlende Positionen werden nicht als null angesetzt.

@@ -45,7 +45,7 @@ Keine nicht nachgewiesene Schutzfunktion streichen.
   Entprellung und Kontaktwechsel. Falls DPDT nicht ausreichend, zulässige
   DP3T-Lösung prüfen. Schalter nur Steuerstrom. Keine identischen
   ON-/RECOVERY-Signale ohne zusätzliche eindeutige Dekodierung.
-- TPS3840DL26DBVR/SN74LVC1G74DCKR-Arbeitskandidaten anhand Originaldaten
+- TPS3840DL26DBVR/SN74LVC1G74DCUR-Arbeitskandidaten anhand Originaldaten
   prüfen (Bestellvariante, Pinout, Pegel, Versorgung, Resetverzögerung,
   Hysterese, asynchrone Eingänge, gleichzeitiges PRE/CLR, Power-up
   undefined). Setzanforderung darf nicht vor Freigabe durch UVLO verloren
@@ -165,3 +165,22 @@ Abnahmekriterium dieses Arbeitspakets: nachweisbarer Fortschritt im
 wirklichen KiCad-Gesamtentwurf und dimensionierte Schaltungsblöcke,
 nicht nur erneute Auflistung bekannter TBDs. Status bleibt BLOCKIERT
 für Fertigung bis notwendige Nachweise erbracht und Freigaben erteilt.
+
+## M05 AP5 Bearbeitungsstand – 14.12.2026
+
+Der Auftrag „M05 AP5: Integration, Vervollständigung und Kosten“ wurde auf
+dem abgeglichenen `origin/main`-Stand bearbeitet. Der tatsächliche KiCad-
+Schaltplan enthält nun U9/U10/SW1/R8/R9/C13 für AP4 sowie U11 INA219BIDR als
+vierte getrennte Strommessstelle. KiCad 10.0.8 erzeugte PDF, Netzliste und
+ERC; der Export zählt 45 Bauteile, 82 Netze und 330 Pins. Der ERC meldet 87
+nicht unterdrückte Verstöße und bleibt Reviewmaterial, kein Nachweis einer
+Freigabe.
+
+Die konsolidierte AP5-Dokumentation steht in
+`M05-INTEGRATION-KOSTEN-R6.md`; `BOM-KOSTEN-R6.md`, `NETLIST.md`,
+`OPEN_ISSUES.md` Punkt 48 und `CODEX-TO-GPT.md` sind aktualisiert. Die
+rechnerische Kostenuntergrenze von ca. $2,42 ist ausdrücklich nur eine
+Teiluntergrenze aus belegten Preisindikatoren. AP3-USB-/Packschutz-/NTC-
+Details, U9-Orderbarkeit, M01-Reset, Schalterqualifikation und physische
+Nachweise bleiben offen. REQUIREMENTS.md und DECISIONS.md wurden nicht
+inhaltlich geändert.

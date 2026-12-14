@@ -30,6 +30,15 @@ Diese Ergänzungen prüfen die neue Arbeitsvariante; sie sind keine Freigabe:
 | Quellenverlust | USB und Pack einzeln/gemeinsam entfernen, M07-Puffer aktivieren, SD-Schreibvorgang | `M07_SUPPLY_FAIL_N` nur bei echter Gesamtversorgungslücke; SD-Schreibschutz vor Unterspannung; Zeit-/Energiebilanz dokumentiert |
 | NTC/Latch-Fehler | NTC offen/kurz, Lade-Latch ohne MCU, Rückkehr der SYS-Spannung | Ladepfad bleibt sicher gesperrt; UVLO-Erholung setzt 3V3 nicht selbsttätig wieder frei |
 
+## M05 AP5 – Integrations- und Messstellenprüfung
+
+| Prüfbereich | Testfälle | Bestehensbedingung |
+|---|---|---|
+| Vier getrennte Strommessstellen | USB vor Aufteilung, SYS vor U4, 3V3-Last, Batterie bidirektional; gleiche Zeitbasis | keine Messstelle durch Schätzung ersetzt; Shuntpolung, Gleichtakt, Offset und I²C-Adresse dokumentiert |
+| U11-Messmonitor | INA219-Versorgung bei ON/OFF/Suspend, kleine Grundlast, Lastsprung, ALERT/Busfehler | kein Back-Power; Messbereich und Shuntverlust innerhalb der Grenzwerte; Messung ist nicht alleinige Sicherheitsfunktion |
+| Integrations-ERC | jede neue U9/U10/SW1/U11-Gegenstelle und alle 87 aktuellen Kategorien | Warnungen werden ursächlich behoben oder mit konkretem Grund offen geführt; keine pauschale Unterdrückung |
+| Kostenabgleich | MPN, Menge, 10er-Preis, Versand/Steuer/Bestückung, Pack und Träger | Teiluntergrenze und fehlende Positionen getrennt; kein fehlender Preis als 0 EUR |
+
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
 | Scan-MCU | Reset, Boot, alle 14 Spalten/5 Reihen, mehrere Tasten, Busverlust | keine Gegentreiber/Fehlscans; veraltete Zustände verworfen, all keys released |

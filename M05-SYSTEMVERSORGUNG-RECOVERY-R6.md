@@ -9,7 +9,7 @@ und keine Fertigungsfreigabe.
 Die bisherige direkte Arbeitsverbindung `3V3_EN_TBD` wird als Hardwarepfad
 konkretisiert:
 
-`SYS → U9 TPS3840DL26DBVR → PWR_CLR_N → U10 SN74LVC1G74DCKR → 3V3_EN → U4 TPS63802DLAR`
+`SYS → U9 TPS3840DL26DBVR → PWR_CLR_N → U10 SN74LVC1G74DCUR → 3V3_EN → U4 TPS63802DLAR`
 
 U9 ist ein Arbeitskandidat für einen active-low, Open-Drain-SYS-UVLO. U10
 ist ein asynchroner Hardware-Latch. `D` und `CLK` liegen fest auf GND;
@@ -44,7 +44,7 @@ Arbeits-BOM für AP4, Preisstatus bei 10 Stück:
 | C_IN | Murata GRM188R60J106ME84 | 10 µF, 6,3 V, X5R, 0603; DC-Bias prüfen | Preis offen |
 | C_OUT | Murata GRM188R60J226MEA0 | 22 µF, 6,3 V, X5R, 0603; DC-Bias prüfen | Preis offen |
 | U9 | TPS3840DL26DBVR | SYS-UVLO, 2,6-V-Kandidat, Open-Drain active-low | Preis offen; Pin-/Delayprüfung offen |
-| U10 | SN74LVC1G74DCKR | asynchroner ON/OFF/RECOVERY-Latch | Preis offen |
+| U10 | SN74LVC1G74DCUR | asynchroner ON/OFF/RECOVERY-Latch | Preis offen |
 | SW1 | G-Switch SK-23D07-Familie, C2848891 als Beschaffungsreferenz | DPDT ON–OFF–ON, nur Steuerstrom | exaktes MPN/Preis offen |
 | RPRE/RCLR | 100 kOhm, 1 % | Pull-ups für `/PRE` und `/CLR` | Preis offen |
 | CPRE | 100 nF, X7R, z. B. Murata GRM188R71H104KA93 | ON-/RECOVERY-Setzimpuls; etwa 10 ms | MPN/Impulsform verifizieren |

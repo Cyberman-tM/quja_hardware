@@ -488,3 +488,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     SD-Schreibschutz bleiben offen. Keine REQUIREMENTS-/DECISIONS-Änderung,
     kein PCB-Layout, keine Simulation, keine Lithium-Fehltests und keine
     Freigabe.
+
+48. M05 AP5 Integration, Vervollständigung und Kosten 14.12.2026:
+    Der tatsächliche KiCad-Arbeitsstand wurde um U9 TPS3840DL26DBVR, U10
+    SN74LVC1G74DCUR, SW1, R8/R9/C13 und U11 INA219BIDR ergänzt. Exportstand:
+    45 Bauteile, 82 Netze, 330 Pins; KiCad 10.0.8/ERC meldet 87 nicht
+    unterdrückte Verstöße und damit noch keinen Freigabenachweis. U11 bildet
+    die vierte Messstelle SYS neben USB/BAT/3V3 ab. AP3-USB-/MAX77787-,
+    Back-to-back-Packschutz-, NTC-/CHGENB-, M01-Reset- und Schalterdetails
+    bleiben offen. Die AP5-Kostenuntergrenze von ca. $2,42 umfasst nur vier
+    belegte Preisindikatoren; fehlende MPNs/Preise werden nicht als null
+    angesetzt. Keine REQUIREMENTS-/DECISIONS-Änderung, keine Bestellung,
+    Simulation, Firmware, Lithium-Fehltests oder Freigabe.

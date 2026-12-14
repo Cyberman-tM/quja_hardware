@@ -66,7 +66,7 @@
   ausdrücklich blockierte Arbeitsvariante für SYS-UVLO, TPS63802-EN,
   Hardware-Latch und DPDT ON–OFF–ON/RECOVERY.
 - Arbeitskandidaten: `TPS3840DL26DBVR` als SYS-UVLO und
-  `SN74LVC1G74DCKR` als asynchroner Set/Clear-Latch; U4 bleibt
+  `SN74LVC1G74DCUR` als asynchroner Set/Clear-Latch; U4 bleibt
   `TPS63802DLAR` mit 511 kOhm/91 kOhm, 0,47-µH-Induktivität und konkreten
   Murata-Kondensator-Kandidaten.
 - AP3-Q2-Back-to-back-FET, MAX77787-SYS-/Supplement-Grenzen, M01-CHIP_PU/
@@ -74,3 +74,19 @@
 - `OPEN_ISSUES.md` Punkt 47 ergänzt; REQUIREMENTS.md und DECISIONS.md wurden
   nicht inhaltlich geändert. Kein PCB, keine Simulation, keine Firmware,
   keine Lithium-Fehltests und keine Freigabe.
+
+## M05 AP5 – Integration, Vervollständigung und Kosten – 14.12.2026
+
+- Neuer konsolidierter Bericht: `M05-INTEGRATION-KOSTEN-R6.md`.
+- Tatsächlicher KiCad-Arbeitsstand ergänzt U9 `TPS3840DL26DBVR`, U10
+  `SN74LVC1G74DCUR`, SW1 `SK-23D07`, R8/R9/C13 und U11 `INA219BIDR`.
+- KiCad 10.0.8 erzeugte neue PDF/Netzliste/ERC-Artefakte: 45 Bauteile,
+  82 Netze, 330 Pins, 87 nicht unterdrückte ERC-Verstöße. Die offenen
+  Verstöße sind kategorisiert und nicht durch `no_connect` beruhigt.
+- Vier getrennte Messstellen sind als USB, SYS, 3V3-Last und Batteriepfad
+  dokumentiert; U11 ist kein Sicherheitsabschalter. AP3-Restschaltungen,
+  Packisolation, MPN-/Herstellerprüfung und physische Messungen bleiben offen.
+- `BOM-KOSTEN-R6.md` führt eine nicht vollständige AP5-Teiluntergrenze von
+  ca. $2,42 aus vier belegten Preisindikatoren; fehlende Kosten bleiben offen.
+- Status bleibt BLOCKIERT; keine REQUIREMENTS-/DECISIONS-Änderung, kein PCB,
+  keine Bestellung, keine Simulation, Firmware oder Lithium-Fehltests.

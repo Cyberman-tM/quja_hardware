@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\chris\\Documents\\ChatGPT\\quja_hardware\\m05-akku-powerpath-entwurf\\M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
-		(date "2026-12-13T23:38:10")
+		(date "2026-12-14T03:49:24")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -592,6 +592,52 @@
 				(tstamps "/")
 			)
 			(tstamps "f81dd856-a21c-59bf-bb48-033ae495ea53")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "100 nF X7R CPRE")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000015")
 			(units
 				(unit
 					(name "A")
@@ -1333,6 +1379,98 @@
 			)
 		)
 		(comp
+			(ref "R8")
+			(value "100 kOhm 1% RPRE")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000013")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "100 kOhm 1% RCLR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "PASSIVE2")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000014")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "RSH1")
 			(value "USB shunt, value/Kelvin TBD")
 			(fields
@@ -1465,6 +1603,64 @@
 						)
 						(pin
 							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "SK-23D07 DPDT ON-OFF-ON")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "DPDT_CONTROL")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000011")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
 						)
 					)
 				)
@@ -2057,10 +2253,248 @@
 				)
 			)
 		)
+		(comp
+			(ref "U9")
+			(value "TPS3840DL26DBVR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "TPS3840")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000009")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U10")
+			(value "SN74LVC1G74DCUR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "AP4_LATCH")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000010")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U11")
+			(value "INA219BIDR")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "M05")
+				(part "INA219")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0000000-0000-4000-8000-000000000012")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
 	)
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "M05")
+			(part "AP4_LATCH")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC1G74DCUR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "PRE_N")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "CLR_N")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "D")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "Q")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "Q_N")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
 		(libpart
 			(lib "M05")
 			(part "CC_HARDWARE")
@@ -2175,6 +2609,57 @@
 		)
 		(libpart
 			(lib "M05")
+			(part "DPDT_CONTROL")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SK-23D07 DPDT ON-OFF-ON")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "ON_A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "OFF_A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "REC_A")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "ON_B")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "OFF_B")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "REC_B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
 			(part "ESD4")
 			(fields
 				(field
@@ -2211,6 +2696,57 @@
 					(num "4")
 					(name "D-")
 					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
+			(part "INA219")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "INA219BIDR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "SDA")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VS")
+					(type "power_in")
 				)
 			)
 		)
@@ -2734,6 +3270,52 @@
 		)
 		(libpart
 			(lib "M05")
+			(part "TPS3840")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS3840DL26DBVR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "SENSE")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "RESET_N")
+					(type "open_collector")
+				)
+				(pin
+					(num "5")
+					(name "CT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "M05")
 			(part "TPS63802")
 			(fields
 				(field
@@ -2957,6 +3539,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "U11")
+				(pin "4")
+				(pinfunction "SDA_4")
+				(pintype "input")
+			)
+			(node
 				(ref "U3")
 				(pin "8")
 				(pinfunction "HOST_D-_8")
@@ -2983,6 +3571,17 @@
 		)
 		(net
 			(code "2")
+			(name "/3V3_EN")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "6")
+				(pinfunction "Q_6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "3")
 			(name "/3V3_EN_TBD")
 			(class "Default")
 			(node
@@ -2993,7 +3592,7 @@
 			)
 		)
 		(net
-			(code "3")
+			(code "4")
 			(name "/3V3_LOAD_SENSE+")
 			(class "Default")
 			(node
@@ -3010,7 +3609,7 @@
 			)
 		)
 		(net
-			(code "4")
+			(code "5")
 			(name "/3V3_PG_TBD")
 			(class "Default")
 			(node
@@ -3021,7 +3620,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "6")
 			(name "/BAT_PROTECTED+")
 			(class "Default")
 			(node
@@ -3032,7 +3631,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "7")
 			(name "/BAT_SENSE_SYS")
 			(class "Default")
 			(node
@@ -3067,7 +3666,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "8")
 			(name "/BAT_SHUNT_PACK+")
 			(class "Default")
 			(node
@@ -3084,7 +3683,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "9")
 			(name "/BST")
 			(class "Default")
 			(node
@@ -3095,7 +3694,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "10")
 			(name "/CHG_ENABLE_SAFE")
 			(class "Default")
 			(node
@@ -3106,7 +3705,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "11")
 			(name "/CHG_KILL_L_TBD")
 			(class "Default")
 			(node
@@ -3117,7 +3716,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "/ENBST_NODE")
 			(class "Default")
 			(node
@@ -3134,7 +3733,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
 			(name "/FAULT_LATCH_TBD")
 			(class "Default")
 			(node
@@ -3145,7 +3744,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "14")
 			(name "/FB_3V3")
 			(class "Default")
 			(node
@@ -3168,7 +3767,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "/GND")
 			(class "Default")
 			(node
@@ -3280,6 +3879,30 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "D_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "CLK_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U2")
 				(pin "D5")
 				(pinfunction "SYS_D5")
@@ -3339,9 +3962,21 @@
 				(pinfunction "VBUS_3")
 				(pintype "passive")
 			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "CT_5")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "/IFAST_TBD")
 			(class "Default")
 			(node
@@ -3358,7 +3993,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "/INA_A0_TBD")
 			(class "Default")
 			(node
@@ -3369,7 +4004,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "/INA_A1_TBD")
 			(class "Default")
 			(node
@@ -3380,7 +4015,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/INA_ALERT1_TBD")
 			(class "Default")
 			(node
@@ -3391,7 +4026,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/INA_ALERT2_TBD")
 			(class "Default")
 			(node
@@ -3402,7 +4037,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/LX_U2")
 			(class "Default")
 			(node
@@ -3437,9 +4072,15 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/M01_I2C_SCL")
 			(class "Default")
+			(node
+				(ref "U11")
+				(pin "5")
+				(pinfunction "SCL_5")
+				(pintype "input")
+			)
 			(node
 				(ref "U5")
 				(pin "9")
@@ -3448,9 +4089,15 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "/M01_I2C_SDA")
 			(class "Default")
+			(node
+				(ref "U11")
+				(pin "6")
+				(pinfunction "VS_6")
+				(pintype "power_in")
+			)
 			(node
 				(ref "U5")
 				(pin "8")
@@ -3459,7 +4106,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "/M01_USB_D+")
 			(class "Default")
 			(node
@@ -3476,7 +4123,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "/M01_USB_D-")
 			(class "Default")
 			(node
@@ -3493,7 +4140,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "/M01_USB_DET")
 			(class "Default")
 			(node
@@ -3504,7 +4151,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "/M01_VBUS_DET_TBD")
 			(class "Default")
 			(node
@@ -3527,7 +4174,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "/M04_DEBUG_STAT_TBD")
 			(class "Default")
 			(node
@@ -3538,7 +4185,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "/MAX77787_DN_OPEN_TBD")
 			(class "Default")
 			(node
@@ -3549,7 +4196,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "/MAX77787_DP_OPEN_TBD")
 			(class "Default")
 			(node
@@ -3560,7 +4207,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "/NC15")
 			(class "Default")
 			(node
@@ -3571,7 +4218,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "/NC16")
 			(class "Default")
 			(node
@@ -3582,7 +4229,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "/NTC_SENSE")
 			(class "Default")
 			(node
@@ -3599,7 +4246,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "/NTC_SHIELD_TBD")
 			(class "Default")
 			(node
@@ -3610,7 +4257,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "/PACK_FUSED+")
 			(class "Default")
 			(node
@@ -3627,7 +4274,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "/PACK_GND")
 			(class "Default")
 			(node
@@ -3644,7 +4291,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "/PACK_ID_TBD")
 			(class "Default")
 			(node
@@ -3655,7 +4302,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "/PACK_RAW+")
 			(class "Default")
 			(node
@@ -3672,7 +4319,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "/PVL")
 			(class "Default")
 			(node
@@ -3695,7 +4342,58 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
+			(name "/PWR_CLR_N")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "CLR_N_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "41")
+			(name "/PWR_LATCH_N")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "7")
+				(pinfunction "Q_N_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "42")
+			(name "/PWR_PRE_N")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "PRE_N_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "43")
 			(name "/REV_FAULT_TBD")
 			(class "Default")
 			(node
@@ -3706,7 +4404,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "44")
 			(name "/SW_3V3_A")
 			(class "Default")
 			(node
@@ -3723,7 +4421,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "45")
 			(name "/SW_3V3_B")
 			(class "Default")
 			(node
@@ -3740,7 +4438,79 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "46")
+			(name "/SW_OFF_A")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "OFF_A_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/SW_OFF_B")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "5")
+				(pinfunction "OFF_B_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/SW_ON_A")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "ON_A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/SW_ON_B")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "4")
+				(pinfunction "ON_B_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/SW_RECOVERY_A")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "3")
+				(pinfunction "REC_A_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/SW_RECOVERY_B")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "6")
+				(pinfunction "REC_B_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
 			(name "/SYS")
 			(class "Default")
 			(node
@@ -3768,6 +4538,24 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R8")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U2")
 				(pin "F4")
 				(pinfunction "VDD_F4")
@@ -3785,9 +4573,32 @@
 				(pinfunction "EN_1")
 				(pintype "passive")
 			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "SENSE_2")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "43")
+			(code "54")
+			(name "/SYS_UVLO_N")
+			(class "Default")
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "RESET_N_4")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "55")
 			(name "/THM_NODE")
 			(class "Default")
 			(node
@@ -3804,7 +4615,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "56")
 			(name "/U1_NC10_TBD")
 			(class "Default")
 			(node
@@ -3815,7 +4626,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "57")
 			(name "/U2_BYP")
 			(class "Default")
 			(node
@@ -3838,7 +4649,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "58")
 			(name "/U2_INLIM_TBD")
 			(class "Default")
 			(node
@@ -3849,7 +4660,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "59")
 			(name "/U2_VDD")
 			(class "Default")
 			(node
@@ -3866,7 +4677,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "60")
 			(name "/U2_VSET_3V6_TBD")
 			(class "Default")
 			(node
@@ -3877,7 +4688,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "61")
 			(name "/USB_CC1")
 			(class "Default")
 			(node
@@ -3906,7 +4717,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "62")
 			(name "/USB_CC2")
 			(class "Default")
 			(node
@@ -3929,7 +4740,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "63")
 			(name "/USB_CC_1P5A_TBD")
 			(class "Default")
 			(node
@@ -3946,7 +4757,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "64")
 			(name "/USB_CC_3A_TBD")
 			(class "Default")
 			(node
@@ -3963,7 +4774,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "65")
 			(name "/USB_CONFIGURED_TBD")
 			(class "Default")
 			(node
@@ -3974,7 +4785,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "66")
 			(name "/USB_CT_TBD")
 			(class "Default")
 			(node
@@ -3985,7 +4796,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "67")
 			(name "/USB_D+_RAW")
 			(class "Default")
 			(node
@@ -4002,7 +4813,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "68")
 			(name "/USB_D-_RAW")
 			(class "Default")
 			(node
@@ -4019,7 +4830,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "69")
 			(name "/USB_DN_CHG")
 			(class "Default")
 			(node
@@ -4030,7 +4841,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "70")
 			(name "/USB_DP_CHG")
 			(class "Default")
 			(node
@@ -4041,7 +4852,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "71")
 			(name "/USB_DVDT_TBD")
 			(class "Default")
 			(node
@@ -4052,7 +4863,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "72")
 			(name "/USB_FAULT_TBD")
 			(class "Default")
 			(node
@@ -4063,7 +4874,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "73")
 			(name "/USB_ILIM_DEFAULT_TBD")
 			(class "Default")
 			(node
@@ -4080,7 +4891,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "74")
 			(name "/USB_IN_PROTECTED")
 			(class "Default")
 			(node
@@ -4103,7 +4914,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "75")
 			(name "/USB_PG_TBD")
 			(class "Default")
 			(node
@@ -4114,7 +4925,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "76")
 			(name "/USB_RUN_PERMIT_TBD")
 			(class "Default")
 			(node
@@ -4131,7 +4942,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "77")
 			(name "/USB_SENSE_AFTER_SHUNT")
 			(class "Default")
 			(node
@@ -4166,7 +4977,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "78")
 			(name "/USB_SHIELD_TBD")
 			(class "Default")
 			(node
@@ -4177,7 +4988,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "79")
 			(name "/USB_SUSPEND_SAFE")
 			(class "Default")
 			(node
@@ -4188,7 +4999,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "80")
 			(name "/USB_SUSPEND_TBD")
 			(class "Default")
 			(node
@@ -4199,7 +5010,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "81")
 			(name "/USB_VBUS_RAW")
 			(class "Default")
 			(node
@@ -4236,6 +5047,28 @@
 				(ref "U7")
 				(pin "4")
 				(pinfunction "GND_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(U11-IN+-Pad1)")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "1")
+				(pinfunction "IN+_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(U11-IN--Pad2)")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "2")
+				(pinfunction "IN-_2")
 				(pintype "passive")
 			)
 		)

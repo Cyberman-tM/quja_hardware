@@ -261,3 +261,8 @@ Review-Statusdatei.
 - Datum: 2026-12-14; Status: **Bestätigt als bedingtes Auswahlkriterium**, nicht als Architekturentscheidung. Falls zwei unabhängige Akkupfade gewählt werden, soll der Nutzer die Ladepriorität von Haupt- und Zusatzakku softwareseitig bestimmen können. Entladepriorität der Tastatur bleibt davon getrennt.
 - Motivation: gezielte Vorbereitung auf Zusatzfunktionen bei ungleich geladenen Packs. Externe Ladefreigabe als einfache Möglichkeit, programmierbarer Ladestrom optional; gemeinsame USB-Stromgrenze und alle Lade-/Packschutzfunktionen hardwareseitig sicherstellen. Keine Unterbrechung der Systemversorgung durch Ladefreigabe.
 - Ein-/Zwei-Akku-Architektur, Kapazitäten, Reserveumschaltung, UI-Details und Modulwahl bleiben offen; OPEN_ISSUES 63. REQUIREMENTS unverändert, keine Freigabe.
+
+## D-R6-024 – Gemeinsame Komponentenverwaltung über Web und USB-Laufwerk
+
+- Datum: 2026-12-14; Status: **Bestätigt**. Optionale Verbraucher unabhängig softwareseitig deaktivierbar, insbesondere Audio und NFC. Sowohl Webinterface als auch USB-Laufwerk-Interface nutzen dieselbe zentrale Firmware-Konfiguration und Komponentensteuerung; bedingte Ladepriorität D-R6-023 ebenfalls über beide Zugänge.
+- Motivation: Nutzerautonomie, Energieeinsparung und Konfiguration auch ohne WLAN. Physische Bedienelemente bleiben; Sicherheitsfunktionen und Dock-Freigabe unverändert. NFC/Pyramiden-Abhängigkeit, sichere SD-Schreibbeendigung, Konfliktregeln, Dateiformat und Übernahmezeitpunkt qualifizieren. Keine konkreten UI-Modi oder Implementierung freigegeben.

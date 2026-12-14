@@ -225,3 +225,10 @@ Review-Statusdatei.
 - Motivation: selten benötigten Wechselkomfort zugunsten einfacherer Mechanik, Modulwahl und Schutzarchitektur aufgeben, Reparierbarkeit erhalten.
 - Wechsel ausgeschaltet und USB getrennt; sichtbarer Hinweis im Akkubereich und Anleitung. Integrierter NTC als Option. Polaritätstester nicht mehr aktives Entwicklungsziel.
 - B3-Vereinfachung erst nach Nachweis der mechanischen/elektrischen Schnittstelle, vorhersehbarer Fehler, Pack-/NTC-Sicherheit und erforderlicher Recovery-Isolation. Keine pauschale Streichung von Schutzfunktionen. Supplement, Chemiepräferenz und 2-A-Zentralziel unverändert.
+
+## D-R6-018 – USB-abhängiger, akkuunabhängiger Recovery-Modus
+
+- Datum: 2026-12-14; Status: **Bestätigt**. Präzisiert die Recovery-Anforderung und D-R6-017.
+- Motivation: stabile Versorgung für Firmware-Wiederherstellung durch zwingend angeschlossenes USB; elektrische Trennung des Akkus ist kein Selbstzweck.
+- Recovery muss mit fehlendem, entladenem oder durch PCM abgeschaltetem Akku funktionieren. Ein angeschlossener Pack darf unter den regulären Sicherheits- und Stromgrenzen laden oder supplementieren. Ohne gültige USB-Versorgung kein Recovery-Start bzw. Weiterbetrieb. Hardwareseitige Freigabe und unabhängiger Bootpfad bleiben erforderlich; BLE/WLAN aus.
+- Eine bidirektionale Akku-Trennstufe ist nicht allein für Recovery erforderlich. Andere Sicherheitsfunktionen bleiben nachzuweisen. USB-Default, Lastabwurf, Reset, Versorgungstransienten und Wiederherstellung nach USB-Verlust prüfen. Keine Bauteilfreigabe oder Änderung des 2-A-Zentralziels.

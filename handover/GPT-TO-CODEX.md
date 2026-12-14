@@ -181,3 +181,17 @@ den gesamten Entwurf abbrechen; konkrete sichere Grenzen und
 Annahmen dokumentieren. Keine Pflicht, vor Entwurf B dessen
 Gleichwertigkeit vollständig zu beweisen; vor Übernahme/Freigabe
 bleibt dieser Nachweis zwingend.
+
+## Neuer Arbeitsstand – Standardlösungen M05 – 14.12.2026
+
+Nutzer hat die Recherche nach vorhandenen Standardlösungen und das
+Vormerken eines optionalen Polaritätstesters bestätigt. Vor weiteren
+B3-Detailiterationen STOP: A/B unverändert erhalten. Zenode recherchiert
+integrierte ICs und Herstellerreferenzschaltungen; Gemini recherchiert
+konkret erhältliche Fertigmodule. ChatGPT konsolidiert, Claude kann
+anschließend gezielt reviewen. Codex erhält erst nach gemeinsamer
+Auswahl einen neuen Integrationsauftrag. Keine Bestellung oder Freigabe.
+Anforderungen einschließlich Supplement, hardwareseitiger Ladesicherheit
+und 3,3 V/2 A bleiben bestehen; MAX77787 ist nur Arbeitskandidat.
+Optionale isolierte LED-Testbuchse für Akkupolarität siehe OPEN_ISSUES 52;
+kein Ersatz für automatischen Schutz und kein aktueller Bauauftrag.

@@ -197,3 +197,10 @@ Review-Statusdatei.
   Li-Ion benötigt weiterhin einen 4,20-V-Controller.
 - Erneute Betrachtung: nach EVK-/Referenztest, Pack-/NTC-/Ladesperr-
   qualifikation und gemeinsamer Architekturentscheidung.
+
+## D-R6-014 – M06 maximale Audio-Lautstärke
+
+- Datum: 2026-12-14; Status: **Bestätigt** (80 dB Obergrenze).
+- Motivation: Nutzer befindet sich typischerweise maximal eine Armlänge von der Tastatur entfernt; unnötige Lautstärke und Leistungsaufnahme vermeiden.
+- Verständliche Sprache in etwa 1 m bleibt bestehendes Ziel. 1 W Ausgangsleistung ist nicht erforderlich festgelegt; Lautsprecher und Verstärkerbetrieb auf Verständlichkeit und niedrigen Verbrauch optimieren.
+- Referenzabstand (50 cm vorgeschlagen), Frequenzbewertung, zeitliche Bewertung, Gehäuse und maximaler Versorgungsstrom offen. Unabhängige M07-Ausfallwarnung bleibt unverändert.

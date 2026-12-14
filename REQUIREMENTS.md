@@ -17,6 +17,7 @@ Stand: 11.12.2026. R6 ersetzt die aktiven R5-Anforderungen. R4/R5 bleiben techni
 - M04 ist verbindlich auf sieben logische LED-Kanäle festgelegt: 3× Rot für USB, Bluetooth und WLAN, 2× choH für Amber und Blau, 1× Num für Amber sowie 1× gemeinsame Pyramidenbeleuchtung. Widersprüchliche Altangaben sind überholt; RGB-Pyramidenbeleuchtung entfällt. SN74LVC595A bleibt als kostengünstige Lösung bevorzugt, ein Ausgang bleibt frei. Treiber, LED-Ausführung, OE/Reset, Strombegrenzung und Helligkeitsregelung bleiben technisch zu qualifizieren.
 
 ## NFC und Datenpyramide
+- NFC-Reichweite auf zuverlässiges Lesen, Schreiben und Verifizieren direkt auf der vorgesehenen Lesefläche aufgelegter Datensteine und Pyramiden einschließlich realer Gehäuseabstände, Metallteile und aller vier Pyramidenorientierungen auslegen. Keine zusätzliche Fernreichweite gefordert. Möglichst geringe ausreichende HF-Leistung mit Betriebsreserve; softwareseitige Leistungsregelung bevorzugt, nicht zwingend. Allgemeine Type-2-/Type-4-Funktion unverändert.
 
 - NFC muss NFC Forum Type 2 und Type 4 lesen/schreiben, NDEF verarbeiten, UID/Kapazität soweit verfügbar lesen, Rohdaten/Auth je Tag unterstützen und Schreibdaten verifizieren. ISO 14443-A allein ist kein Nachweis.
 - Bevorzugt wird ein fertig zugekauftes, austauschbares Modul. PN532, ST25R3916/3916B und PN7160 sind lediglich Untersuchungskandidaten; Type-4-Reader, ISO-DEP/APDU, NDEF-Bibliothek, Modulrevision und Verfügbarkeit müssen vor einer Auswahl nachgewiesen werden.

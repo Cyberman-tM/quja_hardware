@@ -238,3 +238,9 @@ Review-Statusdatei.
 - Datum: 2026-12-14; Status: **Bestätigt als Planungsbasis**. Drei statt zwei unabhängig nutzbare microSD-Steckplätze in passiver Pyramide; Motivation klingonische Dreizahl. Gemeinsamer SPI mit CS3, neun logische Docknetze; bei bisherigem Rotationskonzept 36 Außenpositionen. Mechanik, freier GPIO, Signalqualität und Kontaktbelastbarkeit offen. Keine RAID-Erweiterung beschlossen.
 - Kondensatorpuffer in der Tastatur für mehrere Verbraucher vorsehen, bevorzugt mehrere räumlich verteilte kleinere Bauteile. Lokale Abblockung und gemeinsame Energiereserve unterscheiden. Dimensionierung erst nach Lastprofilen, zulässigem Spannungsabfall, ESR, Regler-/Inrush-/Entladeprüfung. Kein Ersatz für Dauerleistung, M07 oder Dock-Abschaltung.
 - Vorläufig 200 mA zusätzliche SD-Spitzenreserve (600 mA für drei Karten), keine garantierte Kartengrenze. 2-A-Zentralziel bleibt; kein Einfluss auf Akku-only, da Pyramide dort aus bleibt. Keine Layout- oder Bauteilfreigabe.
+
+## D-R6-020 – Hardwaregesteuerte Entladung bei OFF
+
+- Datum: 2026-12-14; Status: **Bestätigt**. Restenergie der Puffer bei bewusstem Ausschalten über Widerstände in Wärme umwandeln, keine Abschalteffekte. Motivation: Servicezugang ohne verbleibende relevante Pufferladung, definierte Controllerabschaltung statt unkontrolliertem Betrieb bei absinkender Spannung.
+- Entladung unabhängig von Anwendungsfirmware; Quellen vom zu entladenden Netz trennen, Reset und Entladung sicher sequenzieren. Restspannung/Entladezeit, alle Pufferdomänen, Impulsbelastbarkeit und Rückspeisung qualifizieren. M07-Ausfallwarnung bei unbeabsichtigtem Quellenverlust bleibt; Entladung der separaten Reserve bei bewusstem OFF/Service prüfen.
+- OFF ersetzt nicht das Abziehen von USB und Akku vor Hardwarearbeiten. Geordnete Schreibbeendigung mit zeitlich begrenztem Abschaltkonzept prüfen; kein garantierter Datenerhalt bei abruptem Abschalten behauptet. Keine Bauteilfreigabe.

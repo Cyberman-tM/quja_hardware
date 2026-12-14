@@ -575,5 +575,13 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     proprietär), Pinout, integrierter/externer NTC-Option und lösbarer
     Halterung auswählen. Sichtbaren Warnhinweis und Wechselanleitung vorsehen.
     B3 und Kompatibilitätsprüfung auf notwendige Restfunktionen reduzieren,
-    erst nach nachgewiesener Sicherheit. Recovery-Isolation separat prüfen.
+    erst nach nachgewiesener Sicherheit. Recovery gemäß D-R6-018 prüfen.
     Standardmodule neu bewerten; keine Freigabe, keine Schaltplanänderung.
+
+58. M05 Recovery – 14.12.2026, D-R6-018:
+    USB hardwareseitig zwingend, Recovery akkuunabhängig statt akkuisoliert.
+    Start ohne Pack bzw. mit leerem/PCM-abgeschaltetem Pack, USB-Default,
+    Reset/Boot, USB-Verlust bei aktivem Akku und stabile Versorgung bei
+    reduzierter Last nachweisen. Akku darf laden/supplementieren, soweit
+    zulässig. Keine separate BAT-Trennung allein für Recovery; anderweitig
+    notwendige Schutzfunktionen bleiben. Alte Entwürfe unverändert.

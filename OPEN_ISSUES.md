@@ -634,13 +634,15 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Gesamtkosten, Restkapazität, Rückspeisung und Abschaltkoordination prüfen.
     2-A-Zentralziel und Supplement unverändert. Keine Freigabe.
 
-64. Softwareseitige Komponentenverwaltung – Vorschlag zur Bestätigung:
-    Audio-Shutdown bereits gefordert; Webinterface-Bedienung für Audio
-    (global, Töne, Sprache) und NFC (RF aus/Low-Power) ausdrücklich prüfen.
+64. Softwareseitige Komponentenverwaltung – D-R6-024, bestätigt:
+    Audio (global, Töne, Sprache) und NFC (RF aus/Low-Power) über beide
+    Zugänge Webinterface und USB-Laufwerk konfigurierbar; gemeinsame
+    Firmware-Logik einschließlich bedingter Ladepriorität D-R6-023.
     Physische WLAN-/BLE-Bedienung und Wiederaktivierung erhalten; Web-Abschaltung
     von WLAN mit Hinweis auf Verbindungsverlust als Option untersuchen.
     Dock-Anwesenheitsfreigabe und unabhängige M07-Warnung nicht umgehen.
     NFC-Abschaltung auf Pyramidenidentifikation und sichere SD-Freigabe
     abstimmen; keine unbekannte Konfiguration erraten. UI-Persistenz und
-    Priorität physischer/Software-Bedienung offen. Keine neue verbindliche
-    Funktionsanforderung ohne Nutzerbestätigung.
+    Priorität physischer/Software-Bedienung, Konfigurationsformat,
+    Validierung, Übernahmezeitpunkt und gleichzeitige Änderungen offen.
+    Keine Implementierungsfreigabe.

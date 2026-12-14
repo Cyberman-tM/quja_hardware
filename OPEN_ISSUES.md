@@ -489,6 +489,17 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     kein PCB-Layout, keine Simulation, keine Lithium-Fehltests und keine
     Freigabe.
 
+49. M05 gezielte Validierung und Umsetzung der Claude-Blöcke B1–B8 14.12.2026:
+    Die Claude-Vereinfachung wurde gegen MAX77787-/EV-Kit-, TPS3840-,
+    SN74LVC1G74- und INA219-Herstellerdaten eingegrenzt. B2/B7/B8 und
+    belegbare Teile von B5/B6 sind im aktiven Schaltplan/NETLIST nachgezogen;
+    U1/U3/U6/U7/U8, Q2/Q3–Q6 und die NTC-/Pack-/Reset-Gegenstellen wurden
+    nicht ohne Gleichwertigkeitsnachweis entfernt. L1 liegt mit 5,4-A-Isat
+    unter dem bisherigen 6-A-Arbeitskriterium und bleibt offen. U5 misst
+    USB/BAT/SYS, U11 3V3; Messqualifikation und M1–M15 bleiben offen. Keine
+    REQUIREMENTS-/DECISIONS-Änderung, keine Freigabe, Bestellung, Simulation,
+    Firmware oder Lithium-Fehltests.
+
 48. M05 AP5 Integration, Vervollständigung und Kosten 14.12.2026:
     Der tatsächliche KiCad-Arbeitsstand wurde um U9 TPS3840DL26DBVR, U10
     SN74LVC1G74DCUR, SW1, R8/R9/C13 und U11 INA219BIDR ergänzt. Exportstand:

@@ -20,8 +20,8 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 | Q2 | bidirektionaler Verpol-/Packschutz, MPN TBD | Schutzblock ausdrücklich offen |
 | J3 | NTC-Stecker, MPN TBD | externer 10-kΩ-NTC im Träger plus Rückleiter |
 | U6 | Hardware-THM-/CHGENB-Fenster, MPN TBD | fail-safe Ladesperre, zweiter NTC offen |
-| L1 | 0.47 µH, `I_SAT ≥ 6 A` TBD | U4-Induktivität |
-| L2 | 0.47 µH, `I_SAT ≥ 6 A` TBD | MAX77787-Induktivität |
+| L1 | Coilcraft XFL4015-471ME, 0.47 µH, Isat 5.4 A | U4-Arbeitskandidat; unter bisherigem 6-A-Kriterium, Freigabe offen |
+| L2 | Cyntec HTGH25201T-R47MSR-68, 0.47 µH, Isat 6.6 A | MAX77787-Arbeitskandidat; Hersteller-/Layoutprüfung offen |
 | RFB1/RFB2 | 511 kΩ / 91 kΩ, 1 % | U4 nominal 3.31 V nach TI Table 10-5 |
 | R_NTC_BIAS | 10 kΩ, Kennlinie/Toleranz TBD | PVL → THM/NTC-Sense |
 | R_IFAST | 24.9 kΩ DNP/TBD | Pack-/Ladestrom erst qualifizieren |
@@ -36,7 +36,7 @@ Arbeitskandidaten; `TBD` bedeutet ausdrücklich nicht qualifiziert.
 | U10 | SN74LVC1G74DCUR | ON/OFF/RECOVERY-Hardware-Latch, `PWR_PRE_N`/`PWR_CLR_N`/`3V3_EN` |
 | SW1 | SK-23D07 DPDT ON-OFF-ON | getrennte A/B-Steuersignale, Laststrom nicht über Schalter |
 | R8/R9/C13 | 100 kΩ / 100 kΩ / 100 nF | PWR_PRE/PWR_CLR-Pulls und Setzimpuls-Arbeitswerte |
-| U11 | INA219BIDR | vierte Messstelle SYS/SYS_SENSE; U5 bleibt USB/BAT/3V3 |
+| U11 | INA219BIDR | vierte Messstelle 3V3/3V3_LOAD_SENSE+; U5 bleibt USB/BAT/SYS |
 
 ## Netze
 
@@ -83,9 +83,9 @@ U4.VOUT(6) -> RSH3 -> 3V3; U4.FB(4) <- RFB1/RFB2; U4.PG(5) -> 3V3_PG
 
 U5.IN1+/IN1- -> USB_IN_PROTECTED / USB_SENSE_AFTER_SHUNT (positive from source to load)
 U5.IN2+/IN2- -> BAT_SHUNT_PACK+ / BAT_SENSE_SYS (working sign convention; polarity TBD)
-U5.IN3+/IN3- -> 3V3 / 3V3_LOAD_SENSE+ (load-side sense; exact placement TBD)
+U5.IN3+/IN3- -> SYS / SYS_SENSE (system-bus sense; exact shunt placement TBD)
 U5.SDA/SCL -> M01_I2C; U5.VS -> 3V3; U5.GND -> GND
-U11.IN+/IN- -> SYS / SYS_SENSE; U11.SDA/SCL -> M01_I2C; U11.VS -> 3V3;
+U11.IN+/IN- -> 3V3 / 3V3_LOAD_SENSE+; U11.SDA/SCL -> M01_I2C; U11.VS -> 3V3;
 U11.GND -> GND; U11-Shuntwert, Adresse, ALERT und Kelvinführung TBD
 ```
 
@@ -108,11 +108,31 @@ Die AP4-Steuerlogik ist als verbindliche Arbeits-Netzdefinition ergänzt:
 U9/U10/SW1/U11 sind im tatsächlichen KiCad-Schema als Arbeits-/Review-
 Symbole vorhanden; `M05-netlist.xml`, `M05-ERC.json` und die PDF wurden mit
 KiCad 10.0.8 neu erzeugt. Der Export enthält 45 Bauteile, 82 Netze und 330
-Pins. ERC meldet 87 nicht unterdrückte Verstöße; 41 isolated-pin-label,
+Pins. ERC meldet 86 nicht unterdrückte Verstöße; 41 isolated-pin-label,
 25 unconnected-wire-endpoint, 7 off-grid, 5 Symbolprobleme, 3
-Symbolabweichungen, 3 nicht versorgte Power-Pins, 2 nicht verbundene Pins
-und 1 dangling label. Diese Befunde bleiben bis zur echten Gegenstellen- und
+Symbolabweichungen, 3 nicht versorgte Power-Pins und 2 nicht verbundene Pins.
+Diese Befunde bleiben bis zur echten Gegenstellen- und
 Herstellerprüfung offen.
+
+## Claude-B1–B8: gezielte Validierung und Umsetzung
+
+| Block | Ergebnis im aktiven Entwurf | Status |
+|---|---|---|
+| B1 USB/Suspend | MAX77787-integrierte CC/BC1.2/AICL-Funktionen als Prüfbasis dokumentiert; U1/U3/U7/U8 bleiben bis M1–M6 und USB-Konformitätsprüfung sichtbar. `CHGENB`/`STBY` werden nicht durch Firmware als Sicherheitsnachweis ersetzt. | teilweise umgesetzt, Messpunkte M1/M3/M4/M5/M6 offen |
+| B2 MAX77787 | Ballgruppen bleiben vollständig sichtbar; `ENBST` low, `STAT` Beobachtung, `INLIM`/`VSET`/`IFAST` nicht blind bestückt. L2 ist als 6,6-A-Kandidat konkretisiert. | umgesetzt als Arbeitsbeschaltung, WLP/MPN/Packgrenzen offen |
+| B3 Akkupfad | Q2/F1 bleiben als Schutzblock sichtbar; kein einzelner FET und keine Sicherung wird als bidirektionale Isolation behauptet. | blockiert: Q2/Q3–Q6, SOA, VGS, PCM/Stecker und M9/M13 offen |
+| B4 Temperatur | MAX-interner THM-Pfad bleibt aktiv; NTC-B/TLV7032-/THM-Kette wird nicht ohne Datenblatt- und Toleranznachweis freigegeben. | blockiert, M11/E4/E5 offen |
+| B5 UVLO/Latch | U9/U10 bleiben als SYS-UVLO/Latch real im Schema; Pack-Domänen-Latch und echte Akkuabschaltung sind nicht vorgetäuscht. | teilweise umgesetzt; Pack-UV, Power-up und M10/M15 offen |
+| B6 ON/OFF/RECOVERY | SW1, getrennte Steuerlabels, `3V3_EN` und Reset-Schnittstelle sind real im Schema; GPIO0/CHIP_PU, PG-Sink und kontaktloses OFF bleiben TBD. | teilweise umgesetzt, M12 offen |
+| B7 3V3 | U4 bleibt TPS63802DLAR; L1 ist XFL4015-471ME als 5,4-A-Kandidat und damit ausdrücklich unter dem bisherigen 6-A-Kriterium dokumentiert. | Arbeitskandidat, Thermik/2-A-Reserve/M8 offen |
+| B8 Messung | U5: USB/BAT/SYS; U11 INA219BIDR: 3V3-Last. INA219-ALERT wird nicht verwendet; Adresse, Shunt, Kelvin und Back-Power bleiben offen. | umgesetzt als Messarchitektur, Qualifikation offen |
+
+Die MAX77787-Datenblattprüfung bestätigt integrierte USB-C-CC-, BC1.2-,
+AICL-, PowerPath- und True-Disconnect-Funktionen, aber nicht automatisch die
+projektspezifischen Zustände bei CHGENB/STBY, offenen DP/DN, Packwechsel oder
+Suspend. Der [MAX77787-Originaldatensatz](https://www.analog.com/media/en/technical-documentation/data-sheets/max77787.pdf)
+und das [EV-Kit-Dokument](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX77787HEVKIT-MAX77787JEVKIT.pdf)
+bleiben deshalb Prüfgrundlage, kein Freigabenachweis.
 
 Der KiCad-Teilschaltplan enthält im AP3-Export 38 Bauteile, 65 exportierte
 Netze und 157 verbundene Pins. Die `TBD`-/Fehler-/NC-Netze bleiben sichtbar; die beiden
@@ -121,10 +141,10 @@ pauschalen No-Connect-Marker. `M05-netlist.xml` ist der unveränderte KiCad-
   Netzlistenexport. Der AP3-ERC meldete 0 Fehler und 39 nicht unterdrückte
 Warnungen/Verstöße
 „Label connected to only one pin“ für externe/TBD-Schnittstellen; es wurden
-keine ERC-Fehler unterdrückt. Die AP4-Komponenten sind im lokalen KiCad-Schema
-noch nicht erzeugt, weil in dieser Umgebung kein KiCad-CLI verfügbar ist; ein
-neuer ERC/XML/PDF-Nachweis steht daher noch aus. Die Warnungen sind bis zur Festlegung der
-jeweiligen Gegenstelle erwartbar und kein Freigabenachweis.
+keine ERC-Fehler unterdrückt. Der aktuelle AP4/AP5-Export ist erzeugt; die
+zusätzlichen AP4-/B1–B8-Gegenstellen erhöhen den offenen Reviewumfang. Die
+Warnungen sind bis zur Festlegung der jeweiligen Gegenstelle erwartbar und
+kein Freigabenachweis.
 
 ## Default states
 

@@ -40,7 +40,7 @@ Arbeits-BOM für AP4, Preisstatus bei 10 Stück:
 | Ref. | Arbeitsbauteil | Wert/Funktion | Preisstatus |
 |---|---|---|---|
 | U4 | TPS63802DLAR | 3,3-V-Buck-Boost | bestehende MPN; 10er-Preis offen |
-| L_U4 | Coilcraft XFL4015-471ME | 0,47 µH, Isat 5,4 A, DCR 7,6 mOhm | Preis offen |
+| L_U4 | Coilcraft XFL4015-471ME | 0,47 µH, Isat 5,4 A, DCR 7,6 mOhm; liegt unter dem bisherigen 6-A-Arbeitskriterium | Freigabe offen |
 | C_IN | Murata GRM188R60J106ME84 | 10 µF, 6,3 V, X5R, 0603; DC-Bias prüfen | Preis offen |
 | C_OUT | Murata GRM188R60J226MEA0 | 22 µF, 6,3 V, X5R, 0603; DC-Bias prüfen | Preis offen |
 | U9 | TPS3840DL26DBVR | SYS-UVLO, 2,6-V-Kandidat, Open-Drain active-low | Preis offen; Pin-/Delayprüfung offen |

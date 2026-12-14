@@ -88,3 +88,15 @@ zurückgestellt. Variante B mit MAX77787HEWX+ ist als plausiblere Arbeitsbasis
 dokumentiert, aber wegen 500-mA-Default/SDP, `INLIM`-Geltungsbereich,
 Suspend-/AICL-/UVLO-/D+/D−-/VBUS_DET-/NTC-/Back-Power-Nachweisen blockiert.
 Der bestehende KiCad-Entwurf wurde in AP2a nicht geändert.
+
+## Claude-B1–B8 – gezielte Bearbeitung 14.12.2026
+
+Der unabhängige Architekturvorschlag unter
+`reviews/M05-ARCHITEKTUR-VEREINFACHUNG-CLAUDE-R6.md` bleibt ein
+unveränderter Lösungsvorschlag und wurde nicht als Nutzerentscheidung
+übernommen. B2/B7/B8 sowie belegbare Teile von B5/B6 wurden als
+Arbeitsänderungen im KiCad-Entwurf und in `NETLIST.md` umgesetzt. B1, B3,
+B4 und die Pack-Domäne B5 bleiben wegen fehlender Zustands-, SOA-, NTC- und
+Packnachweise offen. U1/U3/U6/U7/U8 und Q2 wurden nicht ohne
+Gleichwertigkeitsnachweis entfernt. Der Status bleibt **Noch nicht bewertet /
+BLOCKIERT**, nicht akzeptiert und nicht freigegeben.

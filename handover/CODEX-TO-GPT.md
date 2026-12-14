@@ -81,12 +81,28 @@
 - Tatsächlicher KiCad-Arbeitsstand ergänzt U9 `TPS3840DL26DBVR`, U10
   `SN74LVC1G74DCUR`, SW1 `SK-23D07`, R8/R9/C13 und U11 `INA219BIDR`.
 - KiCad 10.0.8 erzeugte neue PDF/Netzliste/ERC-Artefakte: 45 Bauteile,
-  82 Netze, 330 Pins, 87 nicht unterdrückte ERC-Verstöße. Die offenen
+  82 Netze, 330 Pins, 86 nicht unterdrückte ERC-Verstöße. Die offenen
   Verstöße sind kategorisiert und nicht durch `no_connect` beruhigt.
 - Vier getrennte Messstellen sind als USB, SYS, 3V3-Last und Batteriepfad
   dokumentiert; U11 ist kein Sicherheitsabschalter. AP3-Restschaltungen,
   Packisolation, MPN-/Herstellerprüfung und physische Messungen bleiben offen.
 - `BOM-KOSTEN-R6.md` führt eine nicht vollständige AP5-Teiluntergrenze von
-  ca. $2,42 aus vier belegten Preisindikatoren; fehlende Kosten bleiben offen.
+  ca. $2,46 aus vier belegten Preisindikatoren; fehlende Kosten bleiben offen.
 - Status bleibt BLOCKIERT; keine REQUIREMENTS-/DECISIONS-Änderung, kein PCB,
   keine Bestellung, keine Simulation, Firmware oder Lithium-Fehltests.
+
+## M05 – Claude-Blöcke B1–B8 – 14.12.2026
+
+- Validierungsbericht: `M05-CLAUDE-B1-B8-VALIDIERUNG-R6.md`; der Claude-
+  Originalbericht bleibt unverändert.
+- B2/B7/B8 und belegbare B5/B6-Teile umgesetzt: MAX77787-Arbeitsdefaults,
+  L2-6,6-A-Kandidat, U9/U10/SW1 sowie U5 USB/BAT/SYS und U11 INA219BIDR für
+  3V3-Last. L1 XFL4015-471ME mit 5,4-A-Isat unterschreitet das bisherige
+  6-A-Kriterium und bleibt ausdrücklich offen.
+- B1, B3, B4 und Pack-Domäne B5 nicht unzulässig vereinfacht; U1/U3/U6/U7/U8
+  und der Q2-/NTC-/Packschutz bleiben bis Gleichwertigkeitsnachweis sichtbar.
+- Prüfplan um M1–M15 ergänzt; ERC nach KiCad 10.0.8: 45 Bauteile, 82 Netze,
+  330 Pins, 86 nicht unterdrückte Verstöße. Keine Messung/Freigabe behauptet.
+- `OPEN_ISSUES.md` Punkt 49 ergänzt; REQUIREMENTS.md und DECISIONS.md
+  unverändert. Keine Bestellung, Simulation, Firmware, Lithium-Fehltests,
+  PCB- oder Fertigungsfreigabe.

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\chris\\Documents\\ChatGPT\\quja_hardware\\m05-akku-powerpath-entwurf\\M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch")
-		(date "2026-12-14T03:49:24")
+		(date "2026-12-14T04:42:28")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -914,7 +914,7 @@
 		)
 		(comp
 			(ref "L1")
-			(value "L_U4 0.47 uH, ISAT >= 6 A TBD")
+			(value "L_U4 0.47 uH, Coilcraft XFL4015-471ME, ISAT 5.4 A < 6 A criterion")
 			(fields
 				(field
 					(name "Footprint")
@@ -960,7 +960,7 @@
 		)
 		(comp
 			(ref "L2")
-			(value "L_U2 0.47 uH, ISAT >= 6 A TBD")
+			(value "L_U2 0.47 uH, Cyntec HTGH25201T-R47MSR-68, ISAT 6.6 A candidate")
 			(fields
 				(field
 					(name "Footprint")
@@ -1104,7 +1104,7 @@
 		)
 		(comp
 			(ref "R2")
-			(value "R_IFAST 24.9 kOhm DNP/TBD")
+			(value "R_IFAST DNP / MAX77787 default until pack limit is proven")
 			(fields
 				(field
 					(name "Footprint")
@@ -4587,7 +4587,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "53")
 			(name "/SYS_UVLO_N")
 			(class "Default")
 			(node
@@ -4598,7 +4598,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "54")
 			(name "/THM_NODE")
 			(class "Default")
 			(node
@@ -4615,7 +4615,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "55")
 			(name "/U1_NC10_TBD")
 			(class "Default")
 			(node
@@ -4626,7 +4626,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "56")
 			(name "/U2_BYP")
 			(class "Default")
 			(node
@@ -4649,7 +4649,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "57")
 			(name "/U2_INLIM_TBD")
 			(class "Default")
 			(node
@@ -4660,7 +4660,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "58")
 			(name "/U2_VDD")
 			(class "Default")
 			(node
@@ -4677,7 +4677,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "59")
 			(name "/U2_VSET_3V6_TBD")
 			(class "Default")
 			(node
@@ -4688,7 +4688,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "60")
 			(name "/USB_CC1")
 			(class "Default")
 			(node
@@ -4717,7 +4717,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "61")
 			(name "/USB_CC2")
 			(class "Default")
 			(node
@@ -4740,7 +4740,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "62")
 			(name "/USB_CC_1P5A_TBD")
 			(class "Default")
 			(node
@@ -4757,7 +4757,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "63")
 			(name "/USB_CC_3A_TBD")
 			(class "Default")
 			(node
@@ -4774,7 +4774,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "64")
 			(name "/USB_CONFIGURED_TBD")
 			(class "Default")
 			(node
@@ -4785,7 +4785,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "65")
 			(name "/USB_CT_TBD")
 			(class "Default")
 			(node
@@ -4796,7 +4796,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "66")
 			(name "/USB_D+_RAW")
 			(class "Default")
 			(node
@@ -4813,7 +4813,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "67")
 			(name "/USB_D-_RAW")
 			(class "Default")
 			(node
@@ -4830,7 +4830,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "68")
 			(name "/USB_DN_CHG")
 			(class "Default")
 			(node
@@ -4841,7 +4841,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "69")
 			(name "/USB_DP_CHG")
 			(class "Default")
 			(node
@@ -4852,7 +4852,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "70")
 			(name "/USB_DVDT_TBD")
 			(class "Default")
 			(node
@@ -4863,7 +4863,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "71")
 			(name "/USB_FAULT_TBD")
 			(class "Default")
 			(node
@@ -4874,7 +4874,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "72")
 			(name "/USB_ILIM_DEFAULT_TBD")
 			(class "Default")
 			(node
@@ -4891,7 +4891,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "73")
 			(name "/USB_IN_PROTECTED")
 			(class "Default")
 			(node
@@ -4914,7 +4914,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "74")
 			(name "/USB_PG_TBD")
 			(class "Default")
 			(node
@@ -4925,7 +4925,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "75")
 			(name "/USB_RUN_PERMIT_TBD")
 			(class "Default")
 			(node
@@ -4942,7 +4942,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "76")
 			(name "/USB_SENSE_AFTER_SHUNT")
 			(class "Default")
 			(node
@@ -4977,7 +4977,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "77")
 			(name "/USB_SHIELD_TBD")
 			(class "Default")
 			(node
@@ -4988,7 +4988,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "78")
 			(name "/USB_SUSPEND_SAFE")
 			(class "Default")
 			(node
@@ -4999,7 +4999,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "79")
 			(name "/USB_SUSPEND_TBD")
 			(class "Default")
 			(node
@@ -5010,7 +5010,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "80")
 			(name "/USB_VBUS_RAW")
 			(class "Default")
 			(node
@@ -5051,7 +5051,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "81")
 			(name "unconnected-(U11-IN+-Pad1)")
 			(class "Default")
 			(node
@@ -5062,7 +5062,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "82")
 			(name "unconnected-(U11-IN--Pad2)")
 			(class "Default")
 			(node

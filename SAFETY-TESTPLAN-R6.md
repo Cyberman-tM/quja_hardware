@@ -39,6 +39,29 @@ Diese Ergänzungen prüfen die neue Arbeitsvariante; sie sind keine Freigabe:
 | Integrations-ERC | jede neue U9/U10/SW1/U11-Gegenstelle und alle 87 aktuellen Kategorien | Warnungen werden ursächlich behoben oder mit konkretem Grund offen geführt; keine pauschale Unterdrückung |
 | Kostenabgleich | MPN, Menge, 10er-Preis, Versand/Steuer/Bestückung, Pack und Träger | Teiluntergrenze und fehlende Positionen getrennt; kein fehlender Preis als 0 EUR |
 
+## M05-Nachweise M1–M15 aus der B1–B8-Validierung
+
+| ID | Nachweis | Abhängiger Block |
+|---|---|---|
+| M1 | Q_BAT bei CHGENB=1 mit/ohne CHGIN; Supplement bei CHGENB=0 | B1 |
+| M2 | THM unter V_CHGR_EN: DC/DC-/Supplement-Verhalten | B1/B4 |
+| M3 | CC Default/1,5 A/3 A bei offenen DP/DN, A-zu-C, DCP, Powerbank | B1 |
+| M4 | CHGIN-Aufnahme vor Konfiguration, konfiguriert und Suspend | B1 |
+| M5 | Einschaltstrom beim Einstecken mit realem BYP/C_SYS | B1/B2 |
+| M6 | AICL bei 4,4 V VBUS und Kabelabfall | B1 |
+| M7 | Lastsprung 0,25→2 A und USB-Abzug bei mehreren USB-Stufen | B1/B7 |
+| M8 | TPS63802-Thermik bei 2 A, VIN 2,8/3,6 V | B7 |
+| M9 | Q2-Verpolung, Packwechsel unter USB, PCM-Einschaltstrom, Abschaltzeit | B3 |
+| M10 | UV-Latch-Schwelle unter Last, kein Wiederanlauf, OFF→ON, VBUS-Freigabe | B5 |
+| M11 | NTC-A/B normal/offen/kurz und Komparatorschwelle | B4 |
+| M12 | ON→OFF→RECOVERY, CHIP_PU-LOW-Zeit, GPIO0-Strap | B6 |
+| M13 | Packpfadabfall und Erwärmung bei 2,5/3,15 A | B3/B7 |
+| M14 | Ladesicherheitstimer an 500-mA-Quelle und großer Packkapazität | B1/B2 |
+| M15 | Ruhestrom ON, OFF und nach UV-Abschaltung | B3/B5/B6 |
+
+Alle M1–M15 sind offene Prüfaufgaben; keine reale Lithium-Fehlbestückung und
+keine Messung wurde in diesem Arbeitspaket behauptet.
+
 | Prüfbereich | Testfälle | Bestehensbedingung |
 |---|---|---|
 | Scan-MCU | Reset, Boot, alle 14 Spalten/5 Reihen, mehrere Tasten, Busverlust | keine Gegentreiber/Fehlscans; veraltete Zustände verworfen, all keys released |

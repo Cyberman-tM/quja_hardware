@@ -14,21 +14,21 @@ Im tatsächlichen `M05-AKKU-POWERPATH-ENTWURF-R6.kicad_sch` ergänzt:
   `PWR_CLR_N` und `3V3_EN`;
 - SW1 `SK-23D07 DPDT ON-OFF-ON` mit getrennten A/B-Steuersignalen;
 - R8/R9 100 kOhm und C13 100 nF für Pull-/Setzimpuls-Arbeitswerte;
-- U11 `INA219BIDR` als vierte getrennte Strommessstelle für SYS, neben
+- U11 `INA219BIDR` als vierte getrennte Strommessstelle für 3V3-Last, neben
   U5-Kanälen für USB, Batterie und 3V3-Last.
 
 Die Vierkanal-Messarchitektur ist damit sichtbar: `USB_IN_PROTECTED`,
-`BAT_SHUNT_PACK+`, `3V3_LOAD_SENSE+` und `SYS/SYS_SENSE`. U11 verwendet
-`M01_I2C`; Adresse, Shuntwert, Kelvinführung und ALERT bleiben zu qualifizieren.
+`BAT_SHUNT_PACK+`, `SYS/SYS_SENSE` und `3V3_LOAD_SENSE+`. U11 verwendet
+`M01_I2C`; Adresse, Shuntwert, Kelvinführung und Back-Power bleiben zu qualifizieren.
 Der zusätzliche Monitor ist keine Sicherheitsabschaltung.
 
 KiCad 10.0.8 wurde über
 `C:\Program Files\KiCad\10.0\bin\kicad-cli.exe` ausgeführt. Der Exportstand
-beträgt 45 Bauteile, 82 Netze und 330 Pins. ERC: 87 nicht unterdrückte
+beträgt 45 Bauteile, 82 Netze und 330 Pins. ERC: 86 nicht unterdrückte
 Verstöße, kategorisiert als 41 `isolated_pin_label`, 25
 `unconnected_wire_endpoint`, 7 `endpoint_off_grid`, 5
 `lib_symbol_issues`, 3 `lib_symbol_mismatch`, 3 `power_pin_not_driven`,
-2 `pin_not_connected` und 1 `label_dangling`. Gegenüber AP3 (39) sind die
+2 `pin_not_connected`. Gegenüber AP3 (39) sind die
 zusätzlichen AP4/AP5-Arbeitssymbole und ihre noch offenen Gegenstellen
 sichtbar; kein `no_connect`-Pauschalmarker und keine ERC-Unterdrückung wurde
 hinzugefügt.
@@ -52,7 +52,7 @@ Bestückung oder PCB-Anteil.
 | U2/Q2/F1/J2/J3/U6 | AP3-Sicherheits-/Packpfad | — | offen | Pack, WLP, FET, NTC und Schutz nicht als 0 angesetzt |
 
 Die rechnerische Teiluntergrenze der vier belegten Preisindikatoren liegt bei
-ca. **$2,42** pro Gerät, ist aber keine vollständige M05-BOM. MAX77787,
+ca. **$2,46** pro Gerät, ist aber keine vollständige M05-BOM. MAX77787,
 Akku/Träger, Q2-Back-to-back-FET, Sicherung, NTC, USB-Schutz, Mess-Shunts,
 Induktivität, Passivteile, Schalter, PCB/Bestückung, Versand und Steuer sind
 nicht vollständig bepreist. Die 75-EUR-Anforderung bleibt daher offen; der
@@ -72,7 +72,7 @@ Teiluntergrenze versteckt.
    den M01-Anschluss nachgezogen werden.
 4. U11-Shunt, INA219-Gleichtakt-/Messbereich, I²C-Adresse, kleine Ströme und
    Versorgung bei OFF/Suspend sind offen.
-5. Die 87 ERC-Verstöße sind zu klassifizieren und schrittweise zu bereinigen;
+5. Die 86 ERC-Verstöße sind zu klassifizieren und schrittweise zu bereinigen;
    ein niedriger ERC-Zähler wäre erst nach korrekter Gegenstellen- und
    Symbolprüfung aussagekräftig.
 

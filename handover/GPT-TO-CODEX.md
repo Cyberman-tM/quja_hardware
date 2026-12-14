@@ -125,3 +125,20 @@ A1/pcb-toolchain unverändert. Keine Layoutentwicklung.
   aktualisieren. REQUIREMENTS/DECISIONS unverändert. Keine Freigabe,
   Bestellung, EVK-Beschaffung, Firmware, Simulation oder reale
   Lithium-Fehlertests. Status BLOCKIERT. Commit/Push und STOP.
+
+## Bearbeitungsstand B1–B8 – 14.12.2026
+
+Die gezielte Validierung ist in `M05-CLAUDE-B1-B8-VALIDIERUNG-R6.md`
+dokumentiert. B2, B7, B8 sowie belegbare Teile von B5/B6 wurden im aktiven
+KiCad-/NETLIST-Stand nachgezogen. U5 misst USB/BAT/SYS, U11 INA219BIDR die
+3V3-Last; der L1-Kandidat XFL4015-471ME mit 5,4 A Isat liegt ausdrücklich
+unter dem bisherigen 6-A-Arbeitskriterium. B1, B3, B4 sowie die Pack-Domäne
+von B5 bleiben wegen fehlender Zustands-, SOA-, NTC- und Packnachweise offen.
+
+KiCad 10.0.8 wurde erneut ausgeführt: 45 Bauteile, 82 Netze, 330 Pins,
+86 nicht unterdrückte ERC-Verstöße. `SAFETY-TESTPLAN-R6.md` führt M1–M15
+als offene Nachweise. `OPEN_ISSUES.md` Punkt 49, `NETLIST.md`,
+`M05-INTEGRATION-KOSTEN-R6.md` und `CODEX-TO-GPT.md` sind aktualisiert.
+REQUIREMENTS.md und DECISIONS.md wurden nicht inhaltlich geändert. Status
+bleibt BLOCKIERT; keine Vereinfachung wurde ohne Gleichwertigkeitsnachweis
+freigegeben.

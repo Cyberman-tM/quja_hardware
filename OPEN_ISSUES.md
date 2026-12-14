@@ -609,3 +609,10 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Wiederverbindung, 15 dBm, BLE-Koexistenz, Audio) neu bestimmen. Pack- und
     PowerPath-Grenzen, Laufzeit, Puffer und Lastabwurf qualifizieren. NFC und
     Pyramide bleiben aus; Recovery unverändert. Keine Freigabe.
+
+62. NFC und Pyramide am Akku – D-R6-022:
+    NFC zugelassen, Pyramide Untersuchungsziel. Frühere Ausschlüsse in
+    Punkten 53/61 und historischen Lastbudgets entsprechend überholt.
+    Gesamtlast, Pack-/PowerPath-Grenzen, Schreibabschluss bei niedriger
+    Restenergie, NFC-Bedarfsbetrieb und Versorgungstopologien prüfen.
+    Recovery weiterhin USB-zwingend als bewusste Handlung. Keine Freigabe.

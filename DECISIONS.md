@@ -249,3 +249,9 @@ Review-Statusdatei.
 
 - Datum: 2026-12-14; Status: **Bestätigt**. WLAN/Web neben BLE auch ohne USB verfügbar, über vorhandene Bedienelemente steuerbar; bisheriges WLAN-Verbot im Akkubetrieb aufgehoben. Motivation: wiederaufladbarer Pack, Wahl zwischen Funktionalität und Laufzeit.
 - 15 dBm Obergrenze bleibt; NFC und Pyramide weiterhin nur mit USB. Recovery unverändert USB-abhängig und ohne Funk. Akkupfad, Funk-Koexistenz, Lastspitzen, Laufzeit und geordnetes Lastmanagement neu qualifizieren. Keine neue Stromgrenze, kein konkreter Pack oder CPU-Takt festgelegt.
+
+## D-R6-022 – NFC und angestrebter Pyramidenbetrieb auch am Akku
+
+- Datum: 2026-12-14; NFC im Akkubetrieb zugelassen; Pyramidenbetrieb am Akku als Untersuchungsziel (Nutzer: eventuell), keine endgültige Freigabe. Bisherige pauschale USB-Bindung dieser Funktionen entsprechend überholt.
+- Recovery weiterhin zwingend USB, auch als bewusste physische Bedienhandlung bei sonst kabelloser Verwendung; D-R6-018 unverändert.
+- Gesamtlast, Pack-/PowerPath-Grenzen, Energiereserve für Schreibabschluss, Lastabwurf und Laufzeit neu bewerten. Rein USB-gespeiste Zusatzversorgung nicht mehr als alleinige Lösung für NFC geeignet; Pyramide ebenfalls bei entsprechender Freigabe. 2-A-Zentralziel unverändert; keine Architekturfreigabe.

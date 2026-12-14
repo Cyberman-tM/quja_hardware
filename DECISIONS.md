@@ -204,3 +204,9 @@ Review-Statusdatei.
 - Motivation: Nutzer befindet sich typischerweise maximal eine Armlänge von der Tastatur entfernt; unnötige Lautstärke und Leistungsaufnahme vermeiden.
 - Verständliche Sprache in etwa 1 m bleibt bestehendes Ziel. 1 W Ausgangsleistung ist nicht erforderlich festgelegt; Lautsprecher und Verstärkerbetrieb auf Verständlichkeit und niedrigen Verbrauch optimieren.
 - Referenzabstand (50 cm vorgeschlagen), Frequenzbewertung, zeitliche Bewertung, Gehäuse und maximaler Versorgungsstrom offen. Unabhängige M07-Ausfallwarnung bleibt unverändert.
+
+## D-R6-015 – WLAN-Sendeleistungsobergrenze
+
+- Datum: 2026-12-14; Status: **Bestätigt** (maximal 15 dBm konfigurierte HF-Sendeleistung).
+- Motivation: Strombedarf begrenzen, ohne die Reichweite durch eine 10-dBm-Obergrenze unnötig einzuschränken.
+- Niedrigere Sendeleistung bleibt zulässig. Reichweite, elektrische Spitzenströme und Wirksamkeit der Begrenzung in allen WLAN-Betriebszuständen sind zu prüfen. CPU-Takt und neues Systemstrombudget bleiben offen.

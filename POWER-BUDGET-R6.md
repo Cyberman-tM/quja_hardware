@@ -74,7 +74,7 @@ Dreiquellen-Addition sind historische Referenzen.
 
 | Betriebsfall | Zulässige Verbraucher / Arbeitswert | Vorläufige Leistungsrechnung | Nachweisgrenze |
 |---|---|---:|---|
-| Akku-only Grundbetrieb | BLE, Matrix, Status, Audio; WLAN/NFC/Pyramide aus | bisher ca. 0,25 A bei 3,3 V = 0,825 W; Packstrom parametrisch `Ipack = 3,3 V × Iload /(η × Vpack)` | tatsächliches BLE-/Audio-Profil, Pack-Minimalspannung und η messen |
+| Akku-only Grundbetrieb | BLE, Matrix, Status, Audio; Grundbetrieb ohne WLAN, NFC/Pyramide aus; WLAN optional gemäß D-R6-021 | bisher ca. 0,25 A bei 3,3 V = 0,825 W; Packstrom parametrisch `Ipack = 3,3 V × Iload /(η × Vpack)` | tatsächliches BLE-/Audio-Profil, Pack-Minimalspannung und η messen |
 | USB-only/USB-Budget | USB-Datenbetrieb; Ladeleistung nur aus verbleibender zulässiger USB-Leistung | `PUSB = 5 V × IUSB`; Vor-Enumeration/100 mA, konfigurierte Stufe und Suspend getrennt | keine pauschale 500-mA-/3-A-Freigabe; bMaxPower, Messung und Portverhalten prüfen |
 | Supplement | USB vor Akku, Akku ergänzt nur bei zulässigem SYS-/Packstrom | bei angenommener η=90 % benötigt 1 A bei 3,3 V etwa 0,73 A aus 5 V oder 1,22 A aus einem 3,0-V-Pack | PowerPath-Regelung, Lastsprung, USB-Verlust, Stromteilung und Thermik messen |
 | Zentralziel | 3,3 V / 2 A Dauer plus Transientenreserve bleibt bestehen | 6,6 W Last; bei η=90 % und 3,0 V Pack etwa 2,44 A Packstrom | keine Reduktion der 2-A-Anforderung; Pack-/PCM-/Kabel-/Steckergrenzen nachweisen |
@@ -102,3 +102,11 @@ unverändert ohne Pyramide. Verteilte Kondensatorpuffer in der Tastatur
 untersuchen, C = Delta-I * t / Delta-V als Idealrechnung; ESR, Toleranzen,
 Nachladung, Inrush, Reglerstabilität und sichere Abschaltung nachweisen.
 Keine Anrechnung als Dauerleistung; 3,3 V/2 A und unabhängiger M07-Puffer bleiben.
+
+## D-R6-021 – WLAN im Akkubetrieb
+
+WLAN/Web zusätzlich im reinen Akkubetrieb erlaubt, NFC/Pyramide weiterhin
+ aus. Bisheriger Arbeitswert 250 mA gilt nur als ungemessener Grundbetrieb
+ ohne WLAN, nicht als maximale Akku-only-Last. WLAN-Lastprofile bei maximal
+15 dBm einschließlich BLE-Koexistenz und Audio messen; Akkupfad und Laufzeit
+neu bewerten. CPU-Takt und Stromgrenzen bleiben offen, Zentralziel 2 A unverändert.

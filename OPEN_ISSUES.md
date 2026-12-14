@@ -120,15 +120,15 @@ ursprünglichen Pfaden. Die aktuelle M05-Arbeit ist in den Punkten 40–45 erfas
    Register-/Blockoperationen. Das neue unabhängige Projekt
    `nfc-test-rp2040/` ist angelegt und am 09.12.2026 lokal erfolgreich
    kompiliert; Upload und Hardwaretest mit realem Testtag stehen noch aus.
-9. Zwei direkt vom ESP32-S3 betriebene, liegende microSD-Karten mit gemeinsamem
-   SPI (CLK, MOSI, MISO, CS1, CS2) qualifizieren; keine Zusatzcontroller, USB-Leser, Sticks oder
+9. Drei direkt vom ESP32-S3 betriebene, liegende microSD-Karten mit gemeinsamem
+   SPI (CLK, MOSI, MISO, CS1, CS2, CS3) qualifizieren; keine Zusatzcontroller, USB-Leser, Sticks oder
    eMMC. JBOD/RAID1 bleiben spätere Optionen; unbekannte Karten nicht
    automatisch formatieren oder initialisieren.
 10. Acht Docknetze einschließlich der gemeinsamen LED-Steuerleitung, vier rotationssymmetrische Orientierungen, Eigengewicht,
     Federstreifen, Kontaktkörper, Leitkleber, Anwesenheitsschalter und
     hardwareseitige Freigabe qualifizieren; Magnet-/Metall-/NFC-Abstände,
     schräges Aufsetzen und sichere Entnahme einbeziehen.
-11. Neue Pyramidenhaube mit horizontalem Sockel, zwei liegenden Sockeln,
+11. Neue Pyramidenhaube mit horizontalem Sockel, drei liegenden Sockeln,
     vier optionalen Seiten-LEDs, Spitzen-LED, Geheimfach und vier
     Gewichtskammern als 3D-Druck-Prototyp prüfen. Senkrechte Tochterplatinen
     und eine zwingende UND-Verriegelung sind keine Vorzugsarchitektur.
@@ -585,3 +585,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     reduzierter Last nachweisen. Akku darf laden/supplementieren, soweit
     zulässig. Keine separate BAT-Trennung allein für Recovery; anderweitig
     notwendige Schutzfunktionen bleiben. Alte Entwürfe unverändert.
+
+59. Drei microSD-Steckplätze und Kondensatorpuffer – D-R6-019:
+    M09/M10/M11 auf CS3, neun Netze und 36 Außenpositionen aktualisieren;
+    GPIO, Sockel-/Entnahmefreiraum, Kontaktkraft/-strom, SPI und sichere
+    Karteninitialisierung qualifizieren. Lastprofile einschließlich interner
+    paralleler Schreibaktivität messen. Verteilte Puffer in Tastatur planen;
+    Kapazität/ESR, Inrush, Reglerstabilität, OFF/Recovery-Reset, Dock-Abschaltung
+    und Rückspeisung prüfen. 2 A unverändert, M07 unabhängig. Keine RAID-
+    Erweiterung, keine Implementierungsfreigabe.

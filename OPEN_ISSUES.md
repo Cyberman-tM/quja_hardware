@@ -553,3 +553,12 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
     Wirkungsgrad, Audio-Spitzen und sichere Lastbegrenzung nachweisen.
     Ladestrom separat aus konkreten Packdaten ableiten. Keine pauschale
     Ablehnung von Modulen mit kleinerem Akkustrom; keine Freigabe.
+
+54. M06 Audio-Leistungsoptimierung – 14.12.2026:
+    Nutzer legt 80 dB als Obergrenze der normalen Audioausgabe fest.
+    Referenzabstand (50 cm vorgeschlagen), Messbewertung und Lautsprecher-
+    empfindlichkeit im Gehäuse bestimmen; Verständlichkeit in etwa 1 m
+    erhalten. Ausgangsleistung 50–250 mW als Untersuchungsbereich, keine
+    zugesicherte Stromgrenze. Sprachspitzen, Verstärker-Ruhestrom und
+    Hardware-/Firmware-Lautstärkebegrenzung prüfen. M07 unverändert;
+    M05 2-A-Zentralziel und bisheriges Strombudget bis Nachweis unverändert.

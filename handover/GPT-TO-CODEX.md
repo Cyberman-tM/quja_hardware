@@ -264,3 +264,13 @@ bewusste physische Handlung. Gesamtlast und Topologien neu bewerten;
 frühere USB-only-Zusatzversorgung nicht als verbindlich ansehen.
 REQUIREMENTS und OPEN_ISSUES 62 maßgeblich; 2 A unverändert, kein neuer
 Implementierungsauftrag oder Schaltplanänderung.
+
+## M05 Diskussionsalternativen und Ladepriorität – D-R6-023
+
+Ein Akku/zwei Regler sowie zwei Packs/zwei PowerPaths/zwei Regler als
+Alternativen zur Standardmodulsuche dokumentiert. Bei Zwei-Akku-Lösung
+softwareseitig wählbare Ladepriorität als bestätigtes bedingtes
+Auswahlkriterium; Tastatur-Entladepriorität unabhängig. OPEN_ISSUES 63.
+Web-Komponentenverwaltung Audio/NFC und Bedienkonflikte als Vorschlag
+in OPEN_ISSUES 64; Dock-Sicherheit und M07 unverändert. Keine neue
+Architekturentscheidung, kein Implementierungsauftrag, A/B und 2 A unverändert.

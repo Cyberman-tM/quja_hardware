@@ -248,3 +248,10 @@ Restspannung prüfen; M07-Ausfallwarnung erhalten. OFF ersetzt nicht
 USB-/Akku-Abzug. Geordnete SD-Schreibbeendigung mit begrenzter Frist
 untersuchen. REQUIREMENTS und OPEN_ISSUES 60 maßgeblich; kein neuer
 Implementierungsauftrag oder Schaltplanänderung.
+
+## D-R6-021 – WLAN auch im Akkubetrieb
+
+Nutzer bestätigt WLAN/Web neben BLE auch ohne USB; NFC/Pyramide bleiben aus.
+15 dBm und Recovery unverändert. Akku-only-Lastbudget neu qualifizieren;
+250 mA bisher nur Grundbetrieb ohne WLAN. Keine neue Stromdimensionierung,
+kein Implementierungsauftrag, A/B unverändert. REQUIREMENTS und OPEN_ISSUES 61 maßgeblich.

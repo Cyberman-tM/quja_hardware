@@ -372,3 +372,12 @@ Abgegrenzter Machbarkeitsauftrag, kein neuer vollständiger M05-Schaltplan: Char
 - Pack/NTC, sichere Ladegrenzen bei Reset, Ladesperre, tatsächlicher Supplement Mode, SYS- und Pack-Dauer-/Spitzenströme, Steckverbinder/Leitungen und Thermik auf Modulebene prüfen. 6,6 W Last plus Verluste und Transientenreserve; bei 90% und 3,0 V beispielhaft 2,44 A vor weiteren Verlusten. IC-Ratings sind kein Platinen-Nachweis. Recovery ohne funktionsfähigen Pack zwingend, Funk/Zusatzlasten aus; M07 und OFF-Entladung erhalten.
 - Kurzer konkreter Anschluss-/Zustandsentwurf mit MPNs/Defaults, erforderlichen Zusatzteilen, Nachweisgrenzen und Kosten bei zehn Stück; Vergleich verbleibender Komplexität mit MAX77787 A/B. Fehlende Preise nicht null. Keine neue Gesamt-FMEA, keine parallele Entwicklung des Charger 30, keine Bestellung, keine realen Lithium-Fehlertests. Reglerauswahl nach diesem Paket; zwei 1-A-Regler und direkte SYS-Audio-Versorgung nur Hypothesen, keine Dimensionierungsfreigabe.
 - Ergebnis in einem kompakten M05-Fertigmodul-Machbarkeitsbericht, OPEN_ISSUES und CODEX-TO-GPT festhalten; Quellen und offene Messungen klar trennen. A/B, A1, Toolchain unverändert. Commit/Push auf main und STOP zur gemeinsamen Bewertung. Vorher aktuellen Remote-Stand und etwaige noch offene Dokumentationskonsolidierung abgleichen; keine fremden Änderungen überschreiben.
+
+### Codex-Bearbeitungsstatus – 15.12.2026
+
+Erledigt in `M05-FERTIGMODUL-MACHBARKEIT-R6.md`, `REQUIREMENTS.md`,
+`DECISIONS.md`, `OPEN_ISSUES.md` und `handover/CODEX-TO-GPT.md`.
+Charger 6/BQ25601 ist als Li-Ion-Arbeitskandidat eingeordnet, Charger
+30/MP2731 als Rückfallvergleich. Auswahl, Dimensionierung und Freigabe bleiben
+offen; A/B, A1, Toolchain und Schaltungen wurden nicht geändert. STOP zur
+gemeinsamen Bewertung.

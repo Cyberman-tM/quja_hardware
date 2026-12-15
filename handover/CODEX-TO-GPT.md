@@ -1,5 +1,33 @@
 # Codex → ChatGPT
 
+## M05 Fertigmodul – USB-Integration Machbarkeit – 15.12.2026
+
+Der neueste Auftrag wurde auf `origin/main` Stand `448e617` bearbeitet.
+Ergebnisbericht: `M05-FERTIGMODUL-MACHBARKEIT-R6.md`.
+
+- Charger 6 Click / BQ25601 ist der bevorzugte neue Li-Ion-
+  Machbarkeitskandidat. Herstellerdaten belegen 1S-Li-Ion/Li-Polymer,
+  I²C, 3-A-Ladung, NVDC-PowerPath, Supplement, Instant-on, TS, CE, QON,
+  IINDPM und Schutzfunktionen. Der Click-Schaltplan zeigt USB-C-Rd,
+  PSEL 500 mA/2,4 A, CE/QON/INT/I²C/TS und VBUS/VBAT/VSYS.
+- Der BQ25601 ist nicht als vollständige USB-C-Integration nachgewiesen:
+  MikroE beschreibt generische USB-Autoerkennung, TI weist für die exakte
+  BQ25601-Variante D+/D−-Erkennung mit „No“ aus; Default/Suspend, 100-mA-Ziel,
+  sichere Zustände ohne Firmware, Inrush, Rückstrom und Back-Power bleiben
+  offene Systemnachweise. 3,3 V/2 A, Packschutz, Recovery, OFF-Entladung
+  und M07 liegen außerhalb des Click-Moduls.
+- Charger 30 Click / MP2731 ist nur Rückfall-/Vergleichskandidat. MPS nennt
+  1S, 4,5 A, NVDC, I²C/Standalone, D+/D−-Erkennung, NTC/Sicherheit und
+  Li-Ion/LiFePO₄/Li-Polymer; keine parallele Entwicklung.
+- `REQUIREMENTS.md` enthält die bestätigte Fertigmodul-
+  Machbarkeitsrichtung ohne Auswahl-/Chemie-/Architekturfreigabe.
+  `DECISIONS.md` führt D-R6-026, `OPEN_ISSUES.md` Punkt 67.
+- Keine Schaltung, Firmware, A1, Toolchain oder bestehende A/B-Variante
+  geändert; keine Bestellung, Simulation oder Lithium-Fehltests.
+
+Verbleibend: gemeinsame Bewertung des Kandidaten, USB-C-/NTC-/Pack-/Thermik-
+Nachweise, 3,3-V-Wandlerauslegung, Recovery/OFF und belastbare Zehnerkosten.
+
 ## Dokumentationsabgleich R6 und Cyberdeck-Erkenntnisse – 14.12.2026
 
 `origin/main` wurde vor Beginn per Fast-forward auf `488514f` abgeglichen.

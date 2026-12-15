@@ -76,6 +76,13 @@ NTC-/Temperaturüberwachung, Sensordefekterkennung und kein wiederholtes
 Einschalten bei erschöpftem oder inkompatiblem Pack. Die konkrete
 PowerPath-/Ladecontroller-Topologie bleibt offen.
 
+Als abgegrenzte Machbarkeitsrichtung dürfen fertig zugekaufte Lade-/PowerPath-
+Module untersucht werden. Ein Li-Ion-Modul ist dabei nur eine zulässige
+Alternative zur bevorzugten LiFePO₄-Planungschemie. Die Untersuchung ersetzt
+weder die USB-C-Sink-/Stromzustandslogik noch Packschutz, NTC-/Ladesperre,
+Recovery, 3,3-V/2-A-Versorgung oder die Sicherheitsnachweise. Eine konkrete
+Modulauswahl, Reglerzahl oder Chemiefreigabe ist damit nicht getroffen.
+
 USB-C-Stromankündigung, Vor-/Nach-Enumeration, Suspend, Hubs, Kabelabfall, Powerbank-Abschaltung und Quellenverlust während SD-Schreibvorgängen werden berücksichtigt. USB-PD wird nicht verwendet.
 
 Als gewünschtes Entwicklungsziel soll die Tastatur als reine USB-Tastatur mit

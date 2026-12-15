@@ -224,7 +224,7 @@ Review-Statusdatei.
 - Geschützter konfektionierter 1S-Pack intern, gesteckt, lösbar gehalten, hinter verschraubtem Gehäuse; kein Schnellwechsel und keine Verklebung. Definierter Ersatztyp und proprietärer codierter Stecker zulässig. Herstellerunabhängigkeit kein Muss.
 - Motivation: selten benötigten Wechselkomfort zugunsten einfacherer Mechanik, Modulwahl und Schutzarchitektur aufgeben, Reparierbarkeit erhalten.
 - Wechsel ausgeschaltet und USB getrennt; sichtbarer Hinweis im Akkubereich und Anleitung. Integrierter NTC als Option. Polaritätstester nicht mehr aktives Entwicklungsziel.
-- B3-Vereinfachung erst nach Nachweis der mechanischen/elektrischen Schnittstelle, vorhersehbarer Fehler, Pack-/NTC-Sicherheit und erforderlicher Recovery-Isolation. Keine pauschale Streichung von Schutzfunktionen. Supplement, Chemiepräferenz und 2-A-Zentralziel unverändert.
+- B3-Vereinfachung erst nach Nachweis der mechanischen/elektrischen Schnittstelle, vorhersehbarer Fehler, Pack-/NTC-Sicherheit und der USB-zwingenden Recovery. Die frühere Forderung nach Akku-Isolation allein für Recovery ist durch D-R6-018 überholt. Keine pauschale Streichung von Schutzfunktionen. Supplement, Chemiepräferenz und 2-A-Zentralziel unverändert.
 
 ## D-R6-018 – USB-abhängiger, akkuunabhängiger Recovery-Modus
 
@@ -248,7 +248,7 @@ Review-Statusdatei.
 ## D-R6-021 – WLAN auch im Akkubetrieb
 
 - Datum: 2026-12-14; Status: **Bestätigt**. WLAN/Web neben BLE auch ohne USB verfügbar, über vorhandene Bedienelemente steuerbar; bisheriges WLAN-Verbot im Akkubetrieb aufgehoben. Motivation: wiederaufladbarer Pack, Wahl zwischen Funktionalität und Laufzeit.
-- 15 dBm Obergrenze bleibt; NFC und Pyramide weiterhin nur mit USB. Recovery unverändert USB-abhängig und ohne Funk. Akkupfad, Funk-Koexistenz, Lastspitzen, Laufzeit und geordnetes Lastmanagement neu qualifizieren. Keine neue Stromgrenze, kein konkreter Pack oder CPU-Takt festgelegt.
+- 15 dBm Obergrenze bleibt; NFC ist nach D-R6-022 am Akku zugelassen, Pyramidenbetrieb dort Untersuchungsziel. Recovery bleibt USB-abhängig und ohne Funk. Akkupfad, Funk-Koexistenz, Lastspitzen, Laufzeit und geordnetes Lastmanagement neu qualifizieren. Keine neue Stromgrenze, kein konkreter Pack oder CPU-Takt festgelegt.
 
 ## D-R6-022 – NFC und angestrebter Pyramidenbetrieb auch am Akku
 
@@ -271,3 +271,10 @@ Review-Statusdatei.
 
 - Datum: 2026-12-14; Status: **Bestätigt**. Zuverlässiges Lesen/Schreiben/Verifizieren aufgelegter Datensteine und Pyramiden ist Reichweitenziel; keine zusätzliche Fernreichweite gefordert. Motivation: definierte Geometrie, geringerer Energiebedarf. Allgemeine NFC-Funktion Type 2/4 bleibt.
 - Softwareseitige HF-Leistungsregelung bevorzugtes Auswahlkriterium, nicht zwingend; feste niedrige Leistung mit ausreichender Reserve zulässig. Keine feste Millimeter- oder Stromgrenze, kein Modul ausgewählt. Reale Abstände, Tagvarianten, Metall/SD-Karten/Gewichte, vier Orientierungen, Feldabschaltung und Lastprofil qualifizieren.
+
+## D-R6-026 – M05-Fertigmodul als abgegrenzte Machbarkeitsrichtung
+
+- Datum: 2026-12-15; Status: **Bestätigt als Untersuchungsrichtung**, keine Bauteil- oder Architekturfreigabe.
+- Ein geschützter 1S-Pack, ein gemeinsamer PowerPath und getrennt steuerbare Verbraucherpfade bleiben die Planungsrichtung. Die Zwei-Akku-Variante ist zurückgestellt; D-R6-023 bleibt nur ein bedingtes Auswahlkriterium. Regleranzahl, Spannungen und Chemie bleiben offen; LiFePO₄ ist bevorzugt, Li-Ion zulässig.
+- Charger 6 Click mit BQ25601 ist der wirtschaftliche Li-Ion-Arbeitskandidat für einen begrenzten Machbarkeitstest. Charger 30 Click mit MP2731 bleibt ausschließlich Rückfall-/Vergleichskandidat. Die Kandidaten liefern keinen Nachweis für USB-C-Konformität, Packschutz, 3,3 V/2 A, Recovery oder Fertigungsintegration.
+- Die Bewertung erfolgt in `M05-FERTIGMODUL-MACHBARKEIT-R6.md`; OPEN_ISSUES 67 führt die offenen Nachweise. Keine parallele Charger-30-Entwicklung, keine Bestellung und keine Schaltplanänderung.

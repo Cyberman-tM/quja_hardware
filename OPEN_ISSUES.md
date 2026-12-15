@@ -542,7 +542,8 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
 53. M05 getrennte Stromdimensionierung – 14.12.2026:
     Nutzer hat die Untersuchung eines kleineren Akkupfades vorgemerkt.
     Zentralziel 3,3 V/2 A Dauer plus Transientenreserve unverändert.
-    Akku-only BLE/WLAN/Matrix/Status/Audio, ohne NFC/Pyramide (D-R6-021). Akkupfad
+    Akku-only BLE/WLAN/Matrix/Status/Audio, ohne NFC/Pyramide (historischer
+    Zwischenstand vor D-R6-022). Akkupfad
     1–1,5 A lediglich Untersuchungskandidat, nicht festgelegt. Bei Supplement
     zulässige Lastkombinationen, USB-Verlust, minimale Packspannung,
     Wirkungsgrad, Audio-Spitzen und sichere Lastbegrenzung nachweisen.
@@ -607,8 +608,9 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
 61. WLAN im Akkubetrieb – D-R6-021:
     Akku-only-Lastbudget einschließlich WLAN (AP/STA, Verbindungsaufbau,
     Wiederverbindung, 15 dBm, BLE-Koexistenz, Audio) neu bestimmen. Pack- und
-    PowerPath-Grenzen, Laufzeit, Puffer und Lastabwurf qualifizieren. NFC und
-    Pyramide bleiben aus; Recovery unverändert. Keine Freigabe.
+    PowerPath-Grenzen, Laufzeit, Puffer und Lastabwurf qualifizieren. Die frühere
+    Aussage, NFC und Pyramide blieben am Akku aus, ist durch Punkt 62 überholt;
+    Recovery bleibt unverändert. Keine Freigabe.
 
 62. NFC und Pyramide am Akku – D-R6-022:
     NFC zugelassen, Pyramide Untersuchungsziel. Frühere Ausschlüsse in
@@ -688,3 +690,16 @@ A1, PCB-Toolchain, KiCad-Layouts und Softwareprojekte bleiben unverändert.
       Funk-/Bedienmodule lediglich spätere Zubehöroptionen.
     M07, Dock-Hardwarefreigabe, Recovery und 3,3 V/2 A bleiben unverändert.
     Keine externe Schaltung als M05-Ersatz qualifiziert, keine neue BOM.
+
+67. M05 Fertigmodul – USB-Integration Machbarkeit, 15.12.2026:
+    Charger 6 Click mit BQ25601 ist als begrenzter Li-Ion-Arbeitskandidat
+    dokumentiert; Charger 30 Click mit MP2731 bleibt Rückfall-/Vergleichs-
+    kandidat. Zu prüfen sind USB-C-CC/Default/Suspend und der widersprüchlich
+    dokumentierte D+/D−-Status der BQ25601-Variante, CE/PSEL/QON/NTC-Fail-safe,
+    Supplement, USB-Verlust, leerer/fehlender Pack, 3,3-V-Wandler,
+    Recovery, OFF-Entladung und Kosten. LiFePO₄ bleibt bevorzugt; keine
+    Bauteil-, Chemie-, Architektur- oder Fertigungsfreigabe. Bericht:
+    `M05-FERTIGMODUL-MACHBARKEIT-R6.md`. Keine parallele Charger-30-
+    Entwicklung, Bestellung, Lithium-Fehltests oder Schaltplanänderung.
+    Dieser abgegrenzte Folgeauftrag konkretisiert den früheren Recherchepunkt
+    51; Punkt 51 bleibt als historische Vorgabe erhalten.
